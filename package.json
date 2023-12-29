@@ -1,0 +1,29 @@
+{
+  "name": "thank",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build"
+  },
+  "dependencies": {
+    "axios": "^1.5.1",
+    "bootstrap": "^5.3.2",
+    "core-js": "^3.8.3",
+    "lodash": "^4.17.21",
+    "node": "^16.17.1",
+    "npm": "^9.5.0",
+    "swiper": "^11.0.5",
+    "vue": "^3.2.13",
+    "vue-lottie-player": "^0.1.9",
+    "vue-router": "^4.0.3",
+    "vue3-google-login": "^2.0.25",
+    "vuex": "^4.0.0"
+  },
+  "devDependencies": {
+    "@vue/cli-plugin-babel": "~5.0.0",
+    "@vue/cli-plugin-router": "~5.0.0",
+    "@vue/cli-plugin-vuex": "~5.0.0",
+    "@vue/cli-service": "~5.0.0"
+  }
+}

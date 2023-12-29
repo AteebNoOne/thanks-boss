@@ -1,0 +1,176 @@
+<template>
+  <div class="detailed-profile-card-container">
+    <div class="detailed-profile-card-body">
+      <div class="detailed-profile-card-content">
+        <div class="detailed-profile-card-image">
+          <img src="@/assets/detailedprofile/avatar.svg" />
+        </div>
+        <div class="detailed-profile-card-details">
+          <div class="detailed-profile-title-subtitle">
+            <span class="detailed-profile-subtitle">Product designer </span>
+            <span class="detailed-profile-title">Camille LEGENDRE</span>
+          </div>
+          <div class="detailed-profile-badges-container">
+            <div class="detailed-profile-badges-container-personal-details">
+              <div class="personal-details">
+                <img src="@/assets/preferences/favorites/experience.svg" />
+                <span>Confirmé</span>
+              </div>
+              <div class="personal-details">
+                <img src="@/assets/preferences/favorites/locationPin.svg" />
+                <span>Lille (59) / Hybride</span>
+              </div>
+              <div class="personal-details">
+                <img src="@/assets/preferences/favorites/contact.svg" />
+                <span>CDI / 36-45K €</span>
+              </div>
+            </div>
+            <div class="detailed-profile-badges-container-badges">
+              <Badge :BadgeText="'B2C'" :BadgeColor="'yellow'"></Badge>
+              <Badge
+                :BadgeText="'accessibilité'"
+                :BadgeColor="'yellow'"
+              ></Badge>
+              <Badge :BadgeText="'design inclusif'"></Badge>
+              <Badge :BadgeText="'...'"></Badge>
+            </div>
+            <div class="detailed-profile-badges-container-badges">
+              <Badge :BadgeText="'équipe'" :BadgeColor="'yellow'"></Badge>
+              <Badge :BadgeText="'équité numérique'"></Badge>
+              <Badge :BadgeText="'...'"></Badge>
+            </div>
+          </div>
+          <div class="detailed-profile-date-and-save">
+            <div class="detailed-profile-date">
+              <span>Publié : JJ/MM/AAAA</span>
+            </div>
+            <div class="detailed-profile-save">
+              <img src="@/assets/detailedprofile/save_nonfill.svg" />
+              <span>0</span>
+            </div>
+          </div>
+          <div class="detailed-profile-buttons-container">
+            <CustomButton
+              :ButtonText="'Télécharger profil'"
+              :ButtonType="'dark'"
+            ></CustomButton>
+            <img src="@/assets/detailedprofile/save_fill.svg" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+import CustomButton from "../inputs/CustomButton";
+import Badge from "../badges/Badge";
+export default {
+  name: "DetailedProfileCard",
+  components: {
+    CustomButton,
+    Badge,
+  },
+};
+</script>
+
+<style scoped>
+.detailed-profile-card-container {
+  width: 1320px;
+  height: 498px;
+  background-color: white;
+  padding: 10px 50px 70px 50px;
+  border-bottom:1px solid #C4C4C4;
+}
+.detailed-profile-card-body {
+  width: 1220px;
+  height: 416px;
+  background-color: white;
+}
+
+.detailed-profile-card-content {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.detailed-profile-card-image {
+  display: flex;
+  margin-bottom: auto;
+}
+
+.detailed-profile-card-image img {
+  margin-bottom: auto;
+}
+.detailed-profile-card-details {
+  display: grid;
+  grid-gap: 40px;
+  width: 544px;
+  height: 416px;
+}
+
+.detailed-profile-title-subtitle {
+  width: 544px;
+  height: 113px;
+}
+.detailed-profile-subtitle {
+  font-size: 30px;
+  font-weight: 300;
+}
+.detailed-profile-title {
+  font-size: 48px;
+  font-weight: 700;
+}
+.detailed-profile-subtitle,
+.detailed-profile-title {
+  display: block;
+  font-family: Outfit;
+}
+.detailed-profile-badges-container {
+  display: grid;
+  grid-gap: 15px;
+  width: 478px;
+  height: 113px;
+}
+.detailed-profile-badges-container-personal-details {
+  display: flex;
+  width: 478px;
+  height: 25px;
+  gap: 10px;
+}
+.personal-details {
+  display: flex;
+  gap: 10px;
+}
+.personal-details img {
+  width: 21px;
+  height: 21px;
+}
+.detailed-profile-badges-container-badges {
+  display: flex;
+  width: 478px;
+  height: 29px;
+  gap: 10px;
+}
+.detailed-profile-date-and-save {
+  display: flex;
+  justify-content: space-between;
+  width: 544px;
+  height: 21px;
+}
+
+.detailed-profile-save {
+  display: flex;
+}
+.detailed-profile-save img {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+.detailed-profile-buttons-container {
+  width: 308px;
+  height: 49px;
+}
+.detailed-profile-buttons-container img {
+  margin-left: 25px;
+}
+</style>

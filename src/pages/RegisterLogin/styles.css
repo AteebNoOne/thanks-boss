@@ -1,0 +1,114 @@
+.register-button {
+  width: 50%;
+  height: 49px;
+  border: 0 solid;
+  border-radius: 5px;
+  color: #fff;
+  background: #000000;
+  margin-left: 15px;
+  font-weight: 600;
+}
+
+.cancel-button {
+  width: 50%;
+  height: 49px;
+  padding: 12px, 20px, 12px, 20px;
+  border-radius: 5px;
+  border: 1px;
+  background: none;
+  border: 1px solid #000000;
+  font-weight: 600;
+  margin-right: 15px;
+}
+
+.google-container {
+  gap: 10px;
+  width: 470px;
+  display: flex;
+  padding: 9px 20px;
+  align-items: center;
+  border-radius: 5px;
+  justify-content: center;
+  background-color: #fff;
+  margin: 24px auto 20px;
+  
+}
+
+.google-text {
+  color: rgba(0, 0, 0, 1);
+  height: auto;
+  text-align: left;
+  line-height: 140.9999966621399%;
+}
+
+
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+.card {
+  background-color: #F5F5F5;
+  width: 614px;
+  height: 779.8px;
+  text-align: center;
+  font-family: "Outfit", sans-serif;
+  font-size: 18px;
+  box-shadow: 0px 0px 14px 4px #0000001F;
+  border-radius: 20px;
+  border: 1px solid #C4C4C4;
+  margin-top: 170px;
+  margin-bottom: 110px;
+}
+
+input {
+  border: 0;
+  margin-right: 10px;
+  flex-grow: 1;
+}
+
+form div {
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.card-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.form {
+  width: 470px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+label {
+  font-weight: 700;
+  height: 49px;
+  line-height: 49px;
+  text-align: left;
+}
+
+.underline {
+  text-decoration: underline;
+}
+
+.font-size-16 {
+  font-size: 16px;
+}
+
+.mycontainerbg {
+  max-width: 1440px;
+  background-color: #fff;
+  background-image: url("@/assets/visuel_TB.png"), url("@/assets/Ellipse_0.png");
+  background-repeat: no-repeat, no-repeat;
+  margin-left: auto;
+  margin-right: auto;
+}
+

@@ -1,0 +1,171 @@
+import { createRouter, createWebHistory } from "vue-router";
+import Register from "@/pages/RegisterLogin/Register";
+import Login from "@/pages/RegisterLogin/Login";
+import purchaseCorridorRoute from "@/router/purchaseCorridorRoute";
+import Home from "@/pages/Home/Home";
+import Contact from "@/pages/Contact/Contact";
+import FormuleStarter from "@/pages/SubscribeFormula/CasFormuleStarter/FormuleStarter.vue";
+import FormuleStarterManage from "@/pages/SubscribeFormula/CasFormuleStarter/FormuleStarterManage.vue";
+import FormuleDouble from "@/pages/SubscribeFormula/CasDoubleFormulePackProPlusCustom/FormuleDouble.vue";
+import FormuleDoubleManage from "@/pages/SubscribeFormula/CasDoubleFormulePackProPlusCustom/FormuleDoubleManage.vue";
+import ConfigureCustom from "@/pages/SubscribeFormula/CasDoubleFormulePackProPlusCustom/ConfigureCustom.vue";
+import ConfigureCustomSummary from "@/pages/SubscribeFormula/CasDoubleFormulePackProPlusCustom/ConfigureCustomSummary.vue";
+import Terminate from "@/pages/SubscribeFormula/CasDoubleFormulePackProPlusCustom/Terminate.vue";
+import TerminateOne from "@/pages/SubscribeFormula/CasDoubleFormulePackProPlusCustom/TerminateOne.vue";
+import TerminateOneBis from "@/pages/SubscribeFormula/CasDoubleFormulePackProPlusCustom/TerminateOneBis.vue";
+import BusinessAccountSettings from "@/pages/BusinessAccount/BusinessAccountSettings.vue";
+import PostJob from "@/pages/PostJob/PostJob.vue";
+import PopupTest from "@/pages/Tests/PopupTest.vue";
+import NotFoundPage from "@/pages/Tests/NotFoundPage.vue";
+import Recharche from "@/pages/Recharche/Recharche.vue";
+
+import Favorites from "@/pages/Preferences/Favorites.vue";
+import JobsPublished from "@/pages/Preferences/JobsPublished.vue";
+import Alerts from "@/pages/Preferences/Alerts.vue";
+import DetailedProfileDialogue from "@/components/popups/DetailedProfileDialogue.vue"
+
+import store from "@/store";
+
+const routes = [
+  // Page not found
+  {
+    path: '/:pathMatch(.*)*',
+    name: "NotFoundPage",
+    component: NotFoundPage,
+    meta: { isNotFoundPage: true }
+  },
+
+  // Alerts
+  {
+    path: "/Alerts",
+    name: "Alerts",
+    component: Alerts,
+  },
+
+  // JobsPublished
+  {
+    path: "/JobsPublished",
+    name: "JobsPublished",
+    component: JobsPublished,
+  },
+  // Favorite
+  {
+    path: "/Favorites",
+    name: "Favorites",
+    component: Favorites,
+  },
+  // PostJob
+  {
+    path: "/PostJob",
+    name: "PostJob",
+    component: PostJob,
+  },
+  // BusinessAccountSettings
+  {
+    path: "/BusinessAccountSettings",
+    name: "BusinessAccountSettings",
+    component: BusinessAccountSettings,
+  },
+  // TerminateOneBis
+  {
+    path: "/TerminateOneBis",
+    name: "TerminateOneBis",
+    component: TerminateOneBis,
+  },
+  // TerminateOne
+  {
+    path: "/TerminateOne",
+    name: "TerminateOne",
+    component: TerminateOne,
+  },
+  // Terminate
+  {
+    path: "/Terminate",
+    name: "Terminate",
+    component: Terminate,
+  },
+  // ConfigureCustomSummary
+  {
+    path: "/ConfigureCustomSummary",
+    name: "ConfigureCustomSummary",
+    component: ConfigureCustomSummary,
+  },
+  // ConfigureCustom
+  {
+    path: "/ConfigureCustom",
+    name: "ConfigureCustom",
+    component: ConfigureCustom,
+  },
+  // FormuleDoubleManage
+  {
+    path: "/FormuleDoubleManage",
+    name: "FormuleDoubleManage",
+    component: FormuleDoubleManage,
+  },
+  // Starter/manage formula
+  {
+    path: "/FormuleDouble",
+    name: "FormuleDouble",
+    component: FormuleDouble,
+  },
+  // Starter/manage formula
+  {
+    path: "/FormuleStarterManage",
+    name: "FormuleStarterManage",
+    component: FormuleStarterManage,
+  },
+  //
+  {
+    path: "/FormuleStarter",
+    name: "FormuleStarter",
+    component: FormuleStarter,
+  },
+  //
+  {
+    path: "/Contact",
+    name: "contact",
+    component: Contact,
+  },
+  // home
+  {
+    path: "/",
+    name: "home",
+    component: Home,
+  },
+  // auth
+  {
+    path: "/register",
+    name: "register",
+    component: Register,
+  },
+  {
+    path: "/login",
+    name: "login",
+    component: Login,
+  },
+  {
+    path: "/popup",
+    name: "PopupTest",
+    component: PopupTest,
+  },
+  {
+    path: "/recharche",
+    name: "Recharche",
+    component: Recharche,
+  },
+  {
+    path: "/candidate",
+    name: "DetailedProfileDialogue",
+    component: DetailedProfileDialogue,
+  },
+  
+  // use purchaseCorridorRoute,
+  ...purchaseCorridorRoute,
+];
+
+const router = createRouter({
+  history: createWebHistory(process.env.BASE_URL),
+  routes,
+});
+
+export default router;
