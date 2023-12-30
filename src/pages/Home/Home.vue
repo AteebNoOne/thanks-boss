@@ -192,12 +192,13 @@ export default {
     line-height: 78px;
     letter-spacing: 0em;
     text-align: center;
+    margin-top: 118px;
 }
 
 .title-small {
     font-family: Outfit;
     font-size: 48px;
-
+    margin-bottom: 78px;
     line-height: 60px;
     letter-spacing: 0em;
     text-align: center;
@@ -1209,7 +1210,7 @@ input {
 
 .heade-rlandingpage-heade-rlandingpage {
     width: 1440px;
-    height: 381px;
+    height: 380px;
     display: flex;
     overflow: hidden;
     position: relative;
