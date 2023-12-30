@@ -114,17 +114,16 @@
                             </span>
                         </span>
                         <div class="souscrire-cta">
-                        
-                                <button class="sclass banner-cta"><span>Tarifs</span></button>
-                          
+                            <button class="sclass banner-cta" @click="goToTarifsPage"><span>Tarifs</span></button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
 </template>
+
+
 
 <script>
 
@@ -159,6 +158,10 @@ export default {
         }
     },
     methods: {
+        goToTarifsPage() {
+            this.$router.push('/tarifs');
+
+        },
         nextProfile() {
             // Increment currentIndex, loop back to start if at the end
             this.currentIndex = (this.currentIndex + 1) % this.profiles.length;
