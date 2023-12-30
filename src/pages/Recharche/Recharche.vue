@@ -54,9 +54,9 @@
 
     </div>
     <div class="results">
-      <Carteprofil :profileId="1" />
-      <Carteprofil :profileId="2" isNominativeMode="true" />
-      <Carteprofil :profileId="3" isNominativeMode="true" />
+      <Carteprofil :profileId="1" @onAction="handleDetailsAction"/>
+      <Carteprofil :profileId="2" isNominativeMode="true" @onAction="handleDetailsAction"/>
+      <Carteprofil :profileId="3" isNominativeMode="true" @onAction="handleDetailsAction"/>
       <Carteprofil v-for="index in displayedCards" :profileId="1" :key="index" @onAction="handleDetailsAction" />
     </div>
     <div class="see-more" @click="loadMore">
@@ -80,6 +80,8 @@
     <CustomDialogue v-if="showInfoPopup" :scope="popupInfoScope" :title.sync="popupInfoTitle"
       :description="popupInfoDescription" :option="popupInfoOption" :onClose="handlePopupClose"
       @onAction="handlePopupAction" />
+
+    <DetailedProfileDialogue v-if="showProfileDetails" :id="id" :onClose="handlePopupClose"></DetailedProfileDialogue>  
   </div>
   <button @click="showErrorPopup">Show Error Popup</button>
 </template>
@@ -90,6 +92,7 @@ import SeeMoreButton from "@/components/inputs/SeeMoreButton"
 import Carteprofil from "@/components/cards/ProfileCard.vue";
 import CustomDialogue from "@/components/popups/CustomDialogue.vue";
 import ExpandableDialogue from "@/components/popups/ExpandableDialogue.vue";
+import DetailedProfileDialogue from "../../components/popups/DetailedProfileDialogue.vue"
 
 </script>
 
@@ -105,7 +108,8 @@ export default {
     Profile,
     CustomDialogue,
     ExpandableDialogue,
-    SeeMoreButton
+    SeeMoreButton,
+    DetailedProfileDialogue
   },
   data() {
     return {
@@ -150,6 +154,8 @@ export default {
       scopeWarning: "warning",
       titleWarning: "1 crédit disponible (crédit insuffisant pour consulter les profils en mode nominatif) ",
       descriptionWarning: "<strong>Pour rappel :</strong><br> Une consultation “nominative” d’un profil identifié lors d’une recherche = 5 crédits ; Celle d’un profil ayant postulé à votre annonce = 2 crédits. <strong>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule :</strong>",
+      id:null,
+      showProfileDetails:false,
     };
   },
   created() {
@@ -200,10 +206,17 @@ export default {
         this.placePlaceholder = "Ville ou code postal";
       }
     },
-    handleDetailsAction() {
-      if (!this.confirmationPopupPopped) {
+    handleDetailsAction(payload) {
+      this.id = payload.profileId;
+      if(this.id === 1){
+        if (!this.confirmationPopupPopped) {
         this.confirmationPopup();
       }
+      }
+      else{
+        this.showProfileDetails = !this.showProfileDetails;
+      }
+
     },
     confirmationPopup() {
       this.showPopup = true;
@@ -305,6 +318,10 @@ export default {
       }
     },
     handlePopupClose() {
+      if(this.showProfileDetails){
+        this.showProfileDetails = !this.showProfileDetails;
+        return;
+      }
       if (!this.informationPopupPopped) {
         this.showPopup = false;
       }
