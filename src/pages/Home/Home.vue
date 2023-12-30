@@ -55,15 +55,14 @@
             <div class="see-more">
                 <button>Voir plus<img src="@/assets/recharche/down.svg" /></button>
             </div>
-
             <!--  -->
-
         </div>
 
 
         <div>
-            <div class="two-column-container">
+            <div v-for="n in bannerCount" :key="n" class="two-column-container">
                 <div class="left-column">
+                    <!-- Content of the left column -->
                     <p class="title-banner__medium">CLIN D’OEIL A LA UNE</p>
                     <p class="title-banner__large">
                         Thanks-Boss toujours plus proche des vos aspirations
@@ -80,7 +79,7 @@
             </div>
 
             <div class="see-more-transparent">
-                <button>Voir plus<img src="@/assets/recharche/down.svg" /></button>
+                <button @click="addBanner">Voir plus<img src="@/assets/recharche/down.svg" /></button>
             </div>
         </div>
 
@@ -143,6 +142,7 @@ export default {
         return {
             profiles: [1, 2, 3], // Extend this list as needed
             currentIndex: 0,
+            bannerCount: 1, // Starts with one banner
         };
     },
     computed: {
@@ -166,6 +166,9 @@ export default {
         prevProfile() {
             // Decrement currentIndex, loop to end if at the start
             this.currentIndex = (this.currentIndex - 1 + this.profiles.length) % this.profiles.length;
+        },
+        addBanner() {
+            this.bannerCount++;
         },
     },
 }
