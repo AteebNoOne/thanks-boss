@@ -3,7 +3,7 @@
     <div class="nav-recruteurconnect-nav-recruteurconnect">
       <div class="nav-recruteurconnect-nav">
         <div class="nav-recruteurconnect-itemsnav">
-          <a href="/home">
+          <a href="/">
             <img src="../../assets/logo.png" alt="logoTBretenu1I1110" class="nav-recruteurconnect-logo-t-bretenu1" />
           </a>
           <!-- Loop through nav items -->
@@ -17,39 +17,35 @@
           </ol>
         </div>
         <div class="nav-recruteurconnect-connexion">
-          <div class="nav-recruteurconnect-compteentreprise1">
+          <div class="nav-recruteurconnect-compteentreprise1"  @click="toggleDropdown">
             <img src="../../assets/nav/Vector.png" alt="PersongrandI1110" class="nav-recruteurconnect-persongrand1" />
-            <div class="nav-recruteurconnect-collapse-arrow2">
-
-
+            <div class="dropdown">
+              <img src="../../assets/nav/CollapseArrow.png" alt="CollapseArrowI1110" />
+              <div class="dropdown-content" v-show="showDropdown" @mouseleave="toggleDropdown">
+                <ul class="no-bullets bottom-border">
+                  <li> <a href="/favorites">Favoris</a></li>
+                  <li><a href="/JobsPublished">Jobs publiés</a></li>
+                  <li><a href="/alerts">Alertes</a></li>
+                </ul>
+                <!-- Second List -->
+                <ul class="no-bullets" style="margin-top: 8px">
+                  <li><a href="/BusinessAccountSettings">Compte entreprise</a></li>
+                  <li><a href="" @click="onAction">Formule souscrite</a></li>
+                  <li><a href="">Données d’identification</a></li>
+                  <li><a href="">Déconnexion</a></li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <div class="dropdown">
-    <img src="../../assets/nav/CollapseArrow.png" alt="CollapseArrowI1110" class="" />
-    <div class="dropdown-content">
-      <ul class="no-bullets">
-        <li>Favoris</li>
-        <li>Jobs publiés</li>
-        <li>Alertes</li>
-      </ul>
-
-      <!-- Second List -->
-      <ul class="no-bullets">
-        <li>Compte entreprise </li>
-        <li>Formule souscrite</li>
-        <li>Données d’identification</li>
-        <li>Déconnexion</li>
-      </ul>
-    </div>
-  </div>
 </template>
   
 <script>
 import { mapState } from 'vuex';
+import { mapGetters } from 'vuex';
 export default {
   name: 'Profile',
   data() {
@@ -61,10 +57,21 @@ export default {
         { text: "Notre ADN", href: "#" },
         { text: "Tarifs", href: "#" },
       ],
+      showDropdown: false, // new data property to control dropdown visibility
     };
+  },
+  methods: {
+    toggleDropdown() {
+      this.showDropdown = !this.showDropdown;
+    },
+    onAction() {
+      this.$router.push(this.subscriptionLink);
+    },
+    // ... other methods
   },
   computed: {
     ...mapState(['activeBreadcrumb']),
+    ...mapGetters(['subscriptionLink'])
   },
 }
 </script>
@@ -72,38 +79,49 @@ export default {
   
 <style scoped>
 
-.no-bullets {
-  list-style-type: none; /* This removes the bullet points */
-  padding: 0;           /* This removes padding, if desired */
-  margin: 0;            /* This removes margin, if desired */
+li a {
+  color: black;
+  text-decoration: none;
 }
+.bottom-border {
+  border-bottom: 1px solid black;
+  padding-bottom: 110px;
+}
+
+.no-bullets li:not(:last-child) {
+  margin-bottom: 10px;
+}
+
+.no-bullets {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+
+}
+.bottom-border li:last-child {
+  margin-bottom: 8px;
+}
+
 .dropdown {
   position: absolute;
   top: 20px;
-  /* Align to the top */
-  right: 239px;
-  /* Align to the right */
+  right: 62px;
   display: inline-block;
   z-index: 10;
-  /* Ensure it's on top of other elements */
 }
 
 .dropdown-content {
-  display: none;
   position: absolute;
-  background-color: white;
   min-width: 286px;
-  ;
-  padding: 12px 16px;
+  font-size: 18px;
+  padding: 11px 20px;
   z-index: 1;
-  right: 10px;
-  /* Align to the right */
+  top: 54px;
+  right: 0;
+  border-radius: 0px 0px 5px 5px;
+  background: #FFF;
+  box-shadow: 0px 0px 14px 4px rgba(119, 93, 93, 0.12);
 }
-
-.dropdown:hover .dropdown-content {
-  display: block;
-}
-
 .special-style a {
   text-decoration: none;
   border-bottom: 3px solid #FBDE2F;
@@ -133,7 +151,7 @@ export default {
 .nav-recruteurconnect-container {
   width: 1440px;
   display: flex;
-  overflow: auto;
+
   margin: 0 auto;
   align-items: center;
   flex-direction: column;
@@ -204,6 +222,7 @@ export default {
 
 .nav-recruteurconnect-persongrand1 {
   width: 30px;
+  margin-right: 62px;
 }
 
 .nav-recruteurconnect-collapse-arrow2 {
@@ -221,6 +240,5 @@ export default {
   width: 44px;
   height: 44px;
   position: absolute;
-}
-</style>
+}</style>
   

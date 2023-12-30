@@ -18,8 +18,8 @@
                 <div class="heade-rlandingpage-oresearch">
                     <div class="heade-rlandingpage-o">
                         <div class="heade-rlandingpage-champextensible21">
-        
-                                <input class="inner-input" placeholder="Ville ou code postal">
+
+                            <input class="inner-input" placeholder="Ville ou code postal">
                         </div>
                         <div class="heade-rlandingpage-libell1">
                             <span class="heade-rlandingpage-text06 CommonBodyStrong">
@@ -53,14 +53,11 @@
                 </div>
                 <div class="profils-profilsliste">
                     <div class="profils-profils1religne">
-                        <Carteprofil :profileId="1" />
-                        <Carteprofil :profileId="1" />
-                        <Carteprofil :profileId="1" />
-
+                        <Carteprofil v-for="(profile, index) in displayedProfiles" :key="index" :profileId="profile" />
                     </div>
                 </div>
-                <img src="../../assets/Forward.png" alt="Forward2867" class="profils-forward" />
-                <img src="../../assets/Back.png" alt="Back2867" class="profils-back" />
+                <img src="../../assets/Forward.png" alt="Forward" class="profils-forward" @click="nextProfile" />
+                <img src="../../assets/Back.png" alt="Back" class="profils-back" @click="prevProfile" />
                 <div class="profils-accroche">
                     <span class="profils-text33">
                         <span class="profils-text34">
@@ -73,6 +70,7 @@
                         </span>
                     </span>
                 </div>
+
             </div>
 
             <!--  -->
@@ -159,12 +157,43 @@ import Profile from '@/components/nav/Profile.vue';
 import TooltipExperienceLevels from '@/components/popups/TooltipExperienceLevels.vue';
 import Carteprofil from "@/components/cards/ProfileCard.vue";
 export default {
-    name: 'SubscriptionStage2',
     components: {
+        Carteprofil,
         Profile,
         TooltipExperienceLevels,
         Carteprofil
     },
+    data() {
+        return {
+            profiles: [1, 2, 3], // Extend this list as needed
+            currentIndex: 0,
+        };
+    },
+    computed: {
+        displayedProfiles() {
+            // Calculate start and end indices for slicing the profiles array
+            let start = this.currentIndex;
+            let end = start + 3; // Show 3 profiles at a time
+            if (end > this.profiles.length) {
+                // If the end index exceeds the array length, wrap around
+                end -= this.profiles.length;
+                return [...this.profiles.slice(start), ...this.profiles.slice(0, end)];
+            }
+            return this.profiles.slice(start, end);
+        }
+    },
+    methods: {
+        nextProfile() {
+            // Increment currentIndex, loop back to start if at the end
+            this.currentIndex = (this.currentIndex + 1) % this.profiles.length;
+        },
+        prevProfile() {
+            // Decrement currentIndex, loop to end if at the start
+            this.currentIndex = (this.currentIndex - 1 + this.profiles.length) % this.profiles.length;
+        },
+    },
+
+
 }
 </script>
 
