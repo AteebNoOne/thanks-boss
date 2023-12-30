@@ -1,4 +1,4 @@
-# thank_sss
+# thank
 
 ## Project setup
 ```

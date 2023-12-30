@@ -1,0 +1,34 @@
+[
+    {
+        "max":91,
+        "title":"The Design Crew",
+        "subtitle":"Bootcamp Product Discovery",
+        "period":"mars  -  avril  2020",
+        "miniHeadline":"Certificat obtenu",
+        "description": {
+            "points": [
+                "Design Process\n",
+                "Collaborer efficacement avec les Product Managers & Développeurs\n",
+                "Préparer, mener et restituer des phases de user research\n",
+                "Cibler la solution\n",
+                "Prototyper et tester\n",
+                "Collaborer en équipe autour de projets concrets"
+            ]
+        }
+        
+    },
+    {
+        "max":32,
+        "title":"Formateur UX design",
+        "subtitle":"ESD - École Supérieure du Digital",
+        "period":"septembre 2021 - aujourd’hui",
+        "miniHeadline":"Paris (Ille-de-France) - France",
+        "description":{
+            "points": [
+                "UI/UX Design\n",
+                "Conduite de projet\n",
+                "Développement Web"
+            ]
+        }
+    }
+]
