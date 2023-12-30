@@ -60,37 +60,27 @@
 
         </div>
 
-        <div class="actu-container">
-            <div class="actu-actu">
-                <div class="actu-voirplus">
-                    <div class="actu-frame12">
-                        <span class="actu-text CommonBodyGrandGras">
-                            <span>Voir plus</span>
-                        </span>
-                        <div class="actu-collapse-arrow">
-                            <img src="../../assets/Collapse_Arrow.png" alt="CollapseArrowI1110"
-                                class="actu-collapse-arrow1" />
-                        </div>
-                    </div>
+
+        <div>
+            <div class="two-column-container">
+                <div class="left-column">
+                    <p class="title-banner__medium">CLIN D’OEIL A LA UNE</p>
+                    <p class="title-banner__large">
+                        Thanks-Boss toujours plus proche des vos aspirations
+                    </p>
+                    <p class="title-banner__small">
+                        Thanks-Boss a publié une mise à jour. Des nouvelles fonctionnalités permettent d’augmenter les
+                        facultés réceptives de notre IA...
+                    </p>
+                    <button class="banner-cta">Lire plus</button>
                 </div>
-                <div class="actu-act-upopup">
-                    <img src="../../assets/rectangle_people.png" alt="Rectangle1982867" class="actu-rectangle198" />
-                    <span class="actu-text02 DesktopTitel2">
-                        <span>Thanks-Boss toujours plus proche des vos aspirations</span>
-                    </span>
-                    <span class="actu-text04 CommonBody">
-                        <span>
-                            Thanks-Boss a publié une mise à jour. Des nouvelles fonctionnalités
-                            permettent d’augmenter les facultés réceptives de notre IA...
-                        </span>
-                    </span>
-                    <div class="actu-bouton">
-                        <span class="actu-text06"><span>Lire plus</span></span>
-                    </div>
-                    <span class="actu-text08 DesktopSubtitlefin">
-                        <span>CLIN D’OEIL A LA UNE</span>
-                    </span>
+                <div class="right-column">
+                    <img src="../../assets/rectangle_people.png" alt="Rectangle1982867" class="" />
                 </div>
+            </div>
+
+            <div class="see-more-transparent">
+                <button>Voir plus<img src="@/assets/recharche/down.svg" /></button>
             </div>
         </div>
 
@@ -178,13 +168,79 @@ export default {
             this.currentIndex = (this.currentIndex - 1 + this.profiles.length) % this.profiles.length;
         },
     },
-
-
 }
 </script>
 
 
 <style scoped>
+.banner-cta {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 34px;
+    letter-spacing: 0em;
+    background-color: black;
+    width: 138px;
+    height: 49px;
+    padding: 7px, 25px, 8px, 25px;
+    border-radius: 50px;
+    gap: 10px;
+    color: white;
+    border: none;
+    margin-top: 36px;
+}
+
+.title-banner__large {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 60px;
+    letter-spacing: 0em;
+    text-align: left;
+    margin-top: 24px;
+    margin-bottom: 34px;
+}
+
+.title-banner__medium {
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 38px;
+    letter-spacing: 0em;
+    text-align: left;
+}
+
+.title-banner__small {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 25px;
+    letter-spacing: 0em;
+    text-align: left;
+}
+
+.two-column-container {
+    display: flex;
+    margin: 0 auto;
+    max-width: 1096px;
+    margin-top: 54px;
+    border: 1px solid #C4C4C4
+}
+
+.left-column {
+    flex-grow: 1;
+
+    padding: 36px 50px;
+
+}
+
+.right-column {
+    flex: 0 0 534px;
+}
+
+.right-column img {
+    width: 100%;
+
+    height: auto;
+}
+
+/*  */
 .title-large {
     font-family: Outfit;
     font-size: 62px;
@@ -216,6 +272,21 @@ export default {
 .see-more button {
     width: 1316px;
     border: 1px solid #c4c4c4;
+    background-color: transparent;
+    font-size: 24px;
+    font-weight: 500;
+    font-family: Outfit;
+    display: flex;
+    justify-content: center;
+    /* Centers the button horizontally */
+    align-items: center;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.see-more-transparent button {
+    width: 1316px;
+    border: none;
     background-color: transparent;
     font-size: 24px;
     font-weight: 500;
@@ -406,7 +477,7 @@ input {
 
 .actu-actu {
     width: 1438px;
-    height: 681px;
+    height: 500px;
     display: flex;
     overflow: hidden;
     position: relative;
