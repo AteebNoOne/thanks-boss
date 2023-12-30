@@ -4,8 +4,8 @@
       <div class="nav-recruteurconnect-nav">
         <div class="nav-recruteurconnect-itemsnav">
           <a href="/home">
-          <img src="../../assets/logo.png" alt="logoTBretenu1I1110" class="nav-recruteurconnect-logo-t-bretenu1"  />
-        </a>
+            <img src="../../assets/logo.png" alt="logoTBretenu1I1110" class="nav-recruteurconnect-logo-t-bretenu1" />
+          </a>
           <!-- Loop through nav items -->
           <ol class="nav-recruteurconnect-itemsnav nav">
             <li v-for="(item, index) in navItems" :key="index" class="nav-recruteurconnect-item"
@@ -20,12 +20,30 @@
           <div class="nav-recruteurconnect-compteentreprise1">
             <img src="../../assets/nav/Vector.png" alt="PersongrandI1110" class="nav-recruteurconnect-persongrand1" />
             <div class="nav-recruteurconnect-collapse-arrow2">
-              <img src="../../assets/nav/CollapseArrow.png" alt="CollapseArrowI1110"
-                class="nav-recruteurconnect-collapse-arrow3" />
+
+
             </div>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+  <div class="dropdown">
+    <img src="../../assets/nav/CollapseArrow.png" alt="CollapseArrowI1110" class="" />
+    <div class="dropdown-content">
+      <ul class="no-bullets">
+        <li>Favoris</li>
+        <li>Jobs publiés</li>
+        <li>Alertes</li>
+      </ul>
+
+      <!-- Second List -->
+      <ul class="no-bullets">
+        <li>Compte entreprise </li>
+        <li>Formule souscrite</li>
+        <li>Données d’identification</li>
+        <li>Déconnexion</li>
+      </ul>
     </div>
   </div>
 </template>
@@ -53,6 +71,39 @@ export default {
 
   
 <style scoped>
+
+.no-bullets {
+  list-style-type: none; /* This removes the bullet points */
+  padding: 0;           /* This removes padding, if desired */
+  margin: 0;            /* This removes margin, if desired */
+}
+.dropdown {
+  position: absolute;
+  top: 20px;
+  /* Align to the top */
+  right: 239px;
+  /* Align to the right */
+  display: inline-block;
+  z-index: 10;
+  /* Ensure it's on top of other elements */
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 286px;
+  ;
+  padding: 12px 16px;
+  z-index: 1;
+  right: 10px;
+  /* Align to the right */
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
 .special-style a {
   text-decoration: none;
   border-bottom: 3px solid #FBDE2F;
@@ -86,6 +137,7 @@ export default {
   margin: 0 auto;
   align-items: center;
   flex-direction: column;
+  position: relative;
 }
 
 .nav-recruteurconnect-nav-recruteurconnect {
