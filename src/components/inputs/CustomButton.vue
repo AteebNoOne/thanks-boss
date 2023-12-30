@@ -20,6 +20,9 @@ export default {
     ButtonType: {
       type: String,
     },
+    Size:{
+      type:String
+    }
   },
   methods: {
     getStyles() {
@@ -38,6 +41,12 @@ export default {
           styles.fontWeight = this.Text.weight;
         }
       }
+      
+      if (this.Size) {
+        if (this.Size.height) {
+          styles.height = this.Size.height;
+        }
+      }
 
       return styles;
     },
@@ -53,6 +62,6 @@ button {
   padding-left: 25px;
   padding-right: 25px;
   width: fit-content;
-  height: inherit;
+  height: 44px;
 }
 </style>
