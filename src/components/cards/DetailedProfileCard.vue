@@ -3,26 +3,26 @@
     <div class="detailed-profile-card-body">
       <div class="detailed-profile-card-content">
         <div class="detailed-profile-card-image">
-          <img src="@/assets/detailedprofile/avatar.svg" />
+          <img :src="data.personalDetails?.image" alt="Profile Image" />
         </div>
         <div class="detailed-profile-card-details">
           <div class="detailed-profile-title-subtitle">
-            <span class="detailed-profile-subtitle">Product designer </span>
-            <span class="detailed-profile-title">Camille LEGENDRE</span>
+            <span class="detailed-profile-subtitle">{{ data.personalDetails?.title || "Example Title"}}</span>
+            <span class="detailed-profile-title">{{ data.personalDetails?.name || "Example Name"}}</span>
           </div>
           <div class="detailed-profile-badges-container">
             <div class="detailed-profile-badges-container-personal-details">
-              <div class="personal-details">
+              <div class="personal-details" v-if="data.personalDetails?.isConfirmed">
                 <img src="@/assets/preferences/favorites/experience.svg" />
                 <span>Confirmé</span>
               </div>
               <div class="personal-details">
                 <img src="@/assets/preferences/favorites/locationPin.svg" />
-                <span>Lille (59) / Hybride</span>
+                <span>{{ data.personalDetails?.address || "Example Address" }}</span>
               </div>
               <div class="personal-details">
                 <img src="@/assets/preferences/favorites/contact.svg" />
-                <span>CDI / 36-45K €</span>
+                <span>{{data.personalDetails?.hiringDetails || "Example Hiring Details"}} </span>
               </div>
             </div>
             <div class="detailed-profile-badges-container-badges">
@@ -70,6 +70,11 @@ export default {
   components: {
     CustomButton,
     Badge,
+  },
+  props:{
+    data:{
+      type:Object
+    },
   },
 };
 </script>
