@@ -59,7 +59,7 @@ export default {
 }
 
 .nav {
-  margin-left: 234px;
+  margin-left: 7px;
 }
 
 .nav-recruteurconnect-item {
@@ -107,26 +107,17 @@ export default {
 }
 
 .nav-recruteurconnect-nav {
-  gap: 216px;
-  width: 1327px;
-  height: 72px;
   display: flex;
-  position: relative;
-  align-items: center;
-  flex-shrink: 0;
   justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 72px;
 }
 
 .nav-recruteurconnect-itemsnav {
-  gap: 50px;
-  top: 0px;
-  left: 0px;
-  width: 909px;
-  height: 72px;
   display: flex;
-  position: absolute;
+  gap: 50px;
   align-items: center;
-  flex-shrink: 0;
 }
 
 .nav-recruteurconnect-logo-t-bretenu1 {
@@ -148,18 +139,12 @@ export default {
 }
 
 .nav-recruteurconnect-connexion {
-  gap: 19px;
-  top: 15.5px;
-  left: 1229px;
-  width: 91px;
   display: flex;
-  position: absolute;
   align-items: center;
   justify-content: flex-end;
 }
 
 .nav-recruteurconnect-compteentreprise1 {
-  gap: 2px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
