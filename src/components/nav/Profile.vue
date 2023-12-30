@@ -19,31 +19,27 @@
         <div class="nav-recruteurconnect-connexion">
           <div class="nav-recruteurconnect-compteentreprise1">
             <img src="../../assets/nav/Vector.png" alt="PersongrandI1110" class="nav-recruteurconnect-persongrand1" />
-            <div class="nav-recruteurconnect-collapse-arrow2">
+            <div class="dropdown">
+              <img src="../../assets/nav/CollapseArrow.png" alt="CollapseArrowI1110" class="" />
+              <div class="dropdown-content">
+                <ul class="no-bullets bottom-border">
+                  <li>Favoris</li>
+                  <li>Jobs publiés</li>
+                  <li>Alertes</li>
+                </ul>
 
-
+                <!-- Second List -->
+                <ul class="no-bullets" style="margin-top: 8px">
+                  <li>Compte entreprise </li>
+                  <li>Formule souscrite</li>
+                  <li>Données d’identification</li>
+                  <li>Déconnexion</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="dropdown">
-    <img src="../../assets/nav/CollapseArrow.png" alt="CollapseArrowI1110" class="" />
-    <div class="dropdown-content">
-      <ul class="no-bullets">
-        <li>Favoris</li>
-        <li>Jobs publiés</li>
-        <li>Alertes</li>
-      </ul>
-
-      <!-- Second List -->
-      <ul class="no-bullets">
-        <li>Compte entreprise </li>
-        <li>Formule souscrite</li>
-        <li>Données d’identification</li>
-        <li>Déconnexion</li>
-      </ul>
     </div>
   </div>
 </template>
@@ -71,17 +67,36 @@ export default {
 
   
 <style scoped>
+.bottom-border {
+  border-bottom: 1px solid black;
+  padding-bottom: 110px;
+  /* Adjust this value as needed */
+}
+
+.no-bullets li:not(:last-child) {
+  margin-bottom: 10px;
+  /* Adjust the margin as needed */
+}
 
 .no-bullets {
-  list-style-type: none; /* This removes the bullet points */
-  padding: 0;           /* This removes padding, if desired */
-  margin: 0;            /* This removes margin, if desired */
+  list-style-type: none;
+  /* This removes the bullet points */
+  padding: 0;
+  /* This removes padding, if desired */
+  margin: 0;
+  /* This removes margin, if desired */
 }
+
+.bottom-border li:last-child {
+  margin-bottom: 8px;
+  /* Adjust this value as needed */
+}
+
 .dropdown {
   position: absolute;
   top: 20px;
   /* Align to the top */
-  right: 239px;
+  right: 62px;
   /* Align to the right */
   display: inline-block;
   z-index: 10;
@@ -91,13 +106,16 @@ export default {
 .dropdown-content {
   display: none;
   position: absolute;
-  background-color: white;
   min-width: 286px;
-  ;
-  padding: 12px 16px;
+  font-size: 18px;
+  padding: 11px 20px;
   z-index: 1;
-  right: 10px;
-  /* Align to the right */
+  top: 54px;
+  right: 0;
+  border-radius: 0px 0px 5px 5px;
+  background: #FFF;
+
+  box-shadow: 0px 0px 14px 4px rgba(119, 93, 93, 0.12);
 }
 
 .dropdown:hover .dropdown-content {
@@ -133,7 +151,7 @@ export default {
 .nav-recruteurconnect-container {
   width: 1440px;
   display: flex;
-  overflow: auto;
+
   margin: 0 auto;
   align-items: center;
   flex-direction: column;
@@ -204,6 +222,7 @@ export default {
 
 .nav-recruteurconnect-persongrand1 {
   width: 30px;
+  margin-right: 62px;
 }
 
 .nav-recruteurconnect-collapse-arrow2 {
@@ -221,6 +240,5 @@ export default {
   width: 44px;
   height: 44px;
   position: absolute;
-}
-</style>
+}</style>
   
