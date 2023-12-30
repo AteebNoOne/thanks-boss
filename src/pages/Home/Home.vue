@@ -114,9 +114,9 @@
                             </span>
                         </span>
                         <div class="souscrire-cta">
-                            <div class="souscrire-bouton">
-                                <span class="souscrire-text08"><span>Tarifs</span></span>
-                            </div>
+                        
+                                <button class="sclass banner-cta"><span>Tarifs</span></button>
+                          
                         </div>
                     </div>
                 </div>
