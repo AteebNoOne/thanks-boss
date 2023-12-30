@@ -38,73 +38,58 @@
             </span>
         </div>
         <div class="profils-container">
-            <div class="profils-profils">
-                <div class="profils-voirplus2">
-                    <div class="profils-voirplus">
-                        <div class="profils-frame12">
-                            <span class="profils-text CommonBodyGrandGras">
-                                <span>Voir plus</span>
-                            </span>
-                            <div class="profils-collapse-arrow">
-                                <img src="../../assets/Collapse_Arrow.png" alt="CollapseArrowI1110" class="" />
-                            </div>
-                        </div>
-                    </div>
+            <p class="title-large">Les talents fraichement dénichés</p>
+            <p class="title-small" style="font-size: 32px;">
+                En recherche d’un contrat CDI / CDD / Freelance / Alternance
+            </p>
+        </div>
+        <!-- cards -->
+        <div class="carousel">
+            <div class="d-flex">
+                <div class="profiles-wrapper">
+                    <img src="../../assets/Back.png" alt="Back" class="arrow arrow-left" @click="prevProfile" />
+                    <Carteprofil v-for="(profile, index) in displayedProfiles" :key="index" :profileId="profile" />
+                    <img src="../../assets/Forward.png" alt="Forward" class="arrow arrow-right" @click="nextProfile" />
                 </div>
-                <div class="profils-profilsliste">
-                    <div class="profils-profils1religne">
-                        <Carteprofil v-for="(profile, index) in displayedProfiles" :key="index" :profileId="profile" />
-                    </div>
-                </div>
-                <img src="../../assets/Forward.png" alt="Forward" class="profils-forward" @click="nextProfile" />
-                <img src="../../assets/Back.png" alt="Back" class="profils-back" @click="prevProfile" />
-                <div class="profils-accroche">
-                    <span class="profils-text33">
-                        <span class="profils-text34">
-                            <span>Les talents fraichement dénichés</span>
-
-
-                        </span>
-                        <span style="font-size: 32px;">
-                            En recherche d’un contrat CDI / CDD / Freelance / Alternance
-                        </span>
-                    </span>
-                </div>
-
+            </div>
+            <div class="see-more">
+                <button>Voir plus<img src="@/assets/recharche/down.svg" /></button>
             </div>
 
             <!--  -->
-            <div class="actu-container">
-                <div class="actu-actu">
-                    <div class="actu-voirplus">
-                        <div class="actu-frame12">
-                            <span class="actu-text CommonBodyGrandGras">
-                                <span>Voir plus</span>
-                            </span>
-                            <div class="actu-collapse-arrow">
-                                <img src="../../assets/Collapse_Arrow.png" alt="CollapseArrowI1110"
-                                    class="actu-collapse-arrow1" />
-                            </div>
+
+        </div>
+
+        <div class="actu-container">
+            <div class="actu-actu">
+                <div class="actu-voirplus">
+                    <div class="actu-frame12">
+                        <span class="actu-text CommonBodyGrandGras">
+                            <span>Voir plus</span>
+                        </span>
+                        <div class="actu-collapse-arrow">
+                            <img src="../../assets/Collapse_Arrow.png" alt="CollapseArrowI1110"
+                                class="actu-collapse-arrow1" />
                         </div>
                     </div>
-                    <div class="actu-act-upopup">
-                        <img src="../../assets/rectangle_people.png" alt="Rectangle1982867" class="actu-rectangle198" />
-                        <span class="actu-text02 DesktopTitel2">
-                            <span>Thanks-Boss toujours plus proche des vos aspirations</span>
+                </div>
+                <div class="actu-act-upopup">
+                    <img src="../../assets/rectangle_people.png" alt="Rectangle1982867" class="actu-rectangle198" />
+                    <span class="actu-text02 DesktopTitel2">
+                        <span>Thanks-Boss toujours plus proche des vos aspirations</span>
+                    </span>
+                    <span class="actu-text04 CommonBody">
+                        <span>
+                            Thanks-Boss a publié une mise à jour. Des nouvelles fonctionnalités
+                            permettent d’augmenter les facultés réceptives de notre IA...
                         </span>
-                        <span class="actu-text04 CommonBody">
-                            <span>
-                                Thanks-Boss a publié une mise à jour. Des nouvelles fonctionnalités
-                                permettent d’augmenter les facultés réceptives de notre IA...
-                            </span>
-                        </span>
-                        <div class="actu-bouton">
-                            <span class="actu-text06"><span>Lire plus</span></span>
-                        </div>
-                        <span class="actu-text08 DesktopSubtitlefin">
-                            <span>CLIN D’OEIL A LA UNE</span>
-                        </span>
+                    </span>
+                    <div class="actu-bouton">
+                        <span class="actu-text06"><span>Lire plus</span></span>
                     </div>
+                    <span class="actu-text08 DesktopSubtitlefin">
+                        <span>CLIN D’OEIL A LA UNE</span>
+                    </span>
                 </div>
             </div>
         </div>
@@ -148,6 +133,7 @@
                 </div>
             </div>
         </div>
+
     </div>
 </template>
 
@@ -199,6 +185,84 @@ export default {
 
 
 <style scoped>
+.title-large {
+    font-family: Outfit;
+    font-size: 62px;
+    font-weight: 700;
+    line-height: 78px;
+    letter-spacing: 0em;
+    text-align: center;
+}
+
+.title-small {
+    font-family: Outfit;
+    font-size: 48px;
+
+    line-height: 60px;
+    letter-spacing: 0em;
+    text-align: center;
+
+}
+
+.see-more {
+    display: flex;
+    justify-content: center;
+    /* Centers the button horizontally */
+    align-items: center;
+    /* Centers the button vertically, if needed */
+}
+
+.see-more button {
+    width: 1316px;
+    border: 1px solid #c4c4c4;
+    background-color: transparent;
+    font-size: 24px;
+    font-weight: 500;
+    font-family: Outfit;
+    display: flex;
+    justify-content: center;
+    /* Centers the button horizontally */
+    align-items: center;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.d-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+}
+
+.profiles-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+    /* Ensure there is sufficient space for arrows */
+    padding: 0 40px;
+    /* Adjust as needed */
+    gap: 24px;
+}
+
+.arrow {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    /* Style as needed, e.g., size, background, etc. */
+}
+
+.arrow-left {
+    left: 0;
+    /* Additional styling for the left arrow */
+}
+
+.arrow-right {
+    right: 0;
+    /* Additional styling for the right arrow */
+}
+
 /* Custom */
 input {
     width: 100%;
@@ -482,7 +546,6 @@ input {
     width: 100%;
     display: flex;
     overflow: auto;
-    min-height: 100vh;
     align-items: center;
     flex-direction: column;
 }
