@@ -23,7 +23,7 @@
                         <img :class="{'alert-arrow': isImgInfo}" @click="toggleInfo" src="@/assets/Collapse_Arrow.png" alt="arrow" style="cursor: pointer;">
                     </div>
                     <div class="hidden" :class="{'alert-content': isDivActive}" ref="contentInfo">
-                        <p>Pour rappel : les crédits vous permettent de visualiser les profils en mode nominatif (vous avez alors l’accès aux données personnelles des candidats : nom, données de contact).  Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule : </p>
+                        <p>Pour rappel : les crédits vous permettent de visualiser les profils en mode nominatif (vous avez alors l’accès aux données personnelles des candidats : nom, données de contact). Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule : </p>
                         <div class="formulaire-bouton1">
                             <span class="formulaire-text86"><span>Formule souscrite </span></span>
                         </div>
