@@ -1,0 +1,31 @@
+[
+    {
+        "max":145,
+        "title":"Product designer",
+        "subtitle":"Roche - Laboratoire pharmaceutique  / CDI",
+        "period":"juin 2018 - aujourd’hui ",
+        "city":"Lille (Hauts-de-France) - France",
+        "description": {
+            "heading": "Optimisation de l’expérience des patients : ",
+            "points": [
+                "Interview et analyse des comportements des utilisateurs",
+                "Préparation, administration et restitution des workshops",
+                "Définition des interfaces  : sketching, wireframe et prototype",
+                "Validation des parcours et des interactions avec les tests utilisateurs",
+                "Itération sur les produits digitaux avant développement"
+            ]
+        }
+        
+    },
+    {
+        "max":145,
+        "title":"Formateur UX design",
+        "subtitle":"ESD - École Supérieure du Digital",
+        "period":"septembre 2021 - aujourd’hui",
+        "city":"Paris (Ille-de-France) - France",
+        "description":{
+            "heading":"J'interviens auprès des master 1 sur le module UX design. Les étudiants sont amenés à créer un site internet en appliquant les méthodes de design thinking et en optimisant l'expérience utilisateur.",
+            "points":[]
+        }
+    }
+]

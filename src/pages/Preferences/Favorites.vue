@@ -17,7 +17,7 @@
                     <!-- <HorizontalProfileCard :target="'Candidates'"></HorizontalProfileCard> -->
                     <HorizontalProfileCard :target="'Favorites'"></HorizontalProfileCard>
                     <HorizontalProfileCard :target="'Favorites'"></HorizontalProfileCard>
-                    <SeeMoreButtonTransparent></SeeMoreButtonTransparent>
+                    <SeeMoreButton :transparent="true"></SeeMoreButton>
                 </div>
 
             </div>
@@ -39,7 +39,7 @@ import ExpandableDialogue from '../../components/popups/ExpandableDialogue.vue'
 import HorizontalProfileCard from '../../components/cards/HorizontalProfileCard.vue'
 import CustomDialogue from "@/components/popups/CustomDialogue.vue";
 import Header from "@/layout/Header.vue";
-import SeeMoreButtonTransparent from "../../components/inputs/SeeMoreButtonTransparent"
+import SeeMoreButton from "../../components/inputs/SeeMoreButton"
 
 export default {
     name: 'Favorite',
@@ -50,7 +50,7 @@ export default {
         HorizontalProfileCard,
         CustomDialogue,
         Header,
-        SeeMoreButtonTransparent
+        SeeMoreButton
     },
     methods: {
         ...mapMutations(['setActiveBreadcrumb']),
