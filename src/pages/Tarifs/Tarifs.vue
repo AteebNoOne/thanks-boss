@@ -240,6 +240,94 @@
       </div>
     </div>
   </div>
+  <div class="quelquesprcisions-container">
+    <div class="quelquesprcisions-quelquesprcisions">
+      <div class="quelquesprcisions-listedesavantages">
+        <div class="quelquesprcisions-forfaitjobs">
+          <span class="quelquesprcisions-text">
+            <span class="small-number">1</span> <span>Forfait jobs illimité</span>
+          </span>
+          <span class="quelquesprcisions-text02 CommonBody">
+            <span>
+              Vous êtes libres de publier un nombre d’annoces illimité. Votre
+              accès aux données candidatures reste toutefois limité au nombre de
+              crédits disponibles dans votre formule.
+            </span>
+          </span>
+        </div>
+        <div class="quelquesprcisions-matching">
+          <span class="quelquesprcisions-text04">
+            <span class="small-number">2</span> <span>Matching optimisé</span>
+          </span>
+          <span class="quelquesprcisions-text06 CommonBody">
+            <span>
+              Notre intelligence artificielle vous apporte un soutien qualitatif,
+              pour assurer un matching rapide &amp; personnalisé.
+            </span>
+          </span>
+        </div>
+        <div class="quelquesprcisions-sourcinganonyme">
+          <span class="quelquesprcisions-text08">
+            <span class="small-number">3</span> <span>Sourcing “anonyme” illimité</span>
+          </span>
+          <span class="quelquesprcisions-text10 CommonBody">
+            <span>
+              Vous pouvez consulter les détails de chaque profil (compétences,
+              expériences, parcours de formation) en illimité.L’accès aux données
+              personnelles des candidats (nom, données de contacts) est quant à
+              lui soumis à la gestion de crédits (cf. Sourcing “nominatif”).
+            </span>
+          </span>
+        </div>
+        <div class="quelquesprcisions-sourcingnominatif">
+          <span class="quelquesprcisions-text12">
+            <span class="small-number">4</span><span>Sourcing “nominatif”</span>
+          </span>
+          <span class="quelquesprcisions-text14 CommonBody">
+            <span>
+              <span>
+                Le sourcing en mode nominatif vous donne l’accès à des données
+                personnelles des candidats (nom, données de contacts). Il est
+                soumis à la gestion de crédits (1 crédit = 2 €) :
+              </span>
+              <br />
+              <span>Coût de consultation d’1 profil : 5 crédits (soit 10 €)</span>
+              <br />
+              <span>
+                Coût de consultation d’1 profil ayant postulé à votre annonce = 2
+                crédits (soit 4 €)
+              </span>
+              <br />
+              <span>
+                A noter : les crédits non-utilisés ne sont pas reportés d’un mois
+                à l’autre, à l’exception de la formule Custom qui prévoit une
+                gestion souple des crédits.
+              </span>
+            </span>
+          </span>
+        </div>
+      </div>
+      <div class="quelquesprcisions-entte">
+        <div class="quelquesprcisions-lightbulboutlinemoyen">
+          <div class="quelquesprcisions-group"></div>
+          <div class="quelquesprcisions-group1">
+            <div class="quelquesprcisions-group2">
+              <div class="quelquesprcisions-group3">
+                <img
+                  src="../../assets/Lightbulb_49.png"
+                  alt="VectorI4521"
+                  class="quelquesprcisions-vector"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="quelquesprcisions-text23 DesktopTitel2">
+          <span>Quelques précisions</span>
+        </span>
+      </div>
+    </div>
+  </div>
 </template>
   
 
@@ -256,11 +344,15 @@ export default {
 </script>
   
 <style scoped>
+
+.small-number {
+  font-size: 16px;
+   vertical-align: top;
+}
 .formules-container {
   width: 100%;
   display: flex;
   overflow: auto;
-  min-height: 100vh;
   align-items: center;
   flex-direction: column;
 }
@@ -1119,4 +1211,224 @@ export default {
   width: 125px;
   height: 107px;
   position: absolute;
-}</style>
+}
+
+.quelquesprcisions-container {
+  width: 100%;
+  display: flex;
+  overflow: auto;
+  min-height: 100vh;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 77px;
+}
+.quelquesprcisions-quelquesprcisions {
+  gap: 42px;
+  width: 785px;
+  height: 1070px;
+  display: flex;
+  position: relative;
+  align-items: flex-start;
+  flex-shrink: 0;
+  background-color: var(--dl-color-gray-light);
+}
+.quelquesprcisions-listedesavantages {
+  gap: 30px;
+  top: 181px;
+  left: 68px;
+  width: 648px;
+  display: flex;
+  padding: 0 10px 0 0;
+  position: absolute;
+  flex-grow: 1;
+  align-items: flex-start;
+  flex-shrink: 0;
+  flex-direction: column;
+}
+.quelquesprcisions-forfaitjobs {
+  gap: 33px;
+  width: 616px;
+  display: flex;
+  align-items: flex-start;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: center;
+}
+.quelquesprcisions-text {
+  color: rgba(0, 0, 0, 1);
+  height: auto;
+  font-size: 30px;
+  align-self: stretch;
+  font-style: Medium;
+  text-align: left;
+  font-family: Outfit;
+  font-weight: 500;
+  line-height: normal;
+  font-stretch: normal;
+  text-decoration: none;
+}
+.quelquesprcisions-text02 {
+  color: rgba(0, 0, 0, 1);
+  height: auto;
+  align-self: stretch;
+  text-align: left;
+  line-height: 140.9999966621399%;
+}
+.quelquesprcisions-matching {
+  gap: 33px;
+  width: 616px;
+  display: flex;
+  align-items: flex-start;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: center;
+}
+.quelquesprcisions-text04 {
+  color: rgba(0, 0, 0, 1);
+  height: auto;
+  font-size: 30px;
+  align-self: stretch;
+  font-style: Medium;
+  text-align: left;
+  font-family: Outfit;
+  font-weight: 500;
+  line-height: normal;
+  font-stretch: normal;
+  text-decoration: none;
+}
+.quelquesprcisions-text06 {
+  color: rgba(0, 0, 0, 1);
+  height: auto;
+  align-self: stretch;
+  text-align: left;
+  line-height: 140.9999966621399%;
+}
+.quelquesprcisions-sourcinganonyme {
+  gap: 33px;
+  display: flex;
+  align-self: stretch;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+}
+.quelquesprcisions-text08 {
+  color: rgba(0, 0, 0, 1);
+  height: auto;
+  font-size: 30px;
+  align-self: stretch;
+  font-style: Medium;
+  text-align: left;
+  font-family: Outfit;
+  font-weight: 500;
+  line-height: normal;
+  font-stretch: normal;
+  text-decoration: none;
+}
+.quelquesprcisions-text10 {
+  color: rgba(0, 0, 0, 1);
+  height: auto;
+  align-self: stretch;
+  text-align: left;
+  line-height: 140.9999966621399%;
+}
+.quelquesprcisions-sourcingnominatif {
+  gap: 33px;
+  display: flex;
+  align-self: stretch;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+}
+.quelquesprcisions-text12 {
+  color: rgba(0, 0, 0, 1);
+  height: auto;
+  font-size: 30px;
+  align-self: stretch;
+  font-style: Medium;
+  text-align: left;
+  font-family: Outfit;
+  font-weight: 500;
+  line-height: normal;
+  font-stretch: normal;
+  text-decoration: none;
+}
+.quelquesprcisions-text14 {
+  color: rgba(0, 0, 0, 1);
+  height: auto;
+  align-self: stretch;
+  text-align: left;
+  line-height: 140.9999966621399%;
+}
+.quelquesprcisions-entte {
+  gap: 50px;
+  top: 60px;
+  left: 71px;
+  width: 570px;
+  display: flex;
+  position: absolute;
+  align-items: center;
+  justify-content: center;
+}
+.quelquesprcisions-lightbulboutlinemoyen {
+  width: 81px;
+  height: 81px;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+.quelquesprcisions-group {
+  top: 0px;
+  left: 0px;
+  width: 81px;
+  height: 81px;
+  display: flex;
+  position: absolute;
+  align-items: flex-start;
+  flex-shrink: 1;
+}
+.quelquesprcisions-group1 {
+  top: 6.749873161315918px;
+  left: 16.87297248840332px;
+  width: 47.249996185302734px;
+  height: 67.5px;
+  display: flex;
+  position: absolute;
+  align-items: flex-start;
+  flex-shrink: 1;
+}
+.quelquesprcisions-group2 {
+  top: 0px;
+  left: 0px;
+  width: 47.249996185302734px;
+  height: 67.5px;
+  display: flex;
+  position: absolute;
+  align-items: flex-start;
+  flex-shrink: 1;
+}
+.quelquesprcisions-group3 {
+  top: 0px;
+  left: 0px;
+  width: 47.249996185302734px;
+  height: 67.5px;
+  display: flex;
+  position: absolute;
+  align-items: flex-start;
+  flex-shrink: 1;
+}
+.quelquesprcisions-vector {
+  top: 0px;
+  left: 0px;
+  width: 47px;
+
+  position: absolute;
+}
+.quelquesprcisions-text23 {
+  color: rgba(0, 0, 0, 1);
+  height: auto;
+  text-align: left;
+  line-height: 60px;
+}
+</style>
