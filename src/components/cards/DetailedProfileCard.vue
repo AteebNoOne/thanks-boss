@@ -136,12 +136,14 @@ export default {
   grid-gap: 15px;
   width: 478px;
   height: 113px;
+
 }
 .detailed-profile-badges-container-personal-details {
   display: flex;
   width: 478px;
   height: 25px;
   gap: 10px;
+  margin-bottom: 16px;
 }
 .personal-details {
   display: flex;
