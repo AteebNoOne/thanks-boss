@@ -128,8 +128,6 @@
             </div>
           </div>
           <div class="formules-vers-cta1">
-           
-   
               <!--  -->
               <div class="gererlaformule-prix" data-v-6e73a07e=""><span class="gererlaformule-text32"
                   data-v-6e73a07e=""><span class="gererlaformule-text33" data-v-6e73a07e="">99,99 € TTC / mois</span><br
@@ -543,8 +541,7 @@ export default {
   display: flex;
   overflow: hidden;
   position: relative;
-  box-shadow: 0px 0px 14px 4px #0000001F;
-
+  box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.11999999731779099);
   align-items: flex-start;
   flex-shrink: 0;
   border-radius: 10px;
@@ -559,7 +556,7 @@ export default {
   display: flex;
   padding: 30px 0;
   position: absolute;
-  box-shadow: 0px 0px 14px 4px rgba(0, 0, 0, 0.11999999731779099);
+  box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.11999999731779099);
   align-items: center;
   flex-shrink: 0;
   border-radius: 10px;
@@ -847,7 +844,7 @@ export default {
   display: flex;
   overflow: hidden;
   position: relative;
-  box-shadow: 0px 0px 14px 4px #0000001F;
+  box-shadow: 0px 0px 16px 0px rgba(0, 0, 0, 0.11999999731779099);
   align-items: flex-start;
   flex-shrink: 0;
   border-radius: 10px;
