@@ -1,5 +1,6 @@
 <template>
   <Header title="Tarifs" image="tarifs" />
+  <div class="mycontainer--bg mycontainer--ellipsis" >
   <div class="formules-container">
     <div class="formules-formules">
       <div class="formules-starter">
@@ -328,6 +329,7 @@
       </div>
     </div>
   </div>
+</div>
 </template>
   
 
@@ -344,6 +346,15 @@ export default {
 </script>
   
 <style scoped>
+
+.mycontainer--bg {
+    background-image: url("@/assets/visuel_TB_grand.png"), url("@/assets/Ellipse_0.png");
+}
+
+.mycontainer--ellipsis {
+    /* Last value e.g. 700 is vertical to move ellipsis */
+    background-position: 0px 800px, 1246px 2304px;
+}
 
 .small-number {
   font-size: 16px;
