@@ -10,7 +10,7 @@
         <DetailedProfileCard :data="profileData"></DetailedProfileCard>
         <div class="detailed-info-container mycontainer--bg">
           <div class="detailed-info">
-            <PersonalContactCard :data="contactData"></PersonalContactCard>
+            <PersonalContactCard :data="profileData.contactDetails"></PersonalContactCard>
             <PersonalMyProfileCard :data="contactData"></PersonalMyProfileCard>
             <PersonalExperienceCard
               :cardTitle="'Expérience professionnelle'"
