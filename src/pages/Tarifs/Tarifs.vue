@@ -1,6 +1,6 @@
 <template>
-    <Header title="Tarifs" image="tarifs" />
-    <div class="formules-container">
+  <Header title="Tarifs" image="tarifs" />
+  <div class="formules-container">
     <div class="formules-formules">
       <div class="formules-starter">
         <div class="formules-formule">
@@ -16,33 +16,21 @@
             </span>
             <div class="formules-avantages">
               <div class="formules-avantage2">
-                <img
-                  src="../../assets/tick-black.png"
-                  alt="Checkgrand4521"
-                  class="formules-checkgrand"
-                />
+                <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand" />
                 <span class="formules-text06">
                   <span class="formules-text07">Forfait jobs illimité</span>
                   <span class="formules-text08">1</span>
                 </span>
               </div>
               <div class="formules-avantage3">
-                <img
-                  src="../../assets/tick-black.png"
-                  alt="Checkgrand4521"
-                  class="formules-checkgrand01"
-                />
+                <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand01" />
                 <span class="formules-text09">
                   <span class="formules-text10">Matching optimisé</span>
                   <span class="formules-text11">2</span>
                 </span>
               </div>
               <div class="formules-avantage5">
-                <img
-                  src="../../assets/tick-black.png"
-                  alt="Checkgrand4521"
-                  class="formules-checkgrand02"
-                />
+                <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand02" />
                 <span class="formules-text12">
                   <span>
                     Sourcing “anonyme” illimité 3
@@ -51,11 +39,7 @@
                 </span>
               </div>
               <div class="formules-avantage4">
-                <img
-                  src="../../assets/tick-black.png"
-                  alt="Checkgrand4521"
-                  class="formules-checkgrand03"
-                />
+                <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand03" />
                 <span class="formules-text14">
                   <span class="formules-text15">
                     Sourcing “nominatif” :7 crédits / mois 4
@@ -85,11 +69,7 @@
             </span>
           </div>
         </div>
-        <img
-          src="../../assets/corner_3.png"
-          alt="visuelTB4521"
-          class="formules-visuel-tb"
-        />
+        <img src="../../assets/corner_3.png" alt="visuelTB4521" class="formules-visuel-tb" />
       </div>
       <div class="formules-pack-pro">
         <div class="formules-formule1">
@@ -108,41 +88,25 @@
             </span>
             <div class="formules-avantages1">
               <div class="formules-avantage21">
-                <img
-                  src="../../assets/tick-black.png"
-                  alt="Checkgrand4521"
-                  class="formules-checkgrand04"
-                />
+                <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand04" />
                 <span class="formules-text29">
                   <span>Forfait jobs illimité 1</span>
                 </span>
               </div>
               <div class="formules-avantage31">
-                <img
-                  src="../../assets/tick-black.png"
-                  alt="Checkgrand4521"
-                  class="formules-checkgrand05"
-                />
+                <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand05" />
                 <span class="formules-text31">
                   <span>Matching optimisé 2</span>
                 </span>
               </div>
               <div class="formules-avantage41">
-                <img
-                  src="../../assets/tick-black.png"
-                  alt="Checkgrand4521"
-                  class="formules-checkgrand06"
-                />
+                <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand06" />
                 <span class="formules-text33">
                   <span>Sourcing “anonyme” illimité 3</span>
                 </span>
               </div>
               <div class="formules-avantage8">
-                <img
-                  src="../../assets/tick-black.png"
-                  alt="Checkgrand4521"
-                  class="formules-checkgrand07"
-                />
+                <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand07" />
                 <span class="formules-text35">
                   <span class="formules-text36">
                     Sourcing “nominatif” :62 crédits / mois 4
@@ -150,21 +114,13 @@
                 </span>
               </div>
               <div class="formules-avantage51">
-                <img
-                  src="../../assets/tick-black.png"
-                  alt="Checkgrand4521"
-                  class="formules-checkgrand08"
-                />
+                <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand08" />
                 <span class="formules-text37 CommonBodyGrandGras">
                   <span>Visibilité augmentée</span>
                 </span>
               </div>
               <div class="formules-avantage6">
-                <img
-                  src="../../assets/tick-black.png"
-                  alt="Checkgrand4521"
-                  class="formules-checkgrand09"
-                />
+                <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand09" />
                 <span class="formules-text39 CommonBodyGrandGras">
                   <span>Zéro publicité</span>
                 </span>
@@ -172,19 +128,19 @@
             </div>
           </div>
           <div class="formules-vers-cta1">
-            <div class="formules-prix1">
-              <span class="formules-text41">
-                <span class="formules-text42">99,99 € TTC / mois</span>
-                <span class="formules-text43">
-                  <span>Economisez 20% =&gt; 1.60€ le crédit</span>
-                  <br />
-                  <span></span>
-                </span>
-                <span class="formules-text47">89,99 € TTC / mois (annuel)</span>
-                <span class="formules-text48"></span>
-                <span>Economisez 10% supplémentaires</span>
-              </span>
-            </div>
+           
+   
+              <!--  -->
+              <div class="gererlaformule-prix" data-v-6e73a07e=""><span class="gererlaformule-text32"
+                  data-v-6e73a07e=""><span class="gererlaformule-text33" data-v-6e73a07e="">99,99 € TTC / mois</span><br
+                    class="gererlaformule-text34" data-v-6e73a07e=""><span class="gererlaformule-text35"
+                    data-v-6e73a07e=""> Economisez 10% supplémentaires </span><br class="gererlaformule-text36"
+                    data-v-6e73a07e=""><span class="gererlaformule-text37" data-v-6e73a07e=""> 89,99 € TTC / mois (annuel)
+                  </span><span class="gererlaformule-text38" data-v-6e73a07e=""></span><br class="gererlaformule-text39"
+                    data-v-6e73a07e=""><span class="gererlaformule-text40" data-v-6e73a07e=""> Economisez 20% =&gt; 1.60€
+                    le crédit </span><br data-v-6e73a07e=""></span></div>
+              <!--  -->
+          
             <div class="formules-cta1">
               <span class="formules-text50"><span>C’est parti !</span></span>
             </div>
@@ -200,11 +156,7 @@
             </span>
           </div>
         </div>
-        <img
-          src="../../assets/corner_1.png"
-          alt="visuelTB4521"
-          class="formules-visuel-tb1"
-        />
+        <img src="../../assets/corner_1.png" alt="visuelTB4521" class="formules-visuel-tb1" />
       </div>
       <div class="formules-custom">
         <div class="formules-formule2">
@@ -218,41 +170,25 @@
             </span>
             <div class="formules-avantages2">
               <div class="formules-avantage52">
-                <img
-                  src="../../assets/tick-white.png"
-                  alt="Checkgrand4521"
-                  class="formules-checkgrand10"
-                />
+                <img src="../../assets/tick-white.png" alt="Checkgrand4521" class="formules-checkgrand10" />
                 <span class="formules-text61">
                   <span>Forfait jobs illimité 1</span>
                 </span>
               </div>
               <div class="formules-avantage32">
-                <img
-                  src="../../assets/tick-white.png"
-                  alt="Checkgrand4521"
-                  class="formules-checkgrand11"
-                />
+                <img src="../../assets/tick-white.png" alt="Checkgrand4521" class="formules-checkgrand11" />
                 <span class="formules-text63">
                   <span>Matching optimisé 2</span>
                 </span>
               </div>
               <div class="formules-avantage42">
-                <img
-                  src="../../assets/tick-white.png"
-                  alt="Checkgrand4521"
-                  class="formules-checkgrand12"
-                />
+                <img src="../../assets/tick-white.png" alt="Checkgrand4521" class="formules-checkgrand12" />
                 <span class="formules-text65">
                   <span>Sourcing “anonyme” illimité 3</span>
                 </span>
               </div>
               <div class="formules-avantage22">
-                <img
-                  src="../../assets/tick-white.png"
-                  alt="Checkgrand4521"
-                  class="formules-checkgrand13"
-                />
+                <img src="../../assets/tick-white.png" alt="Checkgrand4521" class="formules-checkgrand13" />
                 <span class="formules-text67">
                   <span class="formules-text68">
                     Sourcing “nominatif” : nombre de crédits libre
@@ -265,11 +201,7 @@
                 </span>
               </div>
               <div class="formules-avantage61">
-                <img
-                  src="../../assets/tick-white.png"
-                  alt="Checkgrand4521"
-                  class="formules-checkgrand14"
-                />
+                <img src="../../assets/tick-white.png" alt="Checkgrand4521" class="formules-checkgrand14" />
                 <span class="formules-text70 CommonBody">
                   <span>
                     A partir de 62 crédits souscrits, vous profiterez d’une
@@ -306,11 +238,7 @@
             </span>
           </div>
         </div>
-        <img
-          src="../../assets/corner_2.png"
-          alt="visuelTB4521"
-          class="formules-visuel-tb2"
-        />
+        <img src="../../assets/corner_2.png" alt="visuelTB4521" class="formules-visuel-tb2" />
       </div>
     </div>
   </div>
@@ -321,10 +249,10 @@
 <script>
 import Header from "@/layout/Header.vue";
 export default {
-    name: 'Tarifs',
-    components: {
-        Header,
-    },
+  name: 'Tarifs',
+  components: {
+    Header,
+  },
 }
 
 </script>
@@ -338,6 +266,7 @@ export default {
   align-items: center;
   flex-direction: column;
 }
+
 .formules-formules {
   gap: 26px;
   width: 1321px;
@@ -346,6 +275,7 @@ export default {
   align-items: flex-start;
   flex-shrink: 0;
 }
+
 .formules-starter {
   width: 423px;
   height: 824px;
@@ -356,6 +286,7 @@ export default {
   flex-shrink: 0;
   border-radius: 10px;
 }
+
 .formules-formule {
   gap: 20px;
   top: 0px;
@@ -373,24 +304,28 @@ export default {
   justify-content: space-between;
   background-color: rgba(251, 222, 47, 1);
 }
+
 .formules-frame54 {
   gap: 20px;
   display: flex;
   align-items: center;
   flex-direction: column;
 }
+
 .formules-text {
   color: rgba(0, 0, 0, 1);
   height: auto;
   text-align: center;
   line-height: 140.9999966621399%;
 }
+
 .formules-text02 {
   color: rgba(0, 0, 0, 1);
   height: auto;
   text-align: center;
   line-height: normal;
 }
+
 .formules-text04 {
   color: rgba(0, 0, 0, 1);
   width: 334px;
@@ -398,6 +333,7 @@ export default {
   text-align: center;
   line-height: 140.9999966621399%;
 }
+
 .formules-avantages {
   gap: 5px;
   width: 423px;
@@ -407,15 +343,18 @@ export default {
   flex-shrink: 0;
   flex-direction: column;
 }
+
 .formules-avantage2 {
   gap: 10px;
   display: flex;
   align-items: flex-start;
 }
+
 .formules-checkgrand {
   width: 26px;
   height: 26px;
 }
+
 .formules-text06 {
   color: rgba(0, 0, 0, 1);
   height: auto;
@@ -428,21 +367,26 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-text07 {
   font-weight: 300;
 }
+
 .formules-text08 {
   font-weight: 500;
 }
+
 .formules-avantage3 {
   gap: 10px;
   display: flex;
   align-items: flex-start;
 }
+
 .formules-checkgrand01 {
   width: 26px;
   height: 26px;
 }
+
 .formules-text09 {
   color: rgba(0, 0, 0, 1);
   height: auto;
@@ -455,21 +399,26 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-text10 {
   font-weight: 300;
 }
+
 .formules-text11 {
   font-weight: 500;
 }
+
 .formules-avantage5 {
   gap: 10px;
   display: flex;
   align-items: flex-start;
 }
+
 .formules-checkgrand02 {
   width: 26px;
   height: 26px;
 }
+
 .formules-text12 {
   color: rgba(0, 0, 0, 1);
   height: auto;
@@ -482,15 +431,18 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-avantage4 {
   gap: 10px;
   display: flex;
   align-items: flex-start;
 }
+
 .formules-checkgrand03 {
   width: 26px;
   height: 26px;
 }
+
 .formules-text14 {
   color: rgba(0, 0, 0, 1);
   height: auto;
@@ -503,9 +455,11 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-text15 {
   font-weight: 500;
 }
+
 .formules-vers-cta {
   gap: 30px;
   display: flex;
@@ -513,6 +467,7 @@ export default {
   align-items: center;
   flex-direction: column;
 }
+
 .formules-prix {
   gap: 10px;
   width: 423px;
@@ -526,12 +481,14 @@ export default {
   border-width: 1px 0;
   justify-content: center;
 }
+
 .formules-text16 {
   color: rgba(0, 0, 0, 1);
   height: auto;
   text-align: center;
   line-height: 140.9999966621399%;
 }
+
 .formules-cta {
   gap: 10px;
   display: flex;
@@ -542,6 +499,7 @@ export default {
   justify-content: center;
   background-color: rgba(0, 0, 0, 1);
 }
+
 .formules-text18 {
   color: rgba(255, 255, 255, 1);
   height: auto;
@@ -554,6 +512,7 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-text20 {
   color: rgba(0, 0, 0, 1);
   height: auto;
@@ -566,15 +525,18 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-text21 {
   text-decoration: NONE;
 }
+
 .formules-visuel-tb {
 
   width: 107px;
 
   position: absolute;
 }
+
 .formules-pack-pro {
   width: 423px;
   height: 824px;
@@ -587,6 +549,7 @@ export default {
   flex-shrink: 0;
   border-radius: 10px;
 }
+
 .formules-formule1 {
   gap: 20px;
   top: 0px;
@@ -596,31 +559,35 @@ export default {
   display: flex;
   padding: 30px 0;
   position: absolute;
-  box-shadow: 0px 0px 14px 4px rgba(0, 0, 0, 0.11999999731779099) ;
+  box-shadow: 0px 0px 14px 4px rgba(0, 0, 0, 0.11999999731779099);
   align-items: center;
   flex-shrink: 0;
   border-radius: 10px;
   flex-direction: column;
   background-color: rgba(255, 255, 255, 1);
 }
+
 .formules-frame55 {
   gap: 20px;
   display: flex;
   align-items: center;
   flex-direction: column;
 }
+
 .formules-text23 {
   color: rgba(0, 0, 0, 1);
   height: auto;
   text-align: center;
   line-height: 140.9999966621399%;
 }
+
 .formules-text25 {
   color: rgba(0, 0, 0, 1);
   height: auto;
   text-align: center;
   line-height: normal;
 }
+
 .formules-text27 {
   color: rgba(0, 0, 0, 1);
   width: 334px;
@@ -628,6 +595,7 @@ export default {
   text-align: center;
   line-height: 140.9999966621399%;
 }
+
 .formules-avantages1 {
   gap: 5px;
   width: 423px;
@@ -637,15 +605,18 @@ export default {
   flex-shrink: 0;
   flex-direction: column;
 }
+
 .formules-avantage21 {
   gap: 10px;
   display: flex;
   align-items: center;
 }
+
 .formules-checkgrand04 {
   width: 26px;
   height: 26px;
 }
+
 .formules-text29 {
   color: rgba(0, 0, 0, 1);
   height: auto;
@@ -658,15 +629,18 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-avantage31 {
   gap: 10px;
   display: flex;
   align-items: center;
 }
+
 .formules-checkgrand05 {
   width: 26px;
   height: 26px;
 }
+
 .formules-text31 {
   color: rgba(0, 0, 0, 1);
   height: auto;
@@ -679,15 +653,18 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-avantage41 {
   gap: 10px;
   display: flex;
   align-items: center;
 }
+
 .formules-checkgrand06 {
   width: 26px;
   height: 26px;
 }
+
 .formules-text33 {
   color: rgba(0, 0, 0, 1);
   height: auto;
@@ -700,15 +677,18 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-avantage8 {
   gap: 10px;
   display: flex;
   align-items: flex-start;
 }
+
 .formules-checkgrand07 {
   width: 26px;
   height: 26px;
 }
+
 .formules-text35 {
   color: rgba(0, 0, 0, 1);
   height: auto;
@@ -721,39 +701,47 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-text36 {
   font-weight: 500;
 }
+
 .formules-avantage51 {
   gap: 10px;
   display: flex;
   align-items: center;
 }
+
 .formules-checkgrand08 {
   width: 26px;
   height: 26px;
 }
+
 .formules-text37 {
   color: rgba(0, 0, 0, 1);
   height: auto;
   text-align: center;
   line-height: 140.9999966621399%;
 }
+
 .formules-avantage6 {
   gap: 10px;
   display: flex;
   align-items: center;
 }
+
 .formules-checkgrand09 {
   width: 26px;
   height: 26px;
 }
+
 .formules-text39 {
   color: rgba(0, 0, 0, 1);
   height: auto;
   text-align: center;
   line-height: 140.9999966621399%;
 }
+
 .formules-vers-cta1 {
   gap: 30px;
   display: flex;
@@ -761,6 +749,7 @@ export default {
   align-items: center;
   flex-direction: column;
 }
+
 .formules-prix1 {
   gap: 10px;
   width: 423px;
@@ -774,6 +763,7 @@ export default {
   border-width: 1px 0;
   justify-content: center;
 }
+
 .formules-text41 {
   color: rgba(0, 0, 0, 1);
   height: auto;
@@ -786,19 +776,24 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-text42 {
   color: rgba(0, 0, 0, 1);
 }
+
 .formules-text43 {
   color: var(--dl-color-feedback-information);
   font-weight: 500;
 }
+
 .formules-text47 {
   font-weight: 300;
 }
+
 .formules-text48 {
   color: rgba(0, 0, 0, 1);
 }
+
 .formules-cta1 {
   gap: 10px;
   display: flex;
@@ -809,6 +804,7 @@ export default {
   justify-content: center;
   background-color: rgba(0, 0, 0, 1);
 }
+
 .formules-text50 {
   color: rgba(255, 255, 255, 1);
   height: auto;
@@ -821,6 +817,7 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-text52 {
   color: rgba(0, 0, 0, 1);
   height: auto;
@@ -833,25 +830,29 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-text53 {
   text-decoration: NONE;
 }
+
 .formules-visuel-tb1 {
   width: 108px;
   height: 86px;
   position: absolute;
 }
+
 .formules-custom {
   width: 423px;
   height: 824px;
   display: flex;
   overflow: hidden;
   position: relative;
-    box-shadow: 0px 0px 14px 4px #0000001F;
+  box-shadow: 0px 0px 14px 4px #0000001F;
   align-items: flex-start;
   flex-shrink: 0;
   border-radius: 10px;
 }
+
 .formules-formule2 {
   gap: 20px;
   top: 0px;
@@ -861,7 +862,7 @@ export default {
   display: flex;
   padding: 30px 0;
   position: absolute;
-  box-shadow: 0px 0px 14px 4px rgba(0, 0, 0, 0.11999999731779099) ;
+  box-shadow: 0px 0px 14px 4px rgba(0, 0, 0, 0.11999999731779099);
   align-items: center;
   flex-shrink: 0;
   border-radius: 10px;
@@ -869,24 +870,28 @@ export default {
   justify-content: space-between;
   background-color: rgba(0, 0, 0, 1);
 }
+
 .formules-frame56 {
   gap: 20px;
   display: flex;
   align-items: center;
   flex-direction: column;
 }
+
 .formules-text55 {
   color: rgba(255, 255, 255, 1);
   height: auto;
   text-align: center;
   line-height: 140.9999966621399%;
 }
+
 .formules-text57 {
   color: rgba(255, 255, 255, 1);
   height: auto;
   text-align: center;
   line-height: normal;
 }
+
 .formules-text59 {
   color: rgba(255, 255, 255, 1);
   width: 334px;
@@ -894,6 +899,7 @@ export default {
   text-align: center;
   line-height: 140.9999966621399%;
 }
+
 .formules-avantages2 {
   gap: 5px;
   width: 423px;
@@ -903,15 +909,18 @@ export default {
   flex-shrink: 0;
   flex-direction: column;
 }
+
 .formules-avantage52 {
   gap: 10px;
   display: flex;
   align-items: center;
 }
+
 .formules-checkgrand10 {
   width: 26px;
   height: 26px;
 }
+
 .formules-text61 {
   color: rgba(255, 255, 255, 1);
   height: auto;
@@ -924,15 +933,18 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-avantage32 {
   gap: 10px;
   display: flex;
   align-items: center;
 }
+
 .formules-checkgrand11 {
   width: 26px;
   height: 26px;
 }
+
 .formules-text63 {
   color: rgba(255, 255, 255, 1);
   height: auto;
@@ -945,15 +957,18 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-avantage42 {
   gap: 10px;
   display: flex;
   align-items: center;
 }
+
 .formules-checkgrand12 {
   width: 26px;
   height: 26px;
 }
+
 .formules-text65 {
   color: rgba(255, 255, 255, 1);
   height: auto;
@@ -966,6 +981,7 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-avantage22 {
   gap: 10px;
   display: flex;
@@ -973,10 +989,12 @@ export default {
   align-items: flex-start;
   flex-shrink: 0;
 }
+
 .formules-checkgrand13 {
   width: 26px;
   height: 26px;
 }
+
 .formules-text67 {
   color: rgba(255, 255, 255, 1);
   height: auto;
@@ -990,12 +1008,15 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-text68 {
   font-weight: 500;
 }
+
 .formules-text69 {
   font-weight: 400;
 }
+
 .formules-avantage61 {
   gap: 10px;
   display: flex;
@@ -1003,10 +1024,12 @@ export default {
   align-items: flex-start;
   flex-shrink: 0;
 }
+
 .formules-checkgrand14 {
   width: 26px;
   height: 26px;
 }
+
 .formules-text70 {
   color: rgba(255, 255, 255, 1);
   height: auto;
@@ -1014,6 +1037,7 @@ export default {
   text-align: left;
   line-height: 140.9999966621399%;
 }
+
 .formules-vers-cta2 {
   gap: 30px;
   display: flex;
@@ -1021,6 +1045,7 @@ export default {
   align-items: center;
   flex-direction: column;
 }
+
 .formules-prix2 {
   gap: 10px;
   width: 423px;
@@ -1034,6 +1059,7 @@ export default {
   border-width: 1px 0;
   justify-content: center;
 }
+
 .formules-text72 {
   color: rgba(255, 255, 255, 1);
   height: auto;
@@ -1046,9 +1072,11 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-text73 {
   font-weight: 500;
 }
+
 .formules-cta2 {
   gap: 10px;
   display: flex;
@@ -1059,6 +1087,7 @@ export default {
   justify-content: center;
   background-color: rgba(255, 255, 255, 1);
 }
+
 .formules-text78 {
   color: rgba(0, 0, 0, 1);
   height: auto;
@@ -1071,6 +1100,7 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-text80 {
   color: rgba(255, 255, 255, 1);
   height: auto;
@@ -1083,12 +1113,13 @@ export default {
   font-stretch: normal;
   text-decoration: none;
 }
+
 .formules-text81 {
   text-decoration: NONE;
 }
+
 .formules-visuel-tb2 {
   width: 125px;
   height: 107px;
   position: absolute;
-}
-</style>
+}</style>
