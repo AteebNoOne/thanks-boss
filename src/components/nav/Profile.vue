@@ -17,23 +17,34 @@
           </ol>
         </div>
         <div class="nav-recruteurconnect-connexion">
-          <div class="nav-recruteurconnect-compteentreprise1"  @click="toggleDropdown">
+          <div class="nav-recruteurconnect-compteentreprise1" @click="toggleDropdown">
             <img src="../../assets/nav/Vector.png" alt="PersongrandI1110" class="nav-recruteurconnect-persongrand1" />
             <div class="dropdown">
               <img src="../../assets/nav/CollapseArrow.png" alt="CollapseArrowI1110" />
               <div class="dropdown-content" v-show="showDropdown" @mouseleave="toggleDropdown">
-                <ul class="no-bullets bottom-border">
-                  <li> <a href="/favorites">Favoris</a></li>
-                  <li><a href="/JobsPublished">Jobs publiés</a></li>
-                  <li><a href="/alerts">Alertes</a></li>
-                </ul>
-                <!-- Second List -->
-                <ul class="no-bullets" style="margin-top: 8px">
+                <!--  -->
+                <ol class="no-bullets bottom-border">
+                  <li v-for="(item, index) in dropDownItemsTop" :key="index" class=""
+                    :class="{ 'special-style': item.text === activeBreadcrumb }">
+                    <a :href="item.href" class="">
+                      {{ item.text }}
+                    </a>
+                  </li>
+                </ol>
+                <!-- <ul class="no-bullets" style="margin-top: 8px">
                   <li><a href="/BusinessAccountSettings">Compte entreprise</a></li>
                   <li><a href="" @click="onAction">Formule souscrite</a></li>
                   <li><a href="">Données d’identification</a></li>
                   <li><a href="">Déconnexion</a></li>
-                </ul>
+                </ul> -->
+                <ol class="no-bullets" style="margin-top: 8px">
+                  <li v-for="(item, index) in dropDownItemsBottom" :key="index" class=""
+                    :class="{ 'special-style': item.text === activeBreadcrumb }">
+                    <a :href="item.href" class="">
+                      {{ item.text }}
+                    </a>
+                  </li>
+                </ol>
               </div>
             </div>
           </div>
@@ -57,6 +68,18 @@ export default {
         { text: "Notre ADN", href: "#" },
         { text: "Tarifs", href: "#" },
       ],
+      dropDownItemsTop: [
+        { text: "Favoris", href: "/favorites" },
+        { text: "Jobs publiés", href: "/JobsPublished" },
+        { text: "Alertes", href: "/alerts" },
+      ],
+      dropDownItemsBottom: [
+        { text: "Compte entreprise", href: "/BusinessAccountSettings" },
+        { text: "Formule souscrite", href: "" },
+        { text: "Données d’identification", href: "" },
+        
+        { text: "Déconnexion", href: "" },
+      ],
       showDropdown: false, // new data property to control dropdown visibility
     };
   },
@@ -78,11 +101,11 @@ export default {
 
   
 <style scoped>
-
 li a {
   color: black;
   text-decoration: none;
 }
+
 .bottom-border {
   border-bottom: 1px solid black;
   padding-bottom: 110px;
@@ -98,6 +121,7 @@ li a {
   margin: 0;
 
 }
+
 .bottom-border li:last-child {
   margin-bottom: 8px;
 }
@@ -122,6 +146,7 @@ li a {
   background: #FFF;
   box-shadow: 0px 0px 14px 4px rgba(119, 93, 93, 0.12);
 }
+
 .special-style a {
   text-decoration: none;
   border-bottom: 3px solid #FBDE2F;
@@ -240,5 +265,6 @@ li a {
   width: 44px;
   height: 44px;
   position: absolute;
-}</style>
+}
+</style>
   
