@@ -317,7 +317,9 @@
         </div>
 
     </div>
-
+    <CustomDialogue v-if="showPopup" :scope="popupScope" :title="popupTitle" :description="popupDescription"
+    :option="popupOption" :singleButtonText="singleButtonText" :pairBtn1="pairBtn1" :pairBtn2="pairBtn2"
+    :checkBoxDescription="popupCheckBoxDescription" :onClose="handlePopupClose" @onAction="handlePopupAction" />
     <ShowJob v-if="showPrev" :title="prevTitle" :description="prevDescription" :onClose="handlePrevClose" />
 </template>
 
@@ -328,6 +330,7 @@ import CustomDialogue from "@/components/popups/CustomDialogue.vue";
 import ShowJob from "@/components/popups/ShowJob.vue";
 import Chip from "@/components/inputs/Chip";
 import ExpandableDialogue from '../../components/popups/ExpandableDialogue.vue'
+
 
 import { mapMutations } from 'vuex';
 export default {
@@ -423,12 +426,11 @@ export default {
             this.showPrev = true;
         },
         showSuccessPopup() {
-            this.showPopup = true;
-            this.popupScope = "success";
-            this.popupTitle = "Sauvegarde réussie !";
-            this.popupDescription =
-                "Les informations saisies ont bien été enregistrées.";
-        },
+      this.showPopup = true;
+      this.popupScope = "success";
+      this.popupTitle = "Sauvegarde réussie !";
+      this.popupDescription = "Les informations saisies ont bien été enregistrées.";
+    },
         handlePopupAction(action) {
             console.log("Popup action:", action);
             this.showPopup = false;
