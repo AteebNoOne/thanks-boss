@@ -1,8 +1,10 @@
 import { createRouter, createWebHistory } from "vue-router";
 import Register from "@/pages/RegisterLogin/Register";
 import Login from "@/pages/RegisterLogin/Login";
+import Success from "@/pages/PurchaseCorridor/Success.vue";
 import purchaseCorridorRoute from "@/router/purchaseCorridorRoute";
-import Home from "@/pages/Home/Home";
+import Paypal from "@/pages/PurchaseCorridor/Paypal.vue";
+import Home from "@/pages/Home/Home.vue";
 import Contact from "@/pages/Contact/Contact";
 import FormuleStarter from "@/pages/SubscribeFormula/CasFormuleStarter/FormuleStarter.vue";
 import FormuleStarterManage from "@/pages/SubscribeFormula/CasFormuleStarter/FormuleStarterManage.vue";
@@ -24,11 +26,12 @@ import JobsPublished from "@/pages/Preferences/JobsPublished.vue";
 import Alerts from "@/pages/Preferences/Alerts.vue";
 import DetailedProfileDialogue from "@/components/popups/DetailedProfileDialogue.vue";
 import Tarifs from "@/pages/Tarifs/Tarifs.vue";
-
+import BusinessAccount from "@/pages/BusinessAccount/BusinessAccount.vue";
+import VerifyingStripe from "@/pages/PurchaseCorridor/VerifyingStripe.vue";
 import store from "@/store";
 
 const routes = [
-  // Tarifs
+    // Tarifs
   {
     path: "/Tarifs",
     name: "Tarifs",
@@ -139,6 +142,11 @@ const routes = [
     name: "home",
     component: Home,
   },
+    {
+    path: "/BusinessAccount",
+    name: "BusinessAccount",
+    component: BusinessAccount,
+  },
   // auth
   {
     path: "/register",
@@ -165,7 +173,22 @@ const routes = [
     name: "DetailedProfileDialogue",
     component: DetailedProfileDialogue,
   },
-
+  {
+    path: "/success",
+    name: "success",
+    component: Success,
+  },
+  {
+    path: "/paypal",
+    name: "paypal",
+    component: Paypal,
+  },
+  {
+    path: "/VerifyingStripe",
+    name: "verifying_stripe",
+    component: VerifyingStripe,
+  },
+  
   // use purchaseCorridorRoute,
   ...purchaseCorridorRoute,
 ];

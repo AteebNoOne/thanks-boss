@@ -27,7 +27,7 @@
         <div class="formulaire-confirmer">
           <div class="formulaire-bouton">
             <span class="formulaire-text06">
-              <span>Votre compte Thanks Boss</span>
+              <span @click="goToAccount">Votre compte Thanks Boss</span>
             </span>
           </div>
         </div>
@@ -50,6 +50,12 @@
 <script>
 export default {
   name: 'SubscriptionStage5',
+  methods: {
+    // can be updated
+    goToAccount() {
+      this.$router.push('/BusinessAccount');
+    }
+  }
 }
 </script>
   
