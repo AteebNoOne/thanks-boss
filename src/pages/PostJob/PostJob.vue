@@ -360,14 +360,14 @@
 
 
 
-    <PrevDialogue v-if="showPrev" :title="prevTitle" :description="prevDescription" :onClose="handlePrevClose" />
+    <ShowJob v-if="showPrev" :title="prevTitle" :description="prevDescription" :onClose="handlePrevClose" />
 </template>
 
 <script>
 import Profile from "@/components/nav/Profile.vue";
 import SubMenu from "@/components/nav/SubMenu.vue";
 import CustomDialogue from "@/components/popups/CustomDialogue.vue";
-import PrevDialogue from "@/components/popups/PrevDialogue.vue";
+import ShowJob from "@/components/popups/ShowJob.vue";
 import Chip from "@/components/inputs/Chip";
 import ExpandableDialogue from '../../components/popups/ExpandableDialogue.vue'
 
@@ -379,7 +379,7 @@ export default {
         SubMenu,
         CustomDialogue,
         Chip,
-        PrevDialogue,
+        ShowJob,
         ExpandableDialogue
     },
     data() {
