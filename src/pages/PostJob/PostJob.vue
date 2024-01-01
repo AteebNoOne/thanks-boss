@@ -13,46 +13,6 @@
                 <SubMenu />
             </div>
             <div>
-                <!-- <div class="alert alert-info">
-                    <div class="alert-handle">
-                        <div>
-                            <img src="@/assets/crédits.png" alt="alert">
-                            <img src="@/assets/Info.png" alt="info" width="26px" height="26px" class="info-img">
-                            <p>7 crédits disponibles. </p>
-                        </div>
-                        <img :class="{ 'alert-arrow': isImgInfo }" @click="toggleInfo" src="@/assets/Collapse_Arrow.png"
-                            alt="arrow" style="cursor: pointer;">
-                    </div>
-                    <div class="hidden" :class="{ 'alert-content': isDivActive }" ref="contentInfo">
-                        <p>Pour rappel : les crédits vous permettent de visualiser les profils en mode nominatif (vous avez
-                            alors l’accès aux données personnelles des candidats : nom, données de contact). Pour augmenter
-                            le nombre de crédits à votre disposition, modifiez les paramètres de votre formule : </p>
-                        <div class="formulaire-bouton1">
-                            <span class="formulaire-text86"><span>Formule souscrite </span></span>
-                        </div>
-                    </div>
-                </div> -->
-
-
-                <!-- <div class="alert alert-warning">
-                    <div class="alert-handle">
-                        <div>
-                            <img src="@/assets/crédits.png" alt="alert">
-                            <img src="@/assets/payment-corridor/Warning.png" alt="info" width="26px" height="26px"
-                                class="info-img">
-                            <p>1 crédit disponible (crédit insuffisant pour consulter les profils en mode nominatif) </p>
-                        </div>
-                        <img :class="{ 'alert-arrow': isImgWarning }" @click="toggleWarning" src="@/assets/Collapse_Arrow.png"
-                            alt="arrow" style="cursor: pointer;">
-                    </div>
-                    <div class="hidden" :class="{ 'alert-content': isDivActive }" ref="contentWarning">
-                        <p>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule
-                            : </p>
-                        <div class="formulaire-bouton1">
-                            <span class="formulaire-text86"><span>Formule souscrite </span></span>
-                        </div>
-                    </div>
-                </div> -->
                 <div>
                     <ExpandableDialogue :scope="scopeInformation" :title="titleInformation"
                         :description="descriptionInformation" :onSide="true">
@@ -358,8 +318,6 @@
 
     </div>
 
-
-
     <ShowJob v-if="showPrev" :title="prevTitle" :description="prevDescription" :onClose="handlePrevClose" />
 </template>
 
@@ -391,8 +349,8 @@ export default {
             titleWarning: "1 crédit disponible (crédit insuffisant pour consulter les profils en mode nominatif) ",
             descriptionWarning: "<strong>Pour rappel :</strong><br> Une consultation “nominative” d’un profil identifié lors d’une recherche = 5 crédits ; Celle d’un profil ayant postulé à votre annonce = 2 crédits. <strong>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule :</strong>",
             showPrev: false,
-            prevTitle: "asdfds",
-            prevDescription: "SFASFASDF",
+            prevTitle: "",
+            prevDescription: "",
             placePlaceholderPrimary: "Mots clés",
             placePlaceholderSecondary: "Mots clés",
             showPopup: false,
@@ -430,43 +388,39 @@ export default {
     },
     methods: {
         removeChip(index) {
-        this.selected.splice(index, 1);
-    },
+            this.selected.splice(index, 1);
+        },
         ...mapMutations(['setActiveBreadcrumb']),
         updatePlaceholder(val) {
-      if (val === "keywords") {
-        this.keywordPlaceholder = "Ajouter";
-      } else {
-        this.placePlaceholder = "Ajouter";
-      }
-    },
-    resetPlaceholder(val) {
-      if (val === "keywords") {
-        this.keywordPlaceholder = "Mots clés";
-      } else {
-        this.placePlaceholder = "Mots clés";
-      }
-    },
-    updatePlaceholderA(val) {
-      if (val === "keywords") {
-        this.keywordPlaceholder = "Ajouter";
-      } else {
-        this.placePlaceholderA = "Ajouter";
-      }
-    },
-    resetPlaceholderA(val) {
-      if (val === "keywords") {
-        this.keywordPlaceholder = "Mots clés";
-      } else {
-        this.placePlaceholderA = "Mots clés";
-      }
-    },
+            if (val === "keywords") {
+                this.keywordPlaceholder = "Ajouter";
+            } else {
+                this.placePlaceholder = "Ajouter";
+            }
+        },
+        resetPlaceholder(val) {
+            if (val === "keywords") {
+                this.keywordPlaceholder = "Mots clés";
+            } else {
+                this.placePlaceholder = "Mots clés";
+            }
+        },
+        updatePlaceholderA(val) {
+            if (val === "keywords") {
+                this.keywordPlaceholder = "Ajouter";
+            } else {
+                this.placePlaceholderA = "Ajouter";
+            }
+        },
+        resetPlaceholderA(val) {
+            if (val === "keywords") {
+                this.keywordPlaceholder = "Mots clés";
+            } else {
+                this.placePlaceholderA = "Mots clés";
+            }
+        },
         showPrevPopup() {
             this.showPrev = true;
-            this.prevScope = "success";
-            this.prevTitle = "Sauvegarde réussie !";
-            this.prevDescription =
-                "Les informations saisies ont bien été enregistrées.";
         },
         showSuccessPopup() {
             this.showPopup = true;

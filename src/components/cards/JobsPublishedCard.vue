@@ -21,10 +21,7 @@
         <div class="jobs_published_location">
           <img src="@/assets/preferences/favorites/contact.svg" />
           <span>{{ contact }}</span>
-          <img
-            src="@/assets/preferences/favorites/experience.svg"
-            style="margin-left: 21px"
-          />
+          <img src="@/assets/preferences/favorites/experience.svg" style="margin-left: 21px" />
           <span>{{ experience }}</span>
         </div>
         <div class="jobs_published_date_and_button">
@@ -32,14 +29,16 @@
             <p>Publié : {{ date }}</p>
             <p>Expire : {{ date }}</p>
           </div>
-          <div >
+          <div>
             <CustomButton :ButtonName="'candidature'" :ButtonText="'Candidature'" @click="showCandidate"></CustomButton>
           </div>
         </div>
         <div class="line"></div>
         <div class="below-text">
-          <span><u>Détail annonce</u></span>
-          <span><u><a href="/FormuleDoubleManage" class="u-colour-black u-no-underline">Paramétrer la formule</a></u></span>
+          <!-- show job detail -->
+          <span @click="showPrevPopup"><u>Détail annonce</u></span>
+          <span><u><a href="/FormuleDoubleManage" class="u-colour-black u-no-underline">Paramétrer la
+                formule</a></u></span>
         </div>
       </div>
     </div>
@@ -48,6 +47,7 @@
 
   <CandidateDialogue v-if="seeCandidate" @close="seeCandidate = false"></CandidateDialogue>
   <ToArchiveDialogue v-if="archive" @onAction="handlePopupAction"></ToArchiveDialogue>
+  <ShowJob v-if="showPrev" :title="prevTitle" :description="prevDescription" :onClose="handlePrevClose" />
 </template>
 
 <script>
@@ -55,13 +55,15 @@ import CandidateDialogue from "../popups/CandidateDialogue"
 import ToArchiveDialogue from "../popups/ToArchiveDialogue"
 import CustomButton from "../inputs/CustomButton"
 import DropDown from "../inputs/DropDown"
+import ShowJob from "@/components/popups/ShowJob.vue";
 export default {
   name: "JobsPublishedCard",
-  components:{
+  components: {
     CandidateDialogue,
     ToArchiveDialogue,
     CustomButton,
-    DropDown
+    DropDown,
+    ShowJob
   },
   props: {
     picture: {
@@ -98,30 +100,39 @@ export default {
       fullName: "Nom Prenom",
       nominative: false,
       options: false,
-      seeCandidate:false,
-      archive:false,
+      seeCandidate: false,
+      archive: false,
       dropdownOptions: {
-        name: ["Publié","Archivé"],
-        color: ["blue",""],
+        name: ["Publié", "Archivé"],
+        color: ["blue", ""],
       },
+      prevTitle: "",
+      prevDescription: "",
+      showPrev: false, // Add this line
     };
 
   },
   methods: {
+    showPrevPopup() {
+      this.showPrev = true;
+    },
+    handlePrevClose() {
+      this.showPrev = false;
+    },
     showOptions() {
       this.options = !this.options;
     },
-    showCandidate(){
+    showCandidate() {
       this.seeCandidate = !this.seeCandidate;
     },
-    toggleArchivePopup(){
+    toggleArchivePopup() {
       this.archive = !this.archive;
     },
     handlePopupAction(payload) {
       this.toggleArchivePopup();
     },
-    handleSelectedOption(payload){
-      if(payload === "Archivé"){
+    handleSelectedOption(payload) {
+      if (payload === "Archivé") {
         this.toggleArchivePopup();
       }
     }
@@ -154,6 +165,7 @@ export default {
 .picture-container {
   margin: auto;
 }
+
 .picture-container-border {
   border: 1px solid #c4c4c4;
   border-radius: 10px;
@@ -172,6 +184,7 @@ export default {
   display: flex;
   justify-content: space-between;
 }
+
 .jobs_published-title label {
   font-size: 30px;
   font-weight: 500;
@@ -183,6 +196,7 @@ export default {
   justify-content: space-between;
   cursor: pointer;
 }
+
 .jobs_published-button-container button {
   border: 1px solid #5173d7;
   width: 64px;
@@ -205,14 +219,16 @@ export default {
   padding: 5px, 20px, 5px, 20px;
 }
 
-.jobs_published_options button{
-  margin-left:65px;
-  margin-top:5px;
+.jobs_published_options button {
+  margin-left: 65px;
+  margin-top: 5px;
 }
+
 .jobs_published_options:hover {
   background-color: #e5e5e5;
-  cursor:pointer;
+  cursor: pointer;
 }
+
 .jobs_published-button-container img {
   width: 45px;
   height: 44px;
@@ -229,10 +245,11 @@ export default {
 .jobs_published_location {
   display: flex;
   justify-content: left;
-  width:325px;
-  height:25px;
+  width: 325px;
+  height: 25px;
   margin-bottom: 20px;
 }
+
 .jobs_published_location img,
 .jobs_published_location span {
   margin-top: auto;
@@ -243,6 +260,7 @@ export default {
 .jobs_published_location2 span {
   margin-left: 2%;
 }
+
 .jobs_published_about {
   display: flex;
   gap: 20px;
@@ -266,11 +284,11 @@ export default {
   border: 1px solid black;
   background-color: white;
   border-radius: 50px;
-  padding-left:25px;
-  padding-right:25px;
+  padding-left: 25px;
+  padding-right: 25px;
   width: fit-content;
   height: 41px;
-  height:100%;
+  height: 100%;
 }
 
 .line {
@@ -284,6 +302,7 @@ export default {
   display: flex;
   justify-content: right;
 }
+
 .below-text span {
   margin-left: 10px;
 }
