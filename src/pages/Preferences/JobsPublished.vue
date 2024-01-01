@@ -22,10 +22,8 @@
             <ToggleButton :name="'Archivé'"></ToggleButton>
           </div>
           <div>
-            <JobsPublishedCard />
-            <JobsPublishedCard />
-            <JobsPublishedCard />
-            <SeeMoreButton :transparent="true"></SeeMoreButton>
+            <JobsPublishedCard v-for="n in jobsPublishedCardCount" :key="n" />
+            <SeeMoreButton :transparent="true" @click="addJobsPublishedCard"></SeeMoreButton>
           </div>
         </div>
       </div>
@@ -37,7 +35,6 @@
       :option="popupOption" :singleButtonText="singleButtonText" :pairBtn1="pairBtn1" :pairBtn2="pairBtn2"
       :checkBoxDescription="popupCheckBoxDescription" :onClose="handlePopupClose" @onAction="handlePopupAction" />
   </div>
-  
 </template>
 
 <script>
@@ -65,6 +62,9 @@ export default {
     SeeMoreButton
   },
   methods: {
+    addJobsPublishedCard() {
+      this.jobsPublishedCardCount++;
+    },
     ...mapMutations(["setActiveBreadcrumb"]),
     showWarningPopup() {
       this.showPopup = true;
@@ -117,6 +117,7 @@ export default {
       singleButtonText: "",
       pairBtn1: "",
       pairBtn2: "",
+      jobsPublishedCardCount: 3, // Initial count of displayed cards
     }
   }
 };
