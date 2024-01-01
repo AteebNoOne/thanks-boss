@@ -44,7 +44,7 @@
             </p>
         </div>
         <!-- cards -->
-        <div class="carousel">
+        <div v-for="n in carouselCount" :key="n" class="carousel">
             <div class="d-flex">
                 <div class="profiles-wrapper">
                     <img src="../../assets/Back.png" alt="Back" class="arrow arrow-left" @click="prevProfile" />
@@ -52,12 +52,10 @@
                     <img src="../../assets/Forward.png" alt="Forward" class="arrow arrow-right" @click="nextProfile" />
                 </div>
             </div>
-            <div class="see-more">
-                <button>Voir plus<img src="@/assets/recharche/down.svg" /></button>
-            </div>
-            <!--  -->
         </div>
-
+        <div class="see-more">
+            <button @click="addCarousel">Voir plus<img src="@/assets/recharche/down.svg" /></button>
+        </div>
 
         <div>
             <div v-for="n in bannerCount" :key="n" class="two-column-container">
@@ -142,6 +140,9 @@ export default {
             profiles: [1, 2, 3], // Extend this list as needed
             currentIndex: 0,
             bannerCount: 1, // Starts with one banner
+            carouselCount: 1, // Starts with one carousel
+
+         
         };
     },
     computed: {
@@ -158,6 +159,10 @@ export default {
         }
     },
     methods: {
+        addCarousel() {
+            this.carouselCount++;
+
+        },
         goToTarifsPage() {
             this.$router.push('/tarifs');
 
