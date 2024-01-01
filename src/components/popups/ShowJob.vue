@@ -5,7 +5,7 @@
                 <div class="close">
                     <img style="cursor: pointer;" src="@/assets/popups/petit.png" alt="close" @click="onClose">
                 </div>
-                <div class="candidate-content-wrapper">
+                <div class="candidate-content-wrapper white">
                     <div class="prev-header">
                         <div class="header-container">
                             <div>
@@ -167,15 +167,22 @@ export default {
 </script>
   
 <style scoped>
+.white {
+
+}
 
 div.candidate-content-wrapper {
   height: 950px;
   overflow-x: hidden;
   overflow-y: auto;
-  margin: auto;
+ 
   margin-top: -4px;
+margin-right: 6px;
+
 
 }
+
+
 
 div.candidate-content-wrapper::-webkit-scrollbar {
   width: 21px;
@@ -260,6 +267,7 @@ div.candidate-content-wrapper::-webkit-scrollbar-corner {
 
 .header-container {
     padding: 0 50px 70px;
+
 }
 
 .header-container>div {
