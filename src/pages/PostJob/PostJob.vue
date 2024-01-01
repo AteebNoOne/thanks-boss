@@ -277,7 +277,7 @@
                             <div v-for="(sel, index) in selected" class="sel-value my-555" :key="index">
                                 <div class="chip">
                                     <span class="chip-text">{{ sel }}</span>
-                                    <span class="close-icon"> x </span>
+                                    <span class="close-icon" @click="removeChip(index)"> x </span>
                                 </div>
                                 <div class="d-flex align-items-center">
                                     <span>Réponse obligatoire</span>
@@ -429,35 +429,38 @@ export default {
         this.setActiveBreadcrumb('Poster un job');
     },
     methods: {
+        removeChip(index) {
+        this.selected.splice(index, 1);
+    },
         ...mapMutations(['setActiveBreadcrumb']),
-        updatePlaceholderPrimary(val) {
-            if (val === "keywords") {
-                this.keywordPlaceholder = "Ajouter";
-            } else {
-                this.placePlaceholderPrimary = "Ajouter";
-            }
-        },
-        resetPlaceholderPrimary(val) {
-            if (val === "keywords") {
-                this.keywordPlaceholder = "Mots clés";
-            } else {
-                this.placePlaceholderPrimary = "Mots clés";
-            }
-        },
-        updatePlaceholderSecondary(val) {
-            if (val === "keywords") {
-                this.keywordPlaceholder = "Ajouter";
-            } else {
-                this.placePlaceholderA = "Ajouter";
-            }
-        },
-        resetPlaceholderSecondary(val) {
-            if (val === "keywords") {
-                this.keywordPlaceholder = "Mots clés";
-            } else {
-                this.placePlaceholderSecondary = "Mots clés";
-            }
-        },
+        updatePlaceholder(val) {
+      if (val === "keywords") {
+        this.keywordPlaceholder = "Ajouter";
+      } else {
+        this.placePlaceholder = "Ajouter";
+      }
+    },
+    resetPlaceholder(val) {
+      if (val === "keywords") {
+        this.keywordPlaceholder = "Mots clés";
+      } else {
+        this.placePlaceholder = "Mots clés";
+      }
+    },
+    updatePlaceholderA(val) {
+      if (val === "keywords") {
+        this.keywordPlaceholder = "Ajouter";
+      } else {
+        this.placePlaceholderA = "Ajouter";
+      }
+    },
+    resetPlaceholderA(val) {
+      if (val === "keywords") {
+        this.keywordPlaceholder = "Mots clés";
+      } else {
+        this.placePlaceholderA = "Mots clés";
+      }
+    },
         showPrevPopup() {
             this.showPrev = true;
             this.prevScope = "success";
