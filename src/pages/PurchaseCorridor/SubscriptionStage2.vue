@@ -14,16 +14,16 @@
                     <span v-if="isAnnualSubscription">(abonnement annuel)</span>
                 </span>
                 <span class="formulaire-text04 DesktopSubtitlegras">
-                    <span v-if="!isAnnualSubscription">{{ this.packageData.price }} € TTC / mois</span>
-                    <span v-else>{{ this.annual_price }} € TTC / mois</span>
+                    <span v-if="!isAnnualSubscription">99,99 € TTC / mois</span>
+                    <span v-else>89,99 € TTC / mois</span>
                 </span>
                 <span class="formulaire-text06 CommonBodyGrand">
                     <span></span>
-                    <span v-if="!isAnnualSubscription">{{this.credits}} crédits *</span>
-                    <span v-else>{{this.credits}} crédits */ mois</span>
+                    <span v-if="!isAnnualSubscription">62 crédits *</span>
+                    <span v-else>62 crédits */ mois</span>
                 </span>
                 <span class="formulaire-text08 CommonBodyPetitGras">
-                    <span v-if="!isAnnualSubscription">{{ this.description }}</span>
+                    <span v-if="!isAnnualSubscription">Coût du crédit réduit de 20% =&gt; 1.60€ le crédit</span>
                     <span v-else>(coût du crédit réduit de 20% + 10% grâce à l’engagement annuel => 1.45 € le crédit)</span>
                 </span>
             </div>
@@ -32,7 +32,7 @@
                     <span>
                         <span>Optez pour un abonnement annuel</span>
                         <br />
-                        <span>{{ this.annual_price }} € TTC / mois</span>
+                        <span>89,99 € TTC / mois</span>
                     </span>
                 </span>
                 <span class="formulaire-text15 CommonBodyPetitGras">
@@ -120,7 +120,7 @@
                         </span>
                     </div>
                 </button>
-                <button class="formulaire-continuer" @click="continueToNextPage">
+                <button class="formulaire-continuer">
                     <div class="formulaire-saisie3">
                         <span class="formulaire-text45 CommonBodyStrong">
                             <span>Continuer</span>
@@ -136,66 +136,24 @@
 import { mapMutations } from 'vuex';
 import './styles.css';
 import HeaderBreadcrumb from '@/components/subscription/HeaderBreadcrumb.vue';
-import axios from "@/services/axios.js";
-
 export default {
-  name: 'SubscriptionStage2',
-  components: {
-    HeaderBreadcrumb
-  },
-  methods: {
-    ...mapMutations(['setActiveBreadcrumb']),
-    async getOffers(id) {
-      try {
-        const response = await axios.get("facture/type_produit/"+id);
-        this.packageData.credits = response.data.credits;
-        this.packageData.price = response.data.prix_ttc;
-        const match = response.data.description.match(/\(([^)]+)\)/);
-        if (match) {
-          const textInsideBrackets = match[1];
-          this.description = textInsideBrackets.charAt(0).toUpperCase() + textInsideBrackets.slice(1);
-          this.packageData.description = textInsideBrackets.charAt(0).toUpperCase() + textInsideBrackets.slice(1);
-        } else {
-          this.description = '';
-          this.packageData.description = '';
-        }
-      } catch (error) {
-        console.error("Error:", error);
-      }
-      this.annual_price = this.packageData.price - (this.packageData.price * 0.1);
+    name: 'SubscriptionStage2',
+    components: {
+        HeaderBreadcrumb
     },
-    continueToNextPage() {
-      if (this.selectedSubscriptionType) {
-        this.$store.dispatch('setSubscriptionType', this.selectedSubscriptionType);
-        this.$store.dispatch('setPackageData', this.packageData);
-        console.log("Taking package data to next page:" ,this.$store.state.packageData)
-        this.$router.push('/subscriptionStage31');
-      }
+    methods: {
+        ...mapMutations(['setActiveBreadcrumb']),
     },
-  },
-  created() {
-    this.setActiveBreadcrumb('> Votre offre');
-    this.getOffers(3);
-  },
-  data() {
-    return {
-        packageData: {
-        description: null,
-        price: null,
-        credits: null,
-      },
-        annual_price:null,
-        isAnnualSubscription: false,
-    };
-  },
-  computed: {
-    selectedSubscriptionType() {
-      return this.isAnnualSubscription ? 'Annuel' : 'Mensuel';
+    created() {
+        this.setActiveBreadcrumb('> Votre offre');
     },
-  },
-};
+    data() {
+        return {
+            isAnnualSubscription: false // This keeps track of the switch state
+        };
+    },
+}
 </script>
-
   
 <style scoped>
 .mycontainer--ellipsis {

@@ -1,5 +1,4 @@
 <template>
-  <ProfileTester />
   <Header title="Tarifs" image="tarifs" />
   <div class="titles-container">
     <h2 class="title">3 formules</h2>
@@ -25,22 +24,22 @@
                   <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand" />
                   <span class="formules-text06">
                     <span class="formules-text07">Forfait jobs illimité</span>
-                    <span class="formules-text08"><sup>1</sup></span>
+                    <span class="formules-text08">1</span>
                   </span>
                 </div>
                 <div class="formules-avantage3">
                   <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand01" />
                   <span class="formules-text09">
                     <span class="formules-text10">Matching optimisé</span>
-                    <span class="formules-text11"><sup>2</sup></span>
+                    <span class="formules-text11">2</span>
                   </span>
                 </div>
                 <div class="formules-avantage5">
                   <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand02" />
                   <span class="formules-text12">
                     <span>
-                      Sourcing “anonyme” illimité<sup><strong>3</strong></sup>
-
+                      Sourcing “anonyme” illimité 3
+                      <span v-html="rawwgi0"></span>
                     </span>
                   </span>
                 </div>
@@ -48,7 +47,7 @@
                   <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand03" />
                   <span class="formules-text14">
                     <span class="formules-text15">
-                      Sourcing “nominatif” :7 crédits / mois<sup>4</sup>
+                      Sourcing “nominatif” :7 crédits / mois 4
                     </span>
                   </span>
                 </div>
@@ -96,26 +95,26 @@
                 <div class="formules-avantage21">
                   <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand04" />
                   <span class="formules-text29">
-                    <span>Forfait jobs illimité <sup>1</sup></span>
+                    <span>Forfait jobs illimité 1</span>
                   </span>
                 </div>
                 <div class="formules-avantage31">
                   <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand05" />
                   <span class="formules-text31">
-                    <span>Matching optimisé<sup>2</sup></span>
+                    <span>Matching optimisé 2</span>
                   </span>
                 </div>
                 <div class="formules-avantage41">
                   <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand06" />
                   <span class="formules-text33">
-                    <span>Sourcing “anonyme” illimité<sup>3</sup></span>
+                    <span>Sourcing “anonyme” illimité 3</span>
                   </span>
                 </div>
                 <div class="formules-avantage8">
                   <img src="../../assets/tick-black.png" alt="Checkgrand4521" class="formules-checkgrand07" />
                   <span class="formules-text35">
                     <span class="formules-text36">
-                      Sourcing “nominatif” :62 crédits / mois<sup>4</sup>
+                      Sourcing “nominatif” :62 crédits / mois 4
                     </span>
                   </span>
                 </div>
@@ -144,17 +143,18 @@
                     data-v-6e73a07e=""><span class="gererlaformule-text40" data-v-6e73a07e=""> Economisez 20% =&gt; 1.60€
                     le crédit </span><br data-v-6e73a07e=""></span></div>
               <!--  -->
+
               <div class="formules-cta1">
                 <span class="formules-text50"><span>C’est parti !</span></span>
               </div>
               <span class="formules-text52">
                 <span class="formules-text53">
                   Pour en savoir plus
-
+                  <span v-html="rawda37"></span>
                 </span>
                 <span>
                   &gt; Nous contacter
-
+                  <span v-html="raw50wg"></span>
                 </span>
               </span>
             </div>
@@ -175,29 +175,32 @@
                 <div class="formules-avantage52">
                   <img src="../../assets/tick-white.png" alt="Checkgrand4521" class="formules-checkgrand10" />
                   <span class="formules-text61">
-                    <span>Forfait jobs illimité<sup>1</sup></span>
+                    <span>Forfait jobs illimité 1</span>
                   </span>
                 </div>
                 <div class="formules-avantage32">
                   <img src="../../assets/tick-white.png" alt="Checkgrand4521" class="formules-checkgrand11" />
                   <span class="formules-text63">
-                    <span>Matching optimisé<sup>2</sup></span>
+                    <span>Matching optimisé 2</span>
                   </span>
                 </div>
                 <div class="formules-avantage42">
                   <img src="../../assets/tick-white.png" alt="Checkgrand4521" class="formules-checkgrand12" />
                   <span class="formules-text65">
-                    <span>Sourcing “anonyme” illimité<sup>3</sup></span>
+                    <span>Sourcing “anonyme” illimité 3</span>
                   </span>
                 </div>
                 <div class="formules-avantage22">
                   <img src="../../assets/tick-white.png" alt="Checkgrand4521" class="formules-checkgrand13" />
                   <span class="formules-text67">
                     <span class="formules-text68">
-                      Sourcing “nominatif” : nombre de crédits libre<span class="formules-text69"><sup>4</sup>
+                      Sourcing “nominatif” : nombre de crédits libre
+                      <span v-html="rawrlep"></span>
                     </span>
+                    <span class="formules-text69">
+                      4
+                      <span v-html="raw54s9"></span>
                     </span>
-             
                   </span>
                 </div>
                 <div class="formules-avantage61">
@@ -333,19 +336,10 @@
   
 <script>
 import Header from "@/layout/Header.vue";
-import ProfileTester from "@/components/nav/ProfileTester.vue";
-import { mapMutations } from "vuex";
 export default {
   name: 'Tarifs',
   components: {
     Header,
-    ProfileTester
-  },
-  methods: {
-    ...mapMutations(["setActiveBreadcrumb"]),
-  },
-  created() {
-    this.setActiveBreadcrumb("Tarifs");
   },
 }
 

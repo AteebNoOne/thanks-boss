@@ -1,11 +1,33 @@
 [
     {
+        "id": 1,
+        "personalDetails": {
+            "image":"/assets/profile_photo_2.png",
+            "title": "Profession",
+            "name": "Julie DUONG",
+            "isConfirmed": false,
+            "Exp": true,
+            "nominative":false,
+            "address":"Lieu (00) / mode",
+            "hiringDetails":"Contrat / 00K-00K €",
+            "badges":{
+                "yellow":["key word","key word","key word"],
+                "gray":["key word","key word","key word","..."]
+            }
+        },
+        "contactDetails":{
+            "email":"camille.legendre@thanks-boss.com",
+            "linkedIn":"https://www.linkedin.com/camille-legendre"
+        }
+    },
+    {
         "id": 2,
         "personalDetails": {
             "image":"/assets/profile_photo_2.png",
             "title": "Développer full-stack",
             "name": "Julie DUONG",
             "isConfirmed": true,
+            "nominative":true,
             "address":"Tours (37) / A distance",
             "hiringDetails":"CDI / 46-55K €",
             "badges":{
@@ -25,6 +47,7 @@
             "title": "Product designer",
             "name": "Camille LEGENDRE",
             "isConfirmed": true,
+            "nominative":true,
             "address":"Lille (59) / Hybride",
             "hiringDetails":"CDI / 36-45K €",
             "badges":{

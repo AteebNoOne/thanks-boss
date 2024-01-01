@@ -34,12 +34,11 @@ export default {
     toggleOption() {
       this.toggle = !this.toggle;
     },
-    // backround on left chosen
     getOuterStyle() {
       if (this.mode === "dark") {
         return {
           border: "1px solid black",
-          backgroundColor: "white",
+          backgroundColor: "black",
         };
       } else if (this.mode === "light") {
         return {
@@ -63,12 +62,11 @@ export default {
         };
       }
     },
-     // backround on right chosen
     getToggleStyles() {
       if (this.mode === "dark") {
         return {
           border: "1px solid black",
-          backgroundColor: "black",
+          backgroundColor: "white",
         };
       } else if (this.mode === "light") {
         return {
@@ -78,7 +76,7 @@ export default {
       } else if (this.mode === "standard") {
         return {
           border: "1px solid #5173D7",
-          backgroundColor: "#5173D7",
+          backgroundColor: "white",
         };
       } else if (this.mode === "success") {
         return {
@@ -92,13 +90,11 @@ export default {
         };
       }
     },
-
-    //circle of left chosen
     getCircleStyle() {
       if (this.mode === "dark") {
         return {
           border: "1px solid white",
-          backgroundColor: "black",
+          backgroundColor: "white",
         };
       } else if (this.mode === "light") {
         return {
@@ -122,13 +118,11 @@ export default {
         };
       }
     },
-
-    // Circle right side toggled
     getCircleToggleStyle() {
       if (this.mode === "dark") {
         return {
           border: "1px solid black",
-          backgroundColor: "white",
+          backgroundColor: "black",
         };
       } else if (this.mode === "light") {
         return {
@@ -138,7 +132,7 @@ export default {
       } else if (this.mode === "standard") {
         return {
           border: "1px solid #5173D7",
-          backgroundColor: "white",
+          backgroundColor: "#5173D7",
         };
       } else if (this.mode === "success") {
         return {
@@ -165,8 +159,8 @@ export default {
 }
 
 .circle {
-  width: 19px;
-  height: 19px;
+  width: 17.41px;
+  height: 17.41px;
   border-radius: 50%;
   margin-top: auto;
   margin-bottom: auto;
@@ -174,8 +168,8 @@ export default {
 }
 
 .circle-toggle {
-  width: 19px;
-  height: 19px;
+  width: 17.41px;
+  height: 17.41px;
   border-radius: 50%;
   margin-top: auto;
   margin-bottom: auto;
