@@ -13,45 +13,62 @@
                 <SubMenu />
             </div>
             <div>
-                <div class="alert alert-info">
+                <!-- <div class="alert alert-info">
                     <div class="alert-handle">
                         <div>
                             <img src="@/assets/crédits.png" alt="alert">
                             <img src="@/assets/Info.png" alt="info" width="26px" height="26px" class="info-img">
                             <p>7 crédits disponibles. </p>
                         </div>
-                        <img :class="{'alert-arrow': isImgInfo}" @click="toggleInfo" src="@/assets/Collapse_Arrow.png" alt="arrow" style="cursor: pointer;">
+                        <img :class="{ 'alert-arrow': isImgInfo }" @click="toggleInfo" src="@/assets/Collapse_Arrow.png"
+                            alt="arrow" style="cursor: pointer;">
                     </div>
-                    <div class="hidden" :class="{'alert-content': isDivActive}" ref="contentInfo">
-                        <p>Pour rappel : les crédits vous permettent de visualiser les profils en mode nominatif (vous avez alors l’accès aux données personnelles des candidats : nom, données de contact). Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule : </p>
+                    <div class="hidden" :class="{ 'alert-content': isDivActive }" ref="contentInfo">
+                        <p>Pour rappel : les crédits vous permettent de visualiser les profils en mode nominatif (vous avez
+                            alors l’accès aux données personnelles des candidats : nom, données de contact). Pour augmenter
+                            le nombre de crédits à votre disposition, modifiez les paramètres de votre formule : </p>
                         <div class="formulaire-bouton1">
                             <span class="formulaire-text86"><span>Formule souscrite </span></span>
                         </div>
                     </div>
-                </div>
+                </div> -->
 
-                <div class="alert alert-warning">
+
+                <!-- <div class="alert alert-warning">
                     <div class="alert-handle">
                         <div>
                             <img src="@/assets/crédits.png" alt="alert">
-                            <img src="@/assets/payment-corridor/Warning.png" alt="info" width="26px" height="26px" class="info-img">
-                            <p>1 crédit disponible (crédit insuffisant pour consulter les profils en mode nominatif)  </p>
+                            <img src="@/assets/payment-corridor/Warning.png" alt="info" width="26px" height="26px"
+                                class="info-img">
+                            <p>1 crédit disponible (crédit insuffisant pour consulter les profils en mode nominatif) </p>
                         </div>
-                        <img :class="{'alert-arrow': isImgWarning}" @click="toggleWarning" src="@/assets/Collapse_Arrow.png" alt="arrow" style="cursor: pointer;">
+                        <img :class="{ 'alert-arrow': isImgWarning }" @click="toggleWarning" src="@/assets/Collapse_Arrow.png"
+                            alt="arrow" style="cursor: pointer;">
                     </div>
-                    <div class="hidden" :class="{'alert-content': isDivActive}" ref="contentWarning">
-                        <p>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule : </p>
+                    <div class="hidden" :class="{ 'alert-content': isDivActive }" ref="contentWarning">
+                        <p>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule
+                            : </p>
                         <div class="formulaire-bouton1">
                             <span class="formulaire-text86"><span>Formule souscrite </span></span>
                         </div>
                     </div>
+                </div> -->
+                <div>
+                    <ExpandableDialogue :scope="scopeInformation" :title="titleInformation"
+                        :description="descriptionInformation" :onSide="true">
+                    </ExpandableDialogue>
+                    <ExpandableDialogue :scope="scopeWarning" :title="titleWarning" :description="descriptionWarning"
+                        :onSide="true">
+                    </ExpandableDialogue>
                 </div>
+
 
                 <div class="formulaire-container">
                     <div class="formulaire-formulaire">
                         <div class="formulaire-posteapourvoir">
                             <span class="formulaire-text DesktopSubtitlegras">
                                 <span>Poste à pourvoir</span>
+
                             </span>
                             <div class="formulaire-infosprincipales">
                                 <div class="formulaire-colonne1">
@@ -189,7 +206,8 @@
                                     <span class="formulaire-text45 CommonBody">
                                         <span>
                                             <textarea class="formulaire-text36 CommonBody textarea auto-expand"
-                                        placeholder="800 caractères" v-model="inputText1" @input="autoExpand"></textarea>
+                                                placeholder="800 caractères" v-model="inputText1"
+                                                @input="autoExpand"></textarea>
                                             <br />
                                             <span></span>
                                         </span>
@@ -231,11 +249,12 @@
                                     <div class="formulaire-frame155">
                                         <div class="custom-select">
                                             <div>
-                                                <div style="color: #979797" class="dropdown" @click="showDropdown" @blur="dropClose">
+                                                <div style="color: #979797" class="dropdown" @click="showDropdown"
+                                                    @blur="dropClose">
                                                     <div class="overselect"></div>
                                                     Sélectionnez
                                                 </div>
-                                                
+
                                             </div>
                                         </div>
                                     </div>
@@ -255,20 +274,21 @@
                                 </span>
                             </div>
                             <!-- <div> -->
-                                <div v-for="(sel, index) in selected" class="sel-value my-555"  :key="index">
-                                    <div class="chip">
-                                        <span class="chip-text">{{ sel }}</span>
-                                        <span class="close-icon"> x </span>
-                                    </div>
-                                    <div class="d-flex align-items-center">
-                                        <span>Réponse obligatoire</span>
-                                        <div for="{{ 'switch-10' + index }}" class="gui-switch11" @click="switchCheck">
-                                            <input class="switchTen" type="checkbox" role="switch" @click="switchInput" id="{{ 'switch-10' + index }}">
-                                        </div>
+                            <div v-for="(sel, index) in selected" class="sel-value my-555" :key="index">
+                                <div class="chip">
+                                    <span class="chip-text">{{ sel }}</span>
+                                    <span class="close-icon"> x </span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span>Réponse obligatoire</span>
+                                    <div for="{{ 'switch-10' + index }}" class="gui-switch11" @click="switchCheck">
+                                        <input class="switchTen" type="checkbox" role="switch" @click="switchInput"
+                                            id="{{ 'switch-10' + index }}">
                                     </div>
                                 </div>
+                            </div>
                             <!-- </div> -->
-                            
+
 
                             <div class="formulaire-ajoutquestion mt-32">
                                 <div class="formulaire-ajouterunequestion" ref="addBtn" @click="addSelect">
@@ -281,7 +301,8 @@
                                     <span class="formulaire-text45 CommonBody">
                                         <span>
                                             <div class="custom-select add-input">
-                                                <input @keypress="addAction" class="inner-input " placeholder="Votre question" />
+                                                <input @keypress="addAction" class="inner-input "
+                                                    placeholder="Votre question" />
                                             </div>
                                         </span>
                                     </span>
@@ -336,14 +357,10 @@
         </div>
 
     </div>
-    <CustomDialogue v-if="showPopup" :scope="popupScope" :title="popupTitle" :description="popupDescription"
-        :option="popupOption" :pairBtn1="pairBtn1" :pairBtn2="pairBtn2" :checkBoxDescription="popupCheckBoxDescription"
-        :onClose="handlePopupClose" @onAction="handlePopupAction" />
 
-    <PrevDialogue
-        v-if="showPrev" :title="prevTitle" :description="prevDescription"
-        :onClose="handlePrevClose"
-    />
+
+
+    <PrevDialogue v-if="showPrev" :title="prevTitle" :description="prevDescription" :onClose="handlePrevClose" />
 </template>
 
 <script>
@@ -352,6 +369,8 @@ import SubMenu from "@/components/nav/SubMenu.vue";
 import CustomDialogue from "@/components/popups/CustomDialogue.vue";
 import PrevDialogue from "@/components/popups/PrevDialogue.vue";
 import Chip from "@/components/inputs/Chip";
+import ExpandableDialogue from '../../components/popups/ExpandableDialogue.vue'
+
 import { mapMutations } from 'vuex';
 export default {
     name: "PostJob",
@@ -361,9 +380,16 @@ export default {
         CustomDialogue,
         Chip,
         PrevDialogue,
+        ExpandableDialogue
     },
     data() {
         return {
+            scopeInformation: "information",
+            titleInformation: "7 crédits disponibles.",
+            descriptionInformation: "<strong>Pour rappel :</strong> les crédits vous permettent de visualiser les profils en mode nominatif (vous avez alors l’accès aux données personnelles des candidats : nom, données de contact). </br>Une consultation “nominative” d’un profil identifié lors d’une recherche = 5 crédits ; </br>Celle d’un profil ayant postulé à votre annonce = 2 crédits. </br><strong>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule :</strong>",
+            scopeWarning: "warning",
+            titleWarning: "1 crédit disponible (crédit insuffisant pour consulter les profils en mode nominatif) ",
+            descriptionWarning: "<strong>Pour rappel :</strong><br> Une consultation “nominative” d’un profil identifié lors d’une recherche = 5 crédits ; Celle d’un profil ayant postulé à votre annonce = 2 crédits. <strong>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule :</strong>",
             showPrev: false,
             prevTitle: "asdfds",
             prevDescription: "SFASFASDF",
@@ -463,7 +489,7 @@ export default {
         showDropdown() {
             this.show = !this.show;
         },
-        dropClose () {
+        dropClose() {
             this.show = false;
         },
         onCheck(val) {
@@ -482,13 +508,13 @@ export default {
             this.$refs.contentWarning.classList.toggle('alert-content');
         },
         addSelect(event) {
-           this.$refs.addBtn.style.display = "none";
+            this.$refs.addBtn.style.display = "none";
             this.$refs.addInput.style.display = "block";
         },
         addAction(event) {
             if (event.keyCode == 13) {
-                
-            console.log(this.selected)
+
+                console.log(this.selected)
                 console.log(event.target.value)
                 this.selected.push(event.target.value);
                 this.$refs.addBtn.style.display = "block";
@@ -501,7 +527,7 @@ export default {
             if (event.target.children.length) {
                 event.target.children[0].classList.toggle('switchAct');
             }
-            
+
         },
         switchInput(event) {
             event.target.classList.toggle('switchAct');
@@ -514,20 +540,25 @@ export default {
 .mt-32 {
     margin-top: 32px;
 }
+
 .my-555 {
     margin-top: 5px;
 }
+
 .mb-32 {
     margin-bottom: 32px;
 }
+
 li span {
     vertical-align: middle;
 }
+
 .dropdown {
     background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAANCAYAAABLjFUnAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAADxSURBVHgBpVPLEYIwEN2Ez9kSzIWBm3SgHdiBYwdQgVKBlEAHlkAL3hjgQErgxg3cdcwMoATBd9ndt5mX3RdgWZbtDcO4wJ9o2zZmlJRlecfiCCvRdV3iuu6ZU2Ga5hmDhHWQKBZRwhRTFMUOQ4qNDSwAbiQ8z5OUc0U6jvPARgQLgBcHSmgwmUKe5wmGE8wLvXzqc3x8yLbtAOb9k03ThGPyQ0wIUeO6B8ZY/U2FeOr7vl/PihHIhyn/kL/2fRpcBBrgC9/IZFVjHqNP4dR5rhOzLIumk++SfNK+tnYyAv5uW855Sj5NrbcIVVX99CE/AYD0afLCoWRoAAAAAElFTkSuQmCC) no-repeat;
     background-position: right 10px center;
     background-size: 21px;
 }
+
 .multiselect {
     position: absolute;
     top: 100%;
@@ -537,6 +568,7 @@ li span {
     z-index: 100;
     padding-left: 25px;
 }
+
 .add-input {
     background: #fff;
     position: relative;
@@ -554,11 +586,13 @@ li span {
     transform: rotate(180deg);
     cursor: pointer;
 }
+
 .hidden {
     display: none;
     transition: 0.5s;
 }
-.alert {    
+
+.alert {
     background: linear-gradient(0deg, #E5EAF9, #E5EAF9);
     border: 1px solid #5173D7;
     width: 984px;
@@ -611,18 +645,18 @@ li span {
 }
 
 li input {
-  width: 19.5px;
-  height: 19.5px;
-  appearance: none;
-  -webkit-appearance: none;
-  border: 1px solid #000;
-  outline: none;
-  background-color: #fff;
-  position: relative;
+    width: 19.5px;
+    height: 19.5px;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #000;
+    outline: none;
+    background-color: #fff;
+    position: relative;
 }
 
 li input:checked {
-  background-color: #000;
+    background-color: #000;
 }
 
 li input:checked:after {
@@ -645,6 +679,7 @@ li input:checked:after {
     align-items: center;
     width: 100%;
 }
+
 .gui-switch11 {
     --thumb-size: 20px;
     --thumb: hsl(0 0% 100%);
@@ -673,6 +708,7 @@ li input:checked:after {
 
 
 }
+
 .switchTen {
     --thumb-position: 0%;
     --thumb-transition-duration: .25s;
@@ -738,6 +774,7 @@ li input:checked:after {
     transition: background-color .25s ease;
     border: 1px solid #B8051C;
 }
+
 .switchAct::before {
     --highlight-size: 0;
     content: "";
@@ -751,6 +788,7 @@ li input:checked:after {
     border-radius: 50%;
     transform: translateX(var(--thumb-position));
 }
+
 /* .switchTen:checked::before {
     background: white;
 } */
@@ -784,15 +822,20 @@ li input {
     margin-right: 10px;
     padding: 5px;
 }
-input, textarea, select {
+
+input,
+textarea,
+select {
     border: none;
     outline: none;
 }
+
 textarea {
     resize: none;
     overflow: hidden;
     min-height: 50px;
 }
+
 .input-box-no-border {
     border: none;
 }
@@ -811,7 +854,7 @@ textarea {
     width: 100%;
     display: flex;
     overflow: auto;
-    min-height: 100vh;
+    /* min-height: 100vh; */
     align-items: center;
     flex-direction: column;
     margin-bottom: 110px;
