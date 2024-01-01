@@ -1,8 +1,8 @@
 <template>
   <div id="app">
     <div class="mycontainer">
-        <router-view />
-        <Footer v-if="showFooter" />
+      <router-view />
+      <Footer v-if="showFooter" />
     </div>
   </div>
 </template>
@@ -299,6 +299,7 @@ a {
   font-weight: 900;
   src: url("@/assets/fonts/static/Outfit-Black.ttf") format("truetype");
 }
+
 
 :root {
   --dl-color-gray-500: #595959;

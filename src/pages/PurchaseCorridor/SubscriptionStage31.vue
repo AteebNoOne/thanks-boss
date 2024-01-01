@@ -124,59 +124,34 @@
                             </span>
                         </span>
                         <div class="formulaire-mode">
-                            <input type="radio" name="styles" id="" checked>
-                            <span>PayPal</span>
+                            <input 
+                            type="radio"
+                            name="paymentMode"
+                            id="paypalRadio"
+                            value="payPal"
+                            v-model="selectedPaymentMode"
+                            checked
+                            @click="handlePaymentModeChange('paypal')"
+                            >
+                            <label for="paypalRadio">PayPal</label>
                         </div>
                     </div>
                     <div class="formulaire-mode">
-                        <input type="radio" name="styles" id="">
-                        <span>Stripe</span>
+                        <input
+                        type="radio"
+                        name="paymentMode"
+                        id="stripeRadio"
+                        value="stripe"
+                        v-model="selectedPaymentMode"
+                        @click="handlePaymentModeChange('stripe')"
+                        >
+                        <label for="cardRadio">Stripe</label>
                     </div>
-                    
-                    <div class="formulaire-mode-carte">
-                        <div class="formulaire-nom1">
-                            <div class="formulaire-saisie07 width-grow">
-                                <span class="formulaire-text36 CommonBodyStrong">
-                                    <span>
-                                        Nom
-                                    </span>
-                                </span>
-                                <input type="text" id="">
-                            </div>
-                        </div>
-                        <div class="formulaire-expire-cvc">
-                            <div class="formulaire-expire">
-                                <div class="formulaire-saisie08 ">
-                                    <span class="formulaire-text09 CommonBodyStrong">
-                                        <span>Expire</span>
-                                    </span>
-                                    <input type="text" id="" placeholder="MM/AA" class="width-grow">
-                                </div>
-                            </div>
-                            <div class="formulaire-cvccvv">
-                                <div class="formulaire-saisie09 ">
-                                    <span class="formulaire-text43 CommonBodyStrong">
-                                        <span>CVC / CVV</span>
-                                    </span>
-
-                                    <input type="text" id="" placeholder="3 chiffres" style="width: 50%;">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="formulaire-n-carte">
-                            <div class="formulaire-saisie10 width-grow">
-                                <span class="formulaire-text47 CommonBodyStrong">
-                                    <span>N° carte</span>
-                                </span>
-                                <input type="text" id="" placeholder="1234 5678 9012 3456">
-                            </div>
-                        </div>
-
-                    </div>
-                    <button class="formulaire-valider1">
+                
+                    <button class="formulaire-valider1" @click="continuePayment">
                         <span class="formulaire-saisie11">
                             <span class="formulaire-text53 CommonBodyStrong">
-                                Valider
+                                Continuer
                             </span>>
                         </span>
                     </button>
@@ -184,22 +159,52 @@
             </div>
         </div>
     </div>
+    
 </template>
   
 <script>
 import './styles.css';
 import HeaderBreadcrumb from '@/components/subscription/HeaderBreadcrumb.vue';
-import { mapMutations } from 'vuex';
+import { StripeCheckout } from '@vue-stripe/vue-stripe';
+import { mapMutations,mapGetters } from 'vuex';
+import axios from "@/services/axios.js";
 export default {
     name: 'SubscriptionStage31',
     components: {
-        HeaderBreadcrumb
+        HeaderBreadcrumb,StripeCheckout
+    },
+    computed: {
+        ...mapGetters( ['getSubscriptionType']),
     },
     created() {
         this.setActiveBreadcrumb('> Informations de paiement');
     },
     methods: {
         ...mapMutations(['setActiveBreadcrumb']),
+        handlePaymentModeChange(mode) {
+            this.selectedPaymentMode = mode;
+        },
+        apiToUsePut() {
+            const firstName = this.address.firstName;
+            const lastName = this.address.name;
+            const userData = {
+                Prenom: firstName,
+                Nom: lastName
+            };
+            axios
+                .put('/user/', userData)
+                .then(response => {
+                console.log('User data saved successfully:', response.data);
+                })
+                .catch(error => {
+                console.error('Error saving user data:', error);
+                });
+        },
+        continuePayment(){
+            //this.apiToUsePut()
+            this.$store.dispatch('setPaymentMode', this.selectedPaymentMode);
+            this.$router.push('/subscriptionStage4')            
+        },
         handleDelete(index) {
             this.billingAddress.splice(index, 1);
             if (this.billingAddress.length === 0) {
@@ -249,13 +254,12 @@ export default {
             this.showBillingAddress = !this.showBillingAddress;
             this.AddOrEdit = false;
             this.EditIndex = index;
-
         }
     },
     data() {
         return {
-            // ...other data properties
-            showBillingAddress: true, // This will show the billing address by default
+            selectedPaymentMode: "paypal",
+            showBillingAddress: true, 
             billingAddress: [],
             address: {
                 firstName: '',
