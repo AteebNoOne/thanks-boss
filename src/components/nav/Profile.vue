@@ -3,9 +3,9 @@
     <div class="nav-recruteurconnect-nav-recruteurconnect">
       <div class="nav-recruteurconnect-nav">
         <div class="nav-recruteurconnect-itemsnav">
-          <a href="/home">
-          <img src="../../assets/logo.png" alt="logoTBretenu1I1110" class="nav-recruteurconnect-logo-t-bretenu1"  />
-        </a>
+          <a href="/">
+            <img src="../../assets/logo.png" alt="logoTBretenu1I1110" class="nav-recruteurconnect-logo-t-bretenu1" />
+          </a>
           <!-- Loop through nav items -->
           <ol class="nav-recruteurconnect-itemsnav nav">
             <li v-for="(item, index) in navItems" :key="index" class="nav-recruteurconnect-item"
@@ -17,11 +17,35 @@
           </ol>
         </div>
         <div class="nav-recruteurconnect-connexion">
-          <div class="nav-recruteurconnect-compteentreprise1">
+          <div class="nav-recruteurconnect-compteentreprise1" @click="toggleDropdown">
             <img src="../../assets/nav/Vector.png" alt="PersongrandI1110" class="nav-recruteurconnect-persongrand1" />
-            <div class="nav-recruteurconnect-collapse-arrow2">
-              <img src="../../assets/nav/CollapseArrow.png" alt="CollapseArrowI1110"
-                class="nav-recruteurconnect-collapse-arrow3" />
+            <div class="dropdown">
+              <img src="../../assets/nav/CollapseArrow.png" alt="CollapseArrowI1110" />
+              <div class="dropdown-content" v-show="showDropdown" @mouseleave="toggleDropdown">
+                <!--  -->
+                <ol class="no-bullets bottom-border">
+                  <li v-for="(item, index) in dropDownItemsTop" :key="index" class=""
+                    :class="{ 'special-style': item.text === activeBreadcrumb }">
+                    <a :href="item.href" class="">
+                      {{ item.text }}
+                    </a>
+                  </li>
+                </ol>
+                <!-- <ul class="no-bullets" style="margin-top: 8px">
+                  <li><a href="/BusinessAccountSettings">Compte entreprise</a></li>
+                  <li><a href="" @click="onAction">Formule souscrite</a></li>
+                  <li><a href="">Données d’identification</a></li>
+                  <li><a href="">Déconnexion</a></li>
+                </ul> -->
+                <ol class="no-bullets" style="margin-top: 8px">
+                  <li v-for="(item, index) in dropDownItemsBottom" :key="index" class=""
+                    :class="{ 'special-style': item.text === activeBreadcrumb }">
+                    <a :href="item.href" class="">
+                      {{ item.text }}
+                    </a>
+                  </li>
+                </ol>
+              </div>
             </div>
           </div>
         </div>
@@ -32,6 +56,7 @@
   
 <script>
 import { mapState } from 'vuex';
+import { mapGetters } from 'vuex';
 export default {
   name: 'Profile',
   data() {
@@ -43,23 +68,92 @@ export default {
         { text: "Notre ADN", href: "#" },
         { text: "Tarifs", href: "#" },
       ],
+      dropDownItemsTop: [
+        { text: "Favoris", href: "/favorites" },
+        { text: "Jobs publiés", href: "/JobsPublished" },
+        { text: "Alertes", href: "/alerts" },
+      ],
+      dropDownItemsBottom: [
+        { text: "Compte entreprise", href: "/BusinessAccountSettings" },
+        { text: "Formule souscrite", href: "" },
+        { text: "Données d’identification", href: "" },
+        
+        { text: "Déconnexion", href: "" },
+      ],
+      showDropdown: false, // new data property to control dropdown visibility
     };
+  },
+  methods: {
+    toggleDropdown() {
+      this.showDropdown = !this.showDropdown;
+    },
+    onAction() {
+      this.$router.push(this.subscriptionLink);
+    },
+    // ... other methods
   },
   computed: {
     ...mapState(['activeBreadcrumb']),
+    ...mapGetters(['subscriptionLink'])
   },
 }
 </script>
 
   
 <style scoped>
+li a {
+  color: black;
+  text-decoration: none;
+}
+
+.bottom-border {
+  border-bottom: 1px solid black;
+  padding-bottom: 110px;
+}
+
+.no-bullets li:not(:last-child) {
+  margin-bottom: 10px;
+}
+
+.no-bullets {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+
+}
+
+.bottom-border li:last-child {
+  margin-bottom: 8px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 20px;
+  right: 62px;
+  display: inline-block;
+  z-index: 10;
+}
+
+.dropdown-content {
+  position: absolute;
+  min-width: 286px;
+  font-size: 18px;
+  padding: 11px 20px;
+  z-index: 1;
+  top: 54px;
+  right: 0;
+  border-radius: 0px 0px 5px 5px;
+  background: #FFF;
+  box-shadow: 0px 0px 14px 4px rgba(119, 93, 93, 0.12);
+}
+
 .special-style a {
   text-decoration: none;
   border-bottom: 3px solid #FBDE2F;
 }
 
 .nav {
-  margin-left: 234px;
+  margin-left: 7px;
 }
 
 .nav-recruteurconnect-item {
@@ -82,10 +176,11 @@ export default {
 .nav-recruteurconnect-container {
   width: 1440px;
   display: flex;
-  overflow: auto;
+
   margin: 0 auto;
   align-items: center;
   flex-direction: column;
+  position: relative;
 }
 
 .nav-recruteurconnect-nav-recruteurconnect {
@@ -107,26 +202,17 @@ export default {
 }
 
 .nav-recruteurconnect-nav {
-  gap: 216px;
-  width: 1327px;
-  height: 72px;
   display: flex;
-  position: relative;
-  align-items: center;
-  flex-shrink: 0;
   justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 72px;
 }
 
 .nav-recruteurconnect-itemsnav {
-  gap: 50px;
-  top: 0px;
-  left: 0px;
-  width: 909px;
-  height: 72px;
   display: flex;
-  position: absolute;
+  gap: 50px;
   align-items: center;
-  flex-shrink: 0;
 }
 
 .nav-recruteurconnect-logo-t-bretenu1 {
@@ -148,18 +234,12 @@ export default {
 }
 
 .nav-recruteurconnect-connexion {
-  gap: 19px;
-  top: 15.5px;
-  left: 1229px;
-  width: 91px;
   display: flex;
-  position: absolute;
   align-items: center;
   justify-content: flex-end;
 }
 
 .nav-recruteurconnect-compteentreprise1 {
-  gap: 2px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -167,6 +247,7 @@ export default {
 
 .nav-recruteurconnect-persongrand1 {
   width: 30px;
+  margin-right: 62px;
 }
 
 .nav-recruteurconnect-collapse-arrow2 {

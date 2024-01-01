@@ -25,7 +25,7 @@
             <JobsPublishedCard />
             <JobsPublishedCard />
             <JobsPublishedCard />
-            <SeeMoreButtonTransparent></SeeMoreButtonTransparent>
+            <SeeMoreButton :transparent="true"></SeeMoreButton>
           </div>
         </div>
       </div>
@@ -48,7 +48,7 @@ import JobsPublishedCard from "../../components/cards/JobsPublishedCard.vue";
 import Header from "@/layout/Header.vue";
 import ExpandableDialogue from '../../components/popups/ExpandableDialogue.vue'
 import CustomDialogue from "@/components/popups/CustomDialogue.vue";
-import SeeMoreButtonTransparent from "@/components/inputs/SeeMoreButtonTransparent.vue";
+import SeeMoreButton from "@/components/inputs/SeeMoreButton.vue";
 
 
 export default {
@@ -61,7 +61,7 @@ export default {
     Header,
     ExpandableDialogue,
     CustomDialogue,
-    SeeMoreButtonTransparent
+    SeeMoreButton
   },
   methods: {
     ...mapMutations(["setActiveBreadcrumb"]),

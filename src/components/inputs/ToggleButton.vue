@@ -1,7 +1,11 @@
 <template>
   <div class="toggle-button">
     <span>{{ name }}</span>
-    <div @click="toggleOption" class="toggle-btn" :style="getOuterStyle()">
+    <div
+      @click="toggleOption"
+      class="toggle-btn"
+      :style="toggle ? getToggleStyles() : getOuterStyle()"
+    >
       <div v-if="!toggle" class="circle" :style="getCircleStyle()"></div>
       <div v-else class="circle-toggle" :style="getCircleToggleStyle()"></div>
     </div>
@@ -16,10 +20,10 @@ export default {
       type: String,
       default: "light",
     },
-    name:{
-      type:String,
-      required:true
-    }
+    name: {
+      type: String,
+      required: true,
+    },
   },
   data() {
     return {
@@ -46,17 +50,43 @@ export default {
           border: "1px solid #5173D7",
           backgroundColor: "white",
         };
-      }
-      else if (this.mode === "success") {
+      } else if (this.mode === "success") {
         return {
           border: "1px solid #35C778",
           backgroundColor: "white",
         };
-      }
-      else if (this.mode === "danger") {
+      } else if (this.mode === "danger") {
         return {
           border: "1px solid #B8051C",
           backgroundColor: "white",
+        };
+      }
+    },
+    getToggleStyles() {
+      if (this.mode === "dark") {
+        return {
+          border: "1px solid black",
+          backgroundColor: "white",
+        };
+      } else if (this.mode === "light") {
+        return {
+          border: "1px solid #979797",
+          backgroundColor: "#979797",
+        };
+      } else if (this.mode === "standard") {
+        return {
+          border: "1px solid #5173D7",
+          backgroundColor: "white",
+        };
+      } else if (this.mode === "success") {
+        return {
+          border: "1px solid #35C778",
+          backgroundColor: "#35C778",
+        };
+      } else if (this.mode === "danger") {
+        return {
+          border: "1px solid #B8051C",
+          backgroundColor: "#B8051C",
         };
       }
     },
@@ -76,14 +106,12 @@ export default {
           border: "1px solid #5173D7",
           backgroundColor: "white",
         };
-      }
-      else if (this.mode === "success") {
+      } else if (this.mode === "success") {
         return {
           border: "1px solid #35C778",
           backgroundColor: "white",
         };
-      }
-      else if (this.mode === "danger") {
+      } else if (this.mode === "danger") {
         return {
           border: "1px solid #B8051C",
           backgroundColor: "white",
@@ -93,8 +121,8 @@ export default {
     getCircleToggleStyle() {
       if (this.mode === "dark") {
         return {
-          border: "1px solid white",
-          backgroundColor: "white",
+          border: "1px solid black",
+          backgroundColor: "black",
         };
       } else if (this.mode === "light") {
         return {
@@ -104,16 +132,14 @@ export default {
       } else if (this.mode === "standard") {
         return {
           border: "1px solid #5173D7",
-          backgroundColor: "white",
+          backgroundColor: "#5173D7",
         };
-      }
-      else if (this.mode === "success") {
+      } else if (this.mode === "success") {
         return {
           border: "1px solid #35C778",
           backgroundColor: "white",
         };
-      }
-      else if (this.mode === "danger") {
+      } else if (this.mode === "danger") {
         return {
           border: "1px solid #B8051C",
           backgroundColor: "white",
@@ -126,7 +152,7 @@ export default {
 
 <style scoped>
 .toggle-btn {
-  display:flex;
+  display: flex;
   width: 52px;
   height: 25px;
   border-radius: 20px;

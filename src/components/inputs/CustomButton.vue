@@ -5,29 +5,52 @@
 <script>
 export default {
   name: "CustomButton",
-  props:{
-    ButtonName:{
-      type:String,
-      required:true
+  props: {
+    ButtonName: {
+      type: String,
+      required: true,
     },
-    ButtonText:{
-        type:String,
-        required:true
+    ButtonText: {
+      type: String,
+      required: true,
     },
-    ButtonType:{
-        type:String
+    Text: {
+      type: Object,
+    },
+    ButtonType: {
+      type: String,
+    },
+    Size:{
+      type:String
     }
   },
-  methods:{
-    getStyles(){
-        if(this.ButtonType === "dark"){
-            return{
-                backgroundColor: "black",
-                color:"white"
-            }
+  methods: {
+    getStyles() {
+      let styles = {};
+
+      if (this.ButtonType === "dark") {
+        styles.backgroundColor = "black";
+        styles.color = "white";
+      }
+
+      if (this.Text) {
+        if (this.Text.size) {
+          styles.fontSize = this.Text.size + "px";
         }
-    }
-  }
+        if (this.Text.weight) {
+          styles.fontWeight = this.Text.weight;
+        }
+      }
+      
+      if (this.Size) {
+        if (this.Size.height) {
+          styles.height = this.Size.height;
+        }
+      }
+
+      return styles;
+    },
+  },
 };
 </script>
 
@@ -39,7 +62,6 @@ button {
   padding-left: 25px;
   padding-right: 25px;
   width: fit-content;
-  height: 41px;
-
+  height: 44px;
 }
 </style>

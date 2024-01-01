@@ -22,17 +22,24 @@ import Recharche from "@/pages/Recharche/Recharche.vue";
 import Favorites from "@/pages/Preferences/Favorites.vue";
 import JobsPublished from "@/pages/Preferences/JobsPublished.vue";
 import Alerts from "@/pages/Preferences/Alerts.vue";
-import DetailedProfileDialogue from "@/components/popups/DetailedProfileDialogue.vue"
+import DetailedProfileDialogue from "@/components/popups/DetailedProfileDialogue.vue";
+import Tarifs from "@/pages/Tarifs/Tarifs.vue";
 
 import store from "@/store";
 
 const routes = [
+  // Tarifs
+  {
+    path: "/Tarifs",
+    name: "Tarifs",
+    component: Tarifs,
+  },
   // Page not found
   {
-    path: '/:pathMatch(.*)*',
+    path: "/:pathMatch(.*)*",
     name: "NotFoundPage",
     component: NotFoundPage,
-    meta: { isNotFoundPage: true }
+    meta: { isNotFoundPage: true },
   },
 
   // Alerts
@@ -158,7 +165,7 @@ const routes = [
     name: "DetailedProfileDialogue",
     component: DetailedProfileDialogue,
   },
-  
+
   // use purchaseCorridorRoute,
   ...purchaseCorridorRoute,
 ];
