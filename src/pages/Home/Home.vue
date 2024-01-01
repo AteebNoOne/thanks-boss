@@ -43,18 +43,23 @@
                 En recherche d’un contrat CDI / CDD / Freelance / Alternance
             </p>
         </div>
-        <!-- cards -->
-        <div v-for="n in carouselCount" :key="n" class="carousel">
-            <div class="d-flex">
-                <div class="profiles-wrapper">
-                    <img src="../../assets/Back.png" alt="Back" class="arrow arrow-left" @click="prevProfile" />
-                    <Carteprofil v-for="(profile, index) in displayedProfiles" :key="index" :profileId="profile" />
-                    <img src="../../assets/Forward.png" alt="Forward" class="arrow arrow-right" @click="nextProfile" />
+        <!-- cards/carousel -->
+        <div class="carousel-container">
+            <div v-for="(carouselProfiles, carouselIndex) in allCarouselsProfiles" :key="carouselIndex" class="carousel">
+                <div class="d-flex">
+                    <div class="profiles-wrapper">
+                        <img src="../../assets/Back.png" alt="Back" class="arrow arrow-left"
+                            @click="prevProfile(carouselIndex)" />
+                        <Carteprofil v-for="profile in getDisplayedProfiles(carouselIndex)" :key="profile"
+                            :profileId="profile" />
+                        <img src="../../assets/Forward.png" alt="Forward" class="arrow arrow-right"
+                            @click="nextProfile(carouselIndex)" />
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="see-more">
-            <button @click="addCarousel">Voir plus<img src="@/assets/recharche/down.svg" /></button>
+            <div class="see-more">
+                <button @click="addCarousel">Voir plus<img src="@/assets/recharche/down.svg" /></button>
+            </div>
         </div>
 
         <div>
@@ -141,39 +146,60 @@ export default {
             currentIndex: 0,
             bannerCount: 1, // Starts with one banner
             carouselCount: 1, // Starts with one carousel
-
-         
+            allCarouselsProfiles: [[1, 2, 3]], // Initial profiles for the first carousel
+            carouselIndices: [0], // Starting index for each carous
         };
     },
     computed: {
-        displayedProfiles() {
-            // Calculate start and end indices for slicing the profiles array
-            let start = this.currentIndex;
-            let end = start + 3; // Show 3 profiles at a time
-            if (end > this.profiles.length) {
-                // If the end index exceeds the array length, wrap around
-                end -= this.profiles.length;
-                return [...this.profiles.slice(start), ...this.profiles.slice(0, end)];
+        // ... existing computed properties ...
+
+        getDisplayedProfiles() {
+            return (carouselIndex) => {
+                let start = this.carouselIndices[carouselIndex];
+                let end = start + 3;
+                let profiles = this.allCarouselsProfiles[carouselIndex];
+
+                if (end > profiles.length) {
+                    end -= profiles.length;
+                    return [...profiles.slice(start), ...profiles.slice(0, end)];
+                }
+                return profiles.slice(start, end);
             }
-            return this.profiles.slice(start, end);
         }
     },
     methods: {
         addCarousel() {
             this.carouselCount++;
+            this.carouselIndices.push(0); // Add starting index for the new carousel
 
+            // Clone and shuffle the base profile list for the new carousel
+            let newProfileSet = [...this.profiles];
+            this.shuffleArray(newProfileSet);
+
+            // Add the shuffled profiles to the allCarouselsProfiles array
+            this.allCarouselsProfiles.push(newProfileSet);
+        },
+
+        shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
         },
         goToTarifsPage() {
             this.$router.push('/tarifs');
 
         },
-        nextProfile() {
-            // Increment currentIndex, loop back to start if at the end
-            this.currentIndex = (this.currentIndex + 1) % this.profiles.length;
+        // Updated nextProfile method
+        nextProfile(carouselIndex) {
+            // Increment index for the specified carousel
+            this.carouselIndices[carouselIndex] = (this.carouselIndices[carouselIndex] + 1) % this.profiles.length;
         },
-        prevProfile() {
-            // Decrement currentIndex, loop to end if at the start
-            this.currentIndex = (this.currentIndex - 1 + this.profiles.length) % this.profiles.length;
+
+        // Updated prevProfile method
+        prevProfile(carouselIndex) {
+            // Decrement index for the specified carousel, loop to end if at the start
+            this.carouselIndices[carouselIndex] = (this.carouselIndices[carouselIndex] - 1 + this.profiles.length) % this.profiles.length;
         },
         addBanner() {
             this.bannerCount++;
@@ -184,6 +210,10 @@ export default {
 
 
 <style scoped>
+
+.carousel:nth-child(n+2) {
+    margin-top: 24px; /* Adjust this value as needed */
+}
 .banner-cta {
     font-size: 24px;
     font-weight: 400;
