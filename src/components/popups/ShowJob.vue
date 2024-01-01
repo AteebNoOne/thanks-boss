@@ -164,7 +164,7 @@ export default {
     background: rgba(0, 0, 0, 0.5);
     z-index: 1050;
     outline: 0;
-    overflow: auto;
+
     padding: 223px 0;
 }
 
