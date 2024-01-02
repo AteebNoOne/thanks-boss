@@ -516,6 +516,7 @@ li span {
     background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAANCAYAAABLjFUnAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAADxSURBVHgBpVPLEYIwEN2Ez9kSzIWBm3SgHdiBYwdQgVKBlEAHlkAL3hjgQErgxg3cdcwMoATBd9ndt5mX3RdgWZbtDcO4wJ9o2zZmlJRlecfiCCvRdV3iuu6ZU2Ga5hmDhHWQKBZRwhRTFMUOQ4qNDSwAbiQ8z5OUc0U6jvPARgQLgBcHSmgwmUKe5wmGE8wLvXzqc3x8yLbtAOb9k03ThGPyQ0wIUeO6B8ZY/U2FeOr7vl/PihHIhyn/kL/2fRpcBBrgC9/IZFVjHqNP4dR5rhOzLIumk++SfNK+tnYyAv5uW855Sj5NrbcIVVX99CE/AYD0afLCoWRoAAAAAElFTkSuQmCC) no-repeat;
     background-position: right 10px center;
     background-size: 21px;
+    font-size: 18px;
 }
 
 .multiselect {
@@ -1739,7 +1740,7 @@ textarea {
     border-radius: 50px;
     justify-content: center;
 }
-
+/* I am comment from front-end branch added */
 .formulaire-text84 {
     color: rgba(0, 0, 0, 1);
     height: auto;

@@ -5,7 +5,7 @@
                 <div class="close">
                     <img style="cursor: pointer;" src="@/assets/popups/petit.png" alt="close" @click="onClose">
                 </div>
-                <div class="job-content-wrapper white">
+                <div class="job-content-wrapper">
                     <div class="prev-header">
                         <div class="header-container">
                             <div>
@@ -167,52 +167,52 @@ export default {
 </script>
   
 <style scoped>
-.white {}
 
 div.job-content-wrapper {
-    height: 950px;
-    overflow-x: hidden;
-    overflow-y: auto;
-    margin-top: -4px;
+  height: 950px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: auto;
+  margin-top: -4px;
 }
+
 div.job-content-wrapper::-webkit-scrollbar {
-    width: 21px;
+  width: 21px;
 }
 
 div.job-content-wrapper::-webkit-scrollbar-button:single-button {
-    display: block;
-    border-style: solid;
-    height: 16px;
-    width: 21px;
+  display: block;
+  border-style: solid;
+  height: 16px;
+  width: 21px;
 }
 
 div.job-content-wrapper::-webkit-scrollbar-button:single-button:vertical:decrement {
-    border-width: 0 10px 10px 10px;
-    border-color: transparent transparent #d9d9d9 transparent;
+  border-width: 0 10px 10px 10px;
+  border-color: transparent transparent #d9d9d9 transparent;
 }
 
 /* Down */
 div.job-content-wrapper::-webkit-scrollbar-button:single-button:vertical:increment {
-    border-width: 10px 10px 0 10px;
-    border-color: #d9d9d9 transparent transparent transparent;
+  border-width: 10px 10px 0 10px;
+  border-color: #d9d9d9 transparent transparent transparent;
 }
 
 div.job-content-wrapper::-webkit-scrollbar-thumb {
-    background-color: #e5e5e5;
-    border-radius: 8px;
-    top: auto;
-    bottom: auto;
-    height: 258px;
+  background-color: #e5e5e5;
+  border-radius: 8px;
+  top:auto;
+  bottom:auto;
+  height:258px;
 }
 
 div.job-content-wrapper::-webkit-scrollbar-track {
-    background-color: transparent;
+  background-color: transparent;
 }
 
 div.job-content-wrapper::-webkit-scrollbar-corner {
-    border-radius: 8px 8px 0 0;
+  border-radius: 8px 8px 0 0;
 }
-
 .m-auto {
     margin: auto;
 }
@@ -259,7 +259,6 @@ div.job-content-wrapper::-webkit-scrollbar-corner {
 
 .header-container {
     padding: 0 50px 70px;
-
 }
 
 .header-container>div {
