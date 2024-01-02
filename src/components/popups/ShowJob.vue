@@ -5,7 +5,7 @@
                 <div class="close">
                     <img style="cursor: pointer;" src="@/assets/popups/petit.png" alt="close" @click="onClose">
                 </div>
-                <div class="candidate-content-wrapper white">
+                <div class="job-content-wrapper white">
                     <div class="prev-header">
                         <div class="header-container">
                             <div>
@@ -169,36 +169,35 @@ export default {
 <style scoped>
 .white {}
 
-div.candidate-content-wrapper {
+div.job-content-wrapper {
     height: 950px;
     overflow-x: hidden;
     overflow-y: auto;
     margin-top: -4px;
-    margin-right: 6px;
 }
-div.candidate-content-wrapper::-webkit-scrollbar {
+div.job-content-wrapper::-webkit-scrollbar {
     width: 21px;
 }
 
-div.candidate-content-wrapper::-webkit-scrollbar-button:single-button {
+div.job-content-wrapper::-webkit-scrollbar-button:single-button {
     display: block;
     border-style: solid;
     height: 16px;
     width: 21px;
 }
 
-div.candidate-content-wrapper::-webkit-scrollbar-button:single-button:vertical:decrement {
+div.job-content-wrapper::-webkit-scrollbar-button:single-button:vertical:decrement {
     border-width: 0 10px 10px 10px;
     border-color: transparent transparent #d9d9d9 transparent;
 }
 
 /* Down */
-div.candidate-content-wrapper::-webkit-scrollbar-button:single-button:vertical:increment {
+div.job-content-wrapper::-webkit-scrollbar-button:single-button:vertical:increment {
     border-width: 10px 10px 0 10px;
     border-color: #d9d9d9 transparent transparent transparent;
 }
 
-div.candidate-content-wrapper::-webkit-scrollbar-thumb {
+div.job-content-wrapper::-webkit-scrollbar-thumb {
     background-color: #e5e5e5;
     border-radius: 8px;
     top: auto;
@@ -206,11 +205,11 @@ div.candidate-content-wrapper::-webkit-scrollbar-thumb {
     height: 258px;
 }
 
-div.candidate-content-wrapper::-webkit-scrollbar-track {
+div.job-content-wrapper::-webkit-scrollbar-track {
     background-color: transparent;
 }
 
-div.candidate-content-wrapper::-webkit-scrollbar-corner {
+div.job-content-wrapper::-webkit-scrollbar-corner {
     border-radius: 8px 8px 0 0;
 }
 
