@@ -152,7 +152,7 @@
             class="formulaire-payer"
             :disabled="!agreement"
             :onclick="pay"
-          >
+          > </button>
             <div class="formulaire-saisie">
               <span class="formulaire-text24 CommonBodyStrong">
                 <span>Payer</span>
@@ -160,6 +160,8 @@
             </div>
         </div>
     </div>
+  </div>
+</div>
 </template>
   
 <script>
@@ -279,8 +281,6 @@ export default {
     };
   },
 };
-</script>
-
 </script>
   
 <style scoped>

@@ -230,6 +230,7 @@ export default {
             isAnnualSubscription: false // This keeps track of the switch state
         };
     },
+  }
 }
 </script>
 
