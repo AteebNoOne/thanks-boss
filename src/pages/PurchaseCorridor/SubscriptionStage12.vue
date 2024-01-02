@@ -64,12 +64,12 @@ import axios from "@/services/axios.js";
 import { mapState, mapActions } from "vuex";
 import { mapMutations } from "vuex";
 import HeaderBreadcrumb from "@/components/subscription/HeaderBreadcrumb.vue";
-import LoadingBar from "../../components/popups/LoadingBar.vue"
+import LoadingBar from "../../components/popups/LoadingBar.vue";
 
 export default {
   components: {
     HeaderBreadcrumb,
-    LoadingBar
+    LoadingBar,
   },
   name: "SubscriptionStage12",
   computed: {
@@ -83,7 +83,7 @@ export default {
         enterprise: "",
       },
       emailError: null,
-      loading:false,
+      loading: false,
     };
   },
   created() {
@@ -93,7 +93,7 @@ export default {
     ...mapMutations(["setActiveBreadcrumb"]),
     ...mapActions(["updateRegistrationData"]),
     submitForm() {
-        this.loading = true;
+      this.loading = true;
       // Update additional data from this stage
       this.updateRegistrationData(this.formData);
 
@@ -112,7 +112,10 @@ export default {
           console.log("success");
           console.log("response", response);
           console.log("Register successful:", response.data);
-          this.getAccessToken(this.registrationData.email,this.registrationData.password)
+          this.getAccessToken(
+            this.registrationData.email,
+            this.registrationData.password
+          );
           this.$router.push("/SubscriptionStage2");
           this.emailError = null;
         })
@@ -130,8 +133,11 @@ export default {
             }
             console.error("Register failed:", error.response.data);
           }
+        })
+        .finally(() => {
+          // Set loading to false after the request is complete
+          this.loading = false;
         });
-        this.loading = false;
     },
     getAccessToken(email, password) {
       axios

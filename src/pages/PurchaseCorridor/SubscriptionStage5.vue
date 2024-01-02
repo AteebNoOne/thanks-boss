@@ -57,17 +57,18 @@
 </template>
 
 <script>
-import axios from "axios";
-import LoadingBar from "../../components/popups/LoadingBar.vue"
+import axios from "@/services/axios.js";
+import LoadingBar from "../../components/popups/LoadingBar.vue";
 
 export default {
   name: "SubscriptionStage5",
-  components:{
-    LoadingBar
+  components: {
+    LoadingBar,
   },
   data() {
     return {
       userId: null,
+      factureId:null,
       loading: false,
     };
   },
@@ -76,58 +77,63 @@ export default {
     goToAccount() {
       this.$router.push("/BusinessAccount");
     },
-    getUserId() {
+
+    async getUserId() {
       const accessToken = localStorage.getItem("accessToken");
+      
       if (accessToken) {
         const headers = {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`,
+          Authorization: `Bearer ${accessToken}`
         };
-        axios
-          .get("user/", { headers })
-          .then((response) => {
-            userId = response.data.user_id;
-            return parseInt(userId, 10);
-          })
-          .catch((error) => {
-            console.error("Error:", error.response.data);
-          });
+        console.log("This is access : ",headers)
+        try {
+          const response = await axios.get("user/", { headers });
+          this.userId = response.data.id;
+          console.log("This is ID: ",response.data.id);
+          return parseInt(this.userId, 10);
+        } catch (error) {
+          console.error("Error:", error.response.data);
+        }
       } else {
         console.error("Access token not found in localStorage");
       }
     },
-    generateReceipt() {
-      const factureData = {
-        type_produit: 3,
-        entreprise: parseInt(localStorage.getItem("companyID"), 10),
-        utilisateur: this.userId,
-      };
+    async generateReceipt() {
+  try {
+    const factureData = new FormData();
 
-      axios
-        .post("facture/", factureData)
-        .then((response) => {
-          console.log("Facture Success:", response.data);
-        })
-        .catch((error) => {
-          console.error("Facture failed:", error.response.data);
-        });
-    },
-    sendEmail() {
-      axios
-        .post(`facture/payement/${this.userId}/`)
-        .then((response) => {
-          console.log("Email Send Success! ", response);
-        })
-        .catch((error) => {
-          console.error("Email send failed:", error.response.data);
-        });
+    factureData.append("type_produit", "3");
+    factureData.append("entreprise", localStorage.getItem("companyID"));
+    factureData.append("utilisateur", this.userId);
+
+    const response = await axios.post("facture/", factureData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+
+    console.log("Facture Success:", response.data.auto_increment_id);
+    this.factureId  = response.data.auto_increment_id;
+  } catch (error) {
+    console.error("Facture failed:", error.response.data);
+  }
+}
+,
+
+    async sendEmail() {
+      try {
+        const response = await axios.post(`facture/payement/${this.factureId}/`);
+        console.log("Email Send Success! ", response);
+      } catch (error) {
+        console.error("Email send failed:", error.response.data);
+      }
     },
   },
-  created() {
+  async created() {
     this.loading = true;
-    this.getUserId();
-    this.generateReceipt();
-    this.sendEmail();
+    await this.getUserId();
+    await this.generateReceipt();
+    await this.sendEmail();
     this.loading = false;
   },
 };

@@ -256,7 +256,6 @@ export default {
         })
         .then((response) => {
           const companyId = response.data.auto_increment_id;
-
           localStorage.setItem("companyID", companyId);
           console.log("Company ID:", companyId);
         })
@@ -267,12 +266,20 @@ export default {
 
     continuePayment() {
       this.loading = true;
-      this.apiToUsePut();
-      this.getJobCompanyId();
-      this.$store.dispatch("setPaymentMode", this.selectedPaymentMode);
-      this.loading = false;
-      this.$router.push("/subscriptionStage4");
+
+      Promise.all([this.apiToUsePut(), this.getJobCompanyId()])
+        .then(() => {
+          this.$store.dispatch("setPaymentMode", this.selectedPaymentMode);
+          this.$router.push("/subscriptionStage4");
+        })
+        .catch((error) => {
+          console.error("Error during API calls:", error);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
     },
+
     handleDelete(index) {
       this.billingAddress.splice(index, 1);
       if (this.billingAddress.length === 0) {
