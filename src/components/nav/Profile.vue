@@ -66,7 +66,7 @@ export default {
         { text: "Profils", href: "Recharche" },
         { text: "Poster un job", href: "/PostJob" },
         { text: "Notre ADN", href: "#" },
-        { text: "Tarifs", href: "#" },
+        { text: "Tarifs", href: "/Tarifs" },
       ],
       dropDownItemsTop: [
         { text: "Favoris", href: "/favorites" },
