@@ -26,7 +26,6 @@ import JobsPublished from "@/pages/Preferences/JobsPublished.vue";
 import Alerts from "@/pages/Preferences/Alerts.vue";
 import DetailedProfileDialogue from "@/components/popups/DetailedProfileDialogue.vue";
 import Tarifs from "@/pages/Tarifs/Tarifs.vue";
-import BusinessAccount from "@/pages/BusinessAccount/BusinessAccount.vue";
 import VerifyingStripe from "@/pages/PurchaseCorridor/VerifyingStripe.vue";
 import store from "@/store";
 
@@ -141,11 +140,6 @@ const routes = [
     path: "/",
     name: "home",
     component: Home,
-  },
-    {
-    path: "/BusinessAccount",
-    name: "BusinessAccount",
-    component: BusinessAccount,
   },
   // auth
   {
