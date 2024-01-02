@@ -125,7 +125,7 @@
   
 <script>
 export default {
-    name: "PrevDialogue",
+    name: "ShowJob",
     props: {
         onClose: {
             type: Function,
