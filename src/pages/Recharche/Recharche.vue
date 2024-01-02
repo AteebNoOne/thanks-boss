@@ -306,6 +306,7 @@ export default {
       }
       if (this.confirmationPopupPopped && !this.favoritesPopupPopped) {
         this.favoritesPopup();
+        
       }
       if (this.createAlertPopupPopped && payload.action === "clicked") {
         this.showInfoPopup = true;
