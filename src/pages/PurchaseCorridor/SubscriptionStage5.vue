@@ -1,12 +1,26 @@
 <template>
+  <LoadingBar :loading="loading"></LoadingBar>
   <div class="d-flex justify-item-center">
-    <img src="../../assets/logo.png" alt="" style="width: 184px; margin: 0 auto; margin-top: 94px; margin-bottom: 26px;">
+    <img
+      src="../../assets/logo.png"
+      alt=""
+      style="
+        width: 184px;
+        margin: 0 auto;
+        margin-top: 94px;
+        margin-bottom: 26px;
+      "
+    />
   </div>
   <div class="formulaire-container mycontainer--bg mycontainer--ellipsis">
     <div class="formulaire-formulaire">
       <div class="formulaire-payement1">
         <div class="formulaire-layer2">
-          <img src="@/assets/payment-corridor/payement-1.png" alt="tarifs11288" class="formulaire-tarifs1" />
+          <img
+            src="@/assets/payment-corridor/payement-1.png"
+            alt="tarifs11288"
+            class="formulaire-tarifs1"
+          />
         </div>
       </div>
       <span class="formulaire-text DesktopTitel3">
@@ -33,32 +47,92 @@
         </div>
         <div class="formulaire-saisie1">
           <span class="formulaire-text08">
-            <span class="formulaire-text09">
-              Sinon, retournez à la
-            </span>
-            <span class="formulaire-text10">
-              page d’accueil.
-
-            </span>
+            <span class="formulaire-text09"> Sinon, retournez à la </span>
+            <span class="formulaire-text10"> page d’accueil. </span>
           </span>
         </div>
       </div>
     </div>
   </div>
 </template>
-  
+
 <script>
+import axios from "axios";
+import LoadingBar from "../../components/popups/LoadingBar.vue"
+
 export default {
-  name: 'SubscriptionStage5',
+  name: "SubscriptionStage5",
+  components:{
+    LoadingBar
+  },
+  data() {
+    return {
+      userId: null,
+      loading: false,
+    };
+  },
   methods: {
     // can be updated
     goToAccount() {
-      this.$router.push('/BusinessAccount');
-    }
-  }
-}
+      this.$router.push("/BusinessAccount");
+    },
+    getUserId() {
+      const accessToken = localStorage.getItem("accessToken");
+      if (accessToken) {
+        const headers = {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        };
+        axios
+          .get("user/", { headers })
+          .then((response) => {
+            userId = response.data.user_id;
+            return parseInt(userId, 10);
+          })
+          .catch((error) => {
+            console.error("Error:", error.response.data);
+          });
+      } else {
+        console.error("Access token not found in localStorage");
+      }
+    },
+    generateReceipt() {
+      const factureData = {
+        type_produit: 3,
+        entreprise: parseInt(localStorage.getItem("companyID"), 10),
+        utilisateur: this.userId,
+      };
+
+      axios
+        .post("facture/", factureData)
+        .then((response) => {
+          console.log("Facture Success:", response.data);
+        })
+        .catch((error) => {
+          console.error("Facture failed:", error.response.data);
+        });
+    },
+    sendEmail() {
+      axios
+        .post(`facture/payement/${this.userId}/`)
+        .then((response) => {
+          console.log("Email Send Success! ", response);
+        })
+        .catch((error) => {
+          console.error("Email send failed:", error.response.data);
+        });
+    },
+  },
+  created() {
+    this.loading = true;
+    this.getUserId();
+    this.generateReceipt();
+    this.sendEmail();
+    this.loading = false;
+  },
+};
 </script>
-  
+
 <style scoped>
 .mycontainer--ellipsis {
   /* Last value e.g. 700 is vertical to move ellipsis */
@@ -492,5 +566,5 @@ export default {
 
 .formulaire-text10 {
   text-decoration: UNDERLINE;
-}</style>
-  
+}
+</style>

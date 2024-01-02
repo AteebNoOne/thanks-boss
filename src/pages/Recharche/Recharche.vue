@@ -63,10 +63,7 @@
       <SeeMoreButton></SeeMoreButton>
 
     </div>
-
-    <div v-if="loading" class="loading-bg">
-      <div class="loading-circle"></div>
-    </div>
+    <LoadingBar :loading="loading"></LoadingBar>
   </div>
   <ExpandableDialogue v-if="searchAlert" :scope="searchAlertObject.scope" :title="searchAlertObject.title"
     :description="searchAlertObject.desc" @onAction="handlePopupAction" @outsideClick="handleOutsideClick" :onSide="true" />
@@ -93,6 +90,7 @@ import Carteprofil from "@/components/cards/ProfileCard.vue";
 import CustomDialogue from "@/components/popups/CustomDialogue.vue";
 import ExpandableDialogue from "@/components/popups/ExpandableDialogue.vue";
 import DetailedProfileDialogue from "../../components/popups/DetailedProfileDialogue.vue"
+import LoadingBar from "../../components/popups/LoadingBar.vue"
 
 </script>
 
@@ -109,7 +107,8 @@ export default {
     CustomDialogue,
     ExpandableDialogue,
     SeeMoreButton,
-    DetailedProfileDialogue
+    DetailedProfileDialogue,
+    LoadingBar
   },
   data() {
     return {
@@ -306,7 +305,7 @@ export default {
       }
       if (this.confirmationPopupPopped && !this.favoritesPopupPopped) {
         this.favoritesPopup();
-        
+
       }
       if (this.createAlertPopupPopped && payload.action === "clicked") {
         this.showInfoPopup = true;

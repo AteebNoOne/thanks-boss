@@ -1,5 +1,6 @@
 <template>
   <HeaderBreadcrumb />
+  <LoadingBar :loading="loading"></LoadingBar>
   <div class="formulaire-container mycontainer--bg mycontainer--ellipsis">
     <div class="formulaire-formulaire">
       <div class="formulaire-payement1">
@@ -183,10 +184,12 @@ import "./styles.css";
 import { mapMutations } from "vuex";
 import HeaderBreadcrumb from "@/components/subscription/HeaderBreadcrumb.vue";
 import { StripeCheckout } from "@vue-stripe/vue-stripe";
+import LoadingBar from "../../components/popups/LoadingBar.vue"
 export default {
   components: {
     HeaderBreadcrumb,
     StripeCheckout,
+    LoadingBar
   },
   name: "SubscriptionStage4",
   methods: {
@@ -248,14 +251,18 @@ export default {
         .render("#paypal-button-container");
     },
     handleSubscriptionApproval(subscriptionID) {
-      this.$store.dispatch('setPaymentSuccess', this.status);
+      this.$store.dispatch("setPaymentSuccess", this.status);
       this.$router.push("/subscriptionStage5");
     },
   },
   created() {
-    console.log(this.$store.state.packageData)
-    if(!this.$store.state.packageData.price || !this.$store.state.packageData.description  || !this.$store.state.packageData.credits ){
-      this.$router.push("/subscriptionStage2")
+    console.log(this.$store.state.packageData);
+    if (
+      !this.$store.state.packageData.price ||
+      !this.$store.state.packageData.description ||
+      !this.$store.state.packageData.credits
+    ) {
+      this.$router.push("/subscriptionStage2");
     }
     // console.log(
     //   "Selected subscription type:",
@@ -274,7 +281,7 @@ export default {
     this.successURL = process.env.VUE_APP_STRIPE_successURL;
     this.cancelURL = process.env.VUE_APP_STRIPE_cancelURL;
     return {
-      stripe_initiated:true,
+      stripe_initiated: true,
       plan_id: null,
       loading: false,
       lineItems: [

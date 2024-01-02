@@ -118,7 +118,7 @@ export default {
           type_user: this.formData.type_user
         };
 
-        // console.log(finalSubmit);
+        console.log("Final:",finalSubmit);
 
         axios.post('user/register/', finalSubmit)
           .then(response => {
