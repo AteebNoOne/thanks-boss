@@ -61,10 +61,11 @@ const signInWithGoogle = async () => {
     let random_string = "X7g@1#bQ9!Km&4zP3t44";
     let prePassword = regData.sub + random_string;
 
-    axios.post('user/api-token/', { email: regData.email, password: prePassword
-     })
+    axios.post('user/api-token/', {
+      email: regData.email, password: prePassword
+    })
       .then(response => {
-          console.log('Login successful:', response.data);
+        console.log('Login successful:', response.data);
         // googleLoggedIn.value = true;
       })
       .catch(error => {

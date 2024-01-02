@@ -90,7 +90,6 @@ export default {
                     console.log("success");
                     console.log("response", response);
                     console.log('Register successful:', response.data);
-                    this.$router.push("/SubscriptionStage2")
                     this.emailError = null; // Reset error on successful registration
                 })
                 .catch(error => {

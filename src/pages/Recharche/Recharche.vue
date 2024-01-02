@@ -306,6 +306,7 @@ export default {
       }
       if (this.confirmationPopupPopped && !this.favoritesPopupPopped) {
         this.favoritesPopup();
+        this.showProfileDetails = true;
       }
       if (this.createAlertPopupPopped && payload.action === "clicked") {
         this.showInfoPopup = true;
@@ -332,6 +333,7 @@ export default {
       }
       if (this.confirmationPopupPopped && !this.favoritesPopupPopped) {
         this.favoritesPopup();
+        this.showProfileDetails = true;
       }
     },
     handleOutsideClick() {

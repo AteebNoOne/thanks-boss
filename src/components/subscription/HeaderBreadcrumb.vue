@@ -17,14 +17,14 @@ import { mapState } from 'vuex';
 export default {
   name: "HeaderBreadcrumb",
   data() {
-    console.log(process.env.VUE_APP_BASE_URL);
     return {
+      // Define your breadcrumb items here
       breadcrumbs: [
-        { text: "Créer votre compte", href: `${process.env.VUE_APP_BASE_URL}/subscriptionStage11` },
-        { text: "> Informations utilisateur", href: `${process.env.VUE_APP_BASE_URL}/subscriptionStage12` },
-        { text: "> Votre offre", href: `${process.env.VUE_APP_BASE_URL}/subscriptionStage2` },
-        { text: "> Informations de paiement", href: `${process.env.VUE_APP_BASE_URL}/subscriptionStage31` },
-        { text: "> Résumé de la commande", href: `${process.env.VUE_APP_BASE_URL}/subscriptionStage4` }
+        { text: "Créer votre compte", href: "#" },
+        { text: "> Informations utilisateur", href: "#" },
+        { text: "> Votre offre", href: "#" },
+        { text: "> Informations de paiement", href: "#" },
+        { text: "> Résumé de la commande", href: "#" }
       ]
     }
   },
@@ -55,6 +55,7 @@ nav {
   content: var(--bs-breadcrumb-divider, "/");
 
 }
+
 
 .breadcrumb-item + .breadcrumb-item::before {
   content: none;
