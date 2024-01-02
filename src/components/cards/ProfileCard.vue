@@ -2,18 +2,37 @@
   <div class="carteprofil-carteprofil">
     <div class="carteprofil-essentiel">
       <div class="carteprofil-entete">
-        <div class="carteprofil-photoprofil" :class="{ hasExtraMargin: hasSpecificImageName }">
-          <img :src="profileImageUrl" @error="handleImageError" alt="Profile Photo" class="carteprofil-photo" />
+        <div
+          class="carteprofil-photoprofil"
+          :class="{ hasExtraMargin: hasSpecificImageName }"
+        >
+          <img
+            :src="profileImageUrl"
+            @error="handleImageError"
+            alt="Profile Photo"
+            class="carteprofil-photo"
+          />
         </div>
         <div class="carteprofil-bookmark-outline-grand">
-          <img v-if="!isNominativeMode" src="@/assets/bookmark_inactive.png" alt="BookmarkOutlineI1110"
-            class="carteprofil-bookmark-outline" />
-          <img v-else="isNominativeMode" src="@/assets/bookmark_active.png" alt="BookmarkOutlineI1110"
-            class="carteprofil-bookmark-outline" />
+          <img
+            v-if="!isNominativeMode"
+            src="@/assets/bookmark_inactive.png"
+            alt="BookmarkOutlineI1110"
+            class="carteprofil-bookmark-outline"
+          />
+          <img
+            v-else="isNominativeMode"
+            src="@/assets/bookmark_active.png"
+            alt="BookmarkOutlineI1110"
+            class="carteprofil-bookmark-outline"
+          />
         </div>
       </div>
       <div class="carteprofil-prnom-nom">
-        <span v-if="isNominativeMode" class="carteprofil-text DesktopSubtitlegras">
+        <span
+          v-if="isNominativeMode"
+          class="carteprofil-text DesktopSubtitlegras"
+        >
           <span>{{ profileName }}</span>
         </span>
         <div v-else class="carteprofil-cache1">
@@ -31,7 +50,11 @@
       <div class="carteprofil-exprience-loc">
         <div class="carteprofil-exprience">
           <div class="carteprofil-briefcasepetit">
-            <img src="../../assets/briefcase.png" alt="BriefcaseI1110" class="carteprofil-briefcase" />
+            <img
+              src="../../assets/briefcase.png"
+              alt="BriefcaseI1110"
+              class="carteprofil-briefcase"
+            />
           </div>
           <span class="carteprofil-text06 CommonBody">
             <span>Confirmé</span>
@@ -39,7 +62,11 @@
         </div>
         <div class="carteprofil-localisation">
           <div class="carteprofil-locationpetit">
-            <img src="../../assets/Location.png" alt="LocationI1110" class="carteprofil-location" />
+            <img
+              src="../../assets/Location.png"
+              alt="LocationI1110"
+              class="carteprofil-location"
+            />
           </div>
           <span class="carteprofil-text08 CommonBody">
             <span>Tours (37) / A distance</span>
@@ -48,25 +75,49 @@
       </div>
       <div class="carteprofil-contrat-salaire">
         <div class="carteprofil-termsand-conditionspetit">
-          <img src="../../assets/Terms_and_Conditions.png" alt="TermsandConditionsI1110"
-            class="carteprofil-termsand-conditions" />
+          <img
+            src="../../assets/Terms_and_Conditions.png"
+            alt="TermsandConditionsI1110"
+            class="carteprofil-termsand-conditions"
+          />
         </div>
         <span class="carteprofil-text10 CommonBody">
           <span>CDI / 46-55K €</span>
         </span>
       </div>
       <div class="carteprofil-motscl">
-        <div class="skills-container">
-          <div v-for="(skill, index) in skillsPrimary" :key="index" class="skill-item--primary">
-            <span>{{ skill }}</span>
+        <div class="carteprofil-frame8">
+          <div class="carteprofil-pastillejaune">
+            <span class="carteprofil-text12 CommonBodyPetit">
+              <span>Symphony</span>
+            </span>
           </div>
-
+          <div class="carteprofil-pastillejaune1">
+            <span class="carteprofil-text14 CommonBodyPetit">
+              <span>JavaScript</span>
+            </span>
+          </div>
+          <div class="carteprofil-pastillejaune2">
+            <span class="carteprofil-text16 CommonBodyPetit">
+              <span>PHP</span>
+            </span>
+          </div>
         </div>
-        <div class="carteprofil-motscl">
-          <div class="skills-container">
-            <div v-for="(skill, index) in skillsSecondary" :key="index" class="skill-item--secondary">
-              <span>{{ skill }}</span>
-            </div>
+        <div class="carteprofil-frame10">
+          <div class="carteprofil-pastillegrise">
+            <span class="carteprofil-text18 CommonBodyPetit">
+              <span>tech for good</span>
+            </span>
+          </div>
+          <div class="carteprofil-pastillegrise1">
+            <span class="carteprofil-text20 CommonBodyPetit">
+              <span>horaires fléxibles</span>
+            </span>
+          </div>
+          <div class="carteprofil-pastillegrise2">
+            <span class="carteprofil-text22 CommonBodyPetit">
+              <span>BCorp</span>
+            </span>
           </div>
         </div>
       </div>
@@ -79,8 +130,11 @@
         <div class="carteprofil-notation">
           <span class="carteprofil-text26">7</span>
           <div class="carteprofil-bookmark-outlinepetit">
-            <img src="../../assets/bookmark_inactive.png" alt="BookmarkOutlineI1110"
-              class="carteprofil-bookmark-outline1" />
+            <img
+              src="../../assets/bookmark_inactive.png"
+              alt="BookmarkOutlineI1110"
+              class="carteprofil-bookmark-outline1"
+            />
           </div>
         </div>
       </div>
@@ -125,14 +179,6 @@ export default {
       default: false,
     },
   },
-  data() {
-    return {
-      profileId: 1, // Example profile ID
-      isNominativeMode: false,
-      skillsPrimary: ['Symphony', 'JavaScript', 'PHP', 'Test', 'Test'], // Initial skillsPrimary
-      skillsSecondary: ['horaires', 'horaires fléxibles', 'BCorp', 'Test'] // Initial skillsSecondary
-    };
-  },
   methods: {
     onAction(action) {
       const payload = {
@@ -141,7 +187,7 @@ export default {
       };
       this.$emit("onAction", payload);
     },
-    addSkill(skill) {
+        addSkill(skill) {
       if (skill && !this.skillsPrimary.includes(skill)) {
         this.skillsPrimary.push(skill);
       }
@@ -174,11 +220,9 @@ export default {
   border-radius: 50px;
   /* Other styles for the skill item */
 }
-
 .hasExtraMargin {
   padding-top: 12px;
 }
-
 .carteprofil-container {
   width: 100%;
   display: flex;
