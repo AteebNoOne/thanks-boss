@@ -41,7 +41,7 @@
         <div class="formulaire-confirmer">
           <div class="formulaire-bouton">
             <span class="formulaire-text06">
-              <span @click="goToAccount">Votre compte Thanks Boss</span>
+              <span>Votre compte Thanks Boss</span>
             </span>
           </div>
         </div>

@@ -225,8 +225,12 @@ export default {
     selectedSubscriptionType() {
       return this.isAnnualSubscription ? "Annuel" : "Mensuel";
     },
-  },
-};
+    data() {
+        return {
+            isAnnualSubscription: false // This keeps track of the switch state
+        };
+    },
+}
 </script>
 
 <style scoped>

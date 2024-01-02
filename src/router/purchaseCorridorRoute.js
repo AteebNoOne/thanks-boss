@@ -6,7 +6,6 @@ import SubscriptionStage31 from "@/pages/PurchaseCorridor/SubscriptionStage31.vu
 import SubscriptionStage32 from "@/pages/PurchaseCorridor/SubscriptionStage32.vue";
 import SubscriptionStage4 from "@/pages/PurchaseCorridor/SubscriptionStage4.vue";
 import SubscriptionStage5 from "@/pages/PurchaseCorridor/SubscriptionStage5.vue";
-import store from "@/store";
 
 const purchaseCorridorRoute = [
   // Purchase Corridor
@@ -49,13 +48,6 @@ const purchaseCorridorRoute = [
     path: "/subscriptionStage5",
     name: "SubscriptionStage5",
     component: SubscriptionStage5,
-    beforeEnter: (to, from, next) => {
-      if (store.state.paymentSuccess) {
-        next();
-      } else {
-        next("/");
-      }
-    },
   },
 ];
 

@@ -332,6 +332,7 @@ export default {
       }
       if (this.confirmationPopupPopped && !this.favoritesPopupPopped) {
         this.favoritesPopup();
+        this.showProfileDetails = true;
       }
     },
     handleOutsideClick() {

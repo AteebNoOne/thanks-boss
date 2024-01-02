@@ -2,27 +2,56 @@
   <div class="detailed-profile-card-container">
     <div class="detailed-profile-card-body">
       <div class="detailed-profile-card-content">
-        <div class="detailed-profile-card-image">
+        <div v-if="data.personalDetails?.nominative" class="detailed-profile-card-image">
           <img :src="data.personalDetails?.image" alt="Profile Image" />
+        </div>
+        <div v-else class="detailed-profile-card-image">
+          <img src="@/assets/recharche/Avatar.svg" alt="Profile Image" />
         </div>
         <div class="detailed-profile-card-details">
           <div class="detailed-profile-title-subtitle">
-            <span class="detailed-profile-subtitle">{{ data.personalDetails?.title || "Example Title"}}</span>
-            <span class="detailed-profile-title">{{ data.personalDetails?.name || "Example Name"}}</span>
+            <span class="detailed-profile-subtitle">{{
+              data.personalDetails?.title || "Example Title"
+            }}</span>
+            <span
+              v-if="data.personalDetails?.nominative"
+              class="detailed-profile-title"
+              >{{ data.personalDetails?.name || "Example Name" }}</span
+            >
+            <div v-else class="detailed-profile-anon">
+              <span>Activer le mode “nominatif”</span>
+            </div>
           </div>
           <div class="detailed-profile-badges-container">
             <div class="detailed-profile-badges-container-personal-details">
-              <div class="personal-details" v-if="data.personalDetails?.isConfirmed">
+              <div
+                class="personal-details"
+                v-if="data.personalDetails?.isConfirmed"
+              >
                 <img src="@/assets/preferences/favorites/experience.svg" />
                 <span>Confirmé</span>
               </div>
+              <div
+                class="personal-details"
+                v-if="data.personalDetails?.Exp"
+              >
+                <img src="@/assets/preferences/favorites/experience.svg" />
+                <span>Expérience</span>
+              </div>
               <div class="personal-details">
                 <img src="@/assets/preferences/favorites/locationPin.svg" />
-                <span>{{ data.personalDetails?.address || "Example Address" }}</span>
+                <span>{{
+                  data.personalDetails?.address || "Example Address"
+                }}</span>
               </div>
               <div class="personal-details">
                 <img src="@/assets/preferences/favorites/contact.svg" />
-                <span>{{data.personalDetails?.hiringDetails || "Example Hiring Details"}} </span>
+                <span
+                  >{{
+                    data.personalDetails?.hiringDetails ||
+                    "Example Hiring Details"
+                  }}
+                </span>
               </div>
             </div>
             <div class="detailed-profile-badges-container-badges">
@@ -71,9 +100,9 @@ export default {
     CustomButton,
     Badge,
   },
-  props:{
-    data:{
-      type:Object
+  props: {
+    data: {
+      type: Object,
     },
   },
 };
@@ -85,7 +114,7 @@ export default {
   height: 498px;
   background-color: white;
   padding: 10px 50px 70px 50px;
-  border-bottom:1px solid #C4C4C4;
+  border-bottom: 1px solid #c4c4c4;
 }
 .detailed-profile-card-body {
   width: 1220px;
@@ -136,7 +165,6 @@ export default {
   grid-gap: 15px;
   width: 478px;
   height: 113px;
-
 }
 .detailed-profile-badges-container-personal-details {
   display: flex;
@@ -179,5 +207,25 @@ export default {
 }
 .detailed-profile-buttons-container img {
   margin-left: 25px;
+}
+
+.detailed-profile-anon {
+  margin-top: 5%;
+  display: flex;
+  width: 544px;
+  height: 38px;
+  border-radius: 0px 50px 50px 0px;
+  background-color: white;
+  box-shadow: 0px 0px 50px 0px #00000040;
+}
+
+.detailed-profile-anon span {
+  margin-left: 19px;
+  margin-top: auto;
+  margin-bottom: auto;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: Outfit;
+  color: #ff6600;
 }
 </style>
