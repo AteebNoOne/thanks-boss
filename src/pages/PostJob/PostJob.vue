@@ -469,6 +469,7 @@ export default {
         addSelect(event) {
             this.$refs.addBtn.style.display = "none";
             this.$refs.addInput.style.display = "block";
+            this.$refs.addInput.querySelector(".inner-input").focus();
         },
         addAction(event) {
             if (event.keyCode == 13) {

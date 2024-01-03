@@ -63,10 +63,7 @@
       <SeeMoreButton></SeeMoreButton>
 
     </div>
-
-    <div v-if="loading" class="loading-bg">
-      <div class="loading-circle"></div>
-    </div>
+    <LoadingBar :loading="loading"></LoadingBar>
   </div>
   <ExpandableDialogue v-if="searchAlert" :scope="searchAlertObject.scope" :title="searchAlertObject.title"
     :description="searchAlertObject.desc" @onAction="handlePopupAction" @outsideClick="handleOutsideClick" :onSide="true" />
@@ -93,6 +90,7 @@ import Carteprofil from "@/components/cards/ProfileCard.vue";
 import CustomDialogue from "@/components/popups/CustomDialogue.vue";
 import ExpandableDialogue from "@/components/popups/ExpandableDialogue.vue";
 import DetailedProfileDialogue from "../../components/popups/DetailedProfileDialogue.vue"
+import LoadingBar from "../../components/popups/LoadingBar.vue"
 
 </script>
 
@@ -109,7 +107,8 @@ export default {
     CustomDialogue,
     ExpandableDialogue,
     SeeMoreButton,
-    DetailedProfileDialogue
+    DetailedProfileDialogue,
+    LoadingBar
   },
   data() {
     return {
@@ -306,7 +305,7 @@ export default {
       }
       if (this.confirmationPopupPopped && !this.favoritesPopupPopped) {
         this.favoritesPopup();
-        this.showProfileDetails = true;
+
       }
       if (this.createAlertPopupPopped && payload.action === "clicked") {
         this.showInfoPopup = true;
@@ -534,45 +533,6 @@ input {
   margin-left: 5px;
 }
 
-.loading-circle {
-  width: 50px;
-  height: 50px;
-  border: 4px solid black;
-  border-top: 4px solid #fbde2f;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  margin-top: -25px;
-  /* Half of the height */
-  margin-left: -25px;
-  /* Half of the width */
-
-}
-
-.loading-bg {
-  width: 100vw;
-  height: 100vh;
-  background-color: #b0b0b09c;
-  position: fixed;
-  top: 0;
-  left: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-}
 
 .custom-dialogue-container {}
 </style>

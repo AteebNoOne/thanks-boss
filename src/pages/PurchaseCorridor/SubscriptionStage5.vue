@@ -1,12 +1,26 @@
 <template>
+  <LoadingBar :loading="loading"></LoadingBar>
   <div class="d-flex justify-item-center">
-    <img src="../../assets/logo.png" alt="" style="width: 184px; margin: 0 auto; margin-top: 94px; margin-bottom: 26px;">
+    <img
+      src="../../assets/logo.png"
+      alt=""
+      style="
+        width: 184px;
+        margin: 0 auto;
+        margin-top: 94px;
+        margin-bottom: 26px;
+      "
+    />
   </div>
   <div class="formulaire-container mycontainer--bg mycontainer--ellipsis">
     <div class="formulaire-formulaire">
       <div class="formulaire-payement1">
         <div class="formulaire-layer2">
-          <img src="@/assets/payment-corridor/payement-1.png" alt="tarifs11288" class="formulaire-tarifs1" />
+          <img
+            src="@/assets/payment-corridor/payement-1.png"
+            alt="tarifs11288"
+            class="formulaire-tarifs1"
+          />
         </div>
       </div>
       <span class="formulaire-text DesktopTitel3">
@@ -27,32 +41,104 @@
         <div class="formulaire-confirmer">
           <div class="formulaire-bouton">
             <span class="formulaire-text06">
-              <span>Votre compte Thanks Boss</span>
+              <span @click="goToAccount">Votre compte Thanks Boss</span>
             </span>
           </div>
         </div>
         <div class="formulaire-saisie1">
           <span class="formulaire-text08">
-            <span class="formulaire-text09">
-              Sinon, retournez à la
-            </span>
-            <span class="formulaire-text10">
-              page d’accueil.
-
-            </span>
+            <span class="formulaire-text09"> Sinon, retournez à la </span>
+            <span class="formulaire-text10"> page d’accueil. </span>
           </span>
         </div>
       </div>
     </div>
   </div>
 </template>
-  
+
 <script>
+import axios from "@/services/axios.js";
+import LoadingBar from "../../components/popups/LoadingBar.vue";
+
 export default {
-  name: 'SubscriptionStage5',
+  name: "SubscriptionStage5",
+  components: {
+    LoadingBar,
+  },
+  data() {
+    return {
+      userId: null,
+      factureId:null,
+      loading: false,
+    };
+  },
+  methods: {
+    // can be updated
+    goToAccount() {
+      this.$router.push("/BusinessAccountSettings");
+    },
+
+    async getUserId() {
+      const accessToken = localStorage.getItem("accessToken");
+      
+      if (accessToken) {
+        const headers = {
+          Authorization: `Bearer ${accessToken}`
+        };
+        console.log("This is access : ",headers)
+        try {
+          const response = await axios.get("user/", { headers });
+          this.userId = response.data.id;
+          console.log("This is ID: ",response.data.id);
+          return parseInt(this.userId, 10);
+        } catch (error) {
+          console.error("Error:", error.response.data);
+        }
+      } else {
+        console.error("Access token not found in localStorage");
+      }
+    },
+    async generateReceipt() {
+  try {
+    const factureData = new FormData();
+
+    factureData.append("type_produit", "3");
+    factureData.append("entreprise", localStorage.getItem("companyID"));
+    factureData.append("utilisateur", this.userId);
+
+    const response = await axios.post("facture/", factureData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+
+    console.log("Facture Success:", response.data.auto_increment_id);
+    this.factureId  = response.data.auto_increment_id;
+  } catch (error) {
+    console.error("Facture failed:", error.response.data);
+  }
 }
+,
+
+    async sendEmail() {
+      try {
+        const response = await axios.post(`facture/payement/${this.factureId}/`);
+        console.log("Email Send Success! ", response);
+      } catch (error) {
+        console.error("Email send failed:", error.response.data);
+      }
+    },
+  },
+  async created() {
+    this.loading = true;
+    await this.getUserId();
+    await this.generateReceipt();
+    await this.sendEmail();
+    this.loading = false;
+  },
+};
 </script>
-  
+
 <style scoped>
 .mycontainer--ellipsis {
   /* Last value e.g. 700 is vertical to move ellipsis */
@@ -486,5 +572,5 @@ export default {
 
 .formulaire-text10 {
   text-decoration: UNDERLINE;
-}</style>
-  
+}
+</style>

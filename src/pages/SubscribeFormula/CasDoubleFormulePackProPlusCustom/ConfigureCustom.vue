@@ -81,16 +81,16 @@
                                 <div class="formulaire-nbre">
                                     <div class="formulaire-chiffre">
                                         <div class="formulaire-saisie1">
-                                            <span class="formulaire-text27 CommonBody">
-                                                <span>20</span>
-                                            </span>
+                                            <div class="formulaire-text27 CommonBody">
+                                                <input class="inner-input" v-model="currentValue">
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="formulaire-plus">
+                                    <button class="formulaire-plus" @click="increaseValue">
                                         <div class="formulaire-saisie2">
                                             <span class="formulaire-text29 CommonBody">+</span>
                                         </div>
-                                    </div>
+                                    </button>
                                 </div>
                                 <span class="formulaire-text30 CommonBody">
                                     <span>crédits</span>
@@ -147,17 +147,31 @@ export default {
     methods: {
         ...mapMutations(['setActiveBreadcrumb']),
         openOrderReview() {
-      this.$refs.orderReviewPopup.showPopup();
-    },
+            this.$refs.orderReviewPopup.showPopup();
+
+        },
+        increaseValue() {
+            // Convert currentValue to a number and increase by 1
+            this.currentValue = Number(this.currentValue) + 1;
+        },
     },
     created() {
         this.setActiveBreadcrumb('Votre formule');
     },
+    data() {
+        return {
+            currentValue: 20, // Initial value
+        };
+    }
 }
 
 </script>
   
 <style scoped>
+.inner-input {
+    text-align: center;
+}
+
 .mycontainer--bg {
     background-image: url("@/assets/visuel_TB_grand.png"), url("@/assets/Ellipse_0.png");
 }
@@ -441,6 +455,7 @@ export default {
     height: auto;
     text-align: left;
     line-height: 140.9999966621399%;
+
 }
 
 .formulaire-plus {
