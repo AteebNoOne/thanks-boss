@@ -167,6 +167,15 @@
               <label for="paypalRadio">PayPal</label>
             </div>
           </div>
+          <div class="formulaire-mode-pay-pal">
+            <span class="formulaire-text30 CommonBodyPetit">
+              <span>
+                Lorsque vous payez avec Stripe, vous activez le paiement en un
+                clic. Vous pouvez annuler ou modifier votre offre sans saisir à
+                nouveau vos informations Stripe.
+              </span>
+            </span>
+          
           <div class="formulaire-mode">
             <input
               type="radio"
@@ -177,6 +186,7 @@
               @click="handlePaymentModeChange('stripe')"
             />
             <label for="cardRadio">Stripe</label>
+          </div>
           </div>
 
           <button class="formulaire-valider1" @click="continuePayment">
