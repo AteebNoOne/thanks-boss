@@ -187,11 +187,39 @@ export default {
       };
       this.$emit("onAction", payload);
     },
+        addSkill(skill) {
+      if (skill && !this.skillsPrimary.includes(skill)) {
+        this.skillsPrimary.push(skill);
+      }
+    }
   },
 };
 </script>
 
 <style scoped>
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  /* Adjust the gap between items as needed */
+  justify-content: center;
+}
+
+.skill-item--primary {
+  background-color: var(--dl-color-primary-jaune);
+  /* Your color */
+  padding: 4px 10px;
+  border-radius: 50px;
+  /* Other styles for the skill item */
+}
+
+.skill-item--secondary {
+  background-color: var(--dl-color-gray-clear);
+  /* Your color */
+  padding: 4px 10px;
+  border-radius: 50px;
+  /* Other styles for the skill item */
+}
 .hasExtraMargin {
   padding-top: 12px;
 }

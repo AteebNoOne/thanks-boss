@@ -75,7 +75,7 @@ export default {
   methods: {
     // can be updated
     goToAccount() {
-      this.$router.push("/BusinessAccount");
+      this.$router.push("/BusinessAccountSettings");
     },
 
     async getUserId() {
