@@ -24,11 +24,11 @@
         </span>
         <span class="formulaire-text06 CommonBodyGrand">
           <span></span>
-          <span v-if="!isAnnualSubscription">{{ this.credits }} crédits *</span>
-          <span v-else>{{ this.credits }} crédits */ mois</span>
+          <span v-if="!isAnnualSubscription">{{ this.packageData.credits }} crédits *</span>
+          <span v-else>{{ this.packageData.credits }} crédits */ mois</span>
         </span>
         <span class="formulaire-text08 CommonBodyPetitGras">
-          <span v-if="!isAnnualSubscription">{{ this.description }}</span>
+          <span v-if="!isAnnualSubscription">{{ this.packageData.description }}</span>
           <span v-else
             >(coût du crédit réduit de 20% + 10% grâce à l’engagement annuel =>
             1.45 € le crédit)</span
@@ -168,19 +168,16 @@ export default {
     async getOffers(id) {
       try {
         const response = await axios.get("facture/type_produit/" + id);
+        
         this.packageData.credits = response.data.credits;
         this.packageData.price = response.data.prix_ttc;
         const match = response.data.description.match(/\(([^)]+)\)/);
         if (match) {
           const textInsideBrackets = match[1];
-          this.description =
-            textInsideBrackets.charAt(0).toUpperCase() +
-            textInsideBrackets.slice(1);
           this.packageData.description =
             textInsideBrackets.charAt(0).toUpperCase() +
             textInsideBrackets.slice(1);
         } else {
-          this.description = "";
           this.packageData.description = "";
         }
       } catch (error) {

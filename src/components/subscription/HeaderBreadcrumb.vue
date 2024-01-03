@@ -17,7 +17,6 @@ import { mapState } from 'vuex';
 export default {
   name: "HeaderBreadcrumb",
   data() {
-    console.log(process.env.VUE_APP_BASE_URL);
     return {
       breadcrumbs: [
         { text: "Créer votre compte", href: `${process.env.VUE_APP_BASE_URL}/subscriptionStage11` },
