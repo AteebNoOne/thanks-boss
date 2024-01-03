@@ -24,8 +24,8 @@
         </span>
         <span class="formulaire-text06 CommonBodyGrand">
           <span></span>
-          <span v-if="!isAnnualSubscription">{{ this.credits }} crédits *</span>
-          <span v-else>{{ this.credits }} crédits */ mois</span>
+          <span v-if="!isAnnualSubscription">{{ this.credits }}62 crédits *</span>
+          <span v-else>{{ this.credits }}62 crédits */ mois</span>
         </span>
         <span class="formulaire-text08 CommonBodyPetitGras">
           <span v-if="!isAnnualSubscription">{{ this.description }}</span>
