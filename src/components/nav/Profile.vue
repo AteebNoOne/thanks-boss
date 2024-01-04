@@ -11,7 +11,7 @@
             />
           </a>
           <!-- Loop through nav items -->
-          <ol class="nav-recruteurconnect-itemsnav nav">
+          <ol class="nav-recruteurconnect-itemsnav nav" v-if="user">
             <li
               v-for="(item, index) in navItems"
               :key="index"
@@ -23,6 +23,19 @@
               </a>
             </li>
           </ol>
+          <ol class="nav-recruteurconnect-itemsnav nav" v-else>
+            <li
+              v-for="(item, index) in navItemsNotConnected"
+              :key="index"
+              class="nav-recruteurconnect-item"
+              :class="{ 'special-style': item.text === activeBreadcrumb }"
+            >
+              <a :href="item.href" class="u-colour-black">
+                {{ item.text }}
+              </a>
+            </li>
+          </ol>
+
         </div>
         <div class="nav-recruteurconnect-connexion">
           <div
@@ -108,11 +121,17 @@ export default {
   },
   data() {
     return {
+      
       user: localStorage.getItem("accessToken"),
       navItems: [
         { text: "Concept", href: "https://www.thanks-boss.com/recruteur" },
         { text: "Profils", href: "Recharche" },
         { text: "Poster un job", href: "/PostJob" },
+        { text: "Notre ADN", href: "#" },
+        { text: "Tarifs", href: "/Tarifs" },
+      ],
+      navItemsNotConnected: [
+        { text: "Concept", href: "https://www.thanks-boss.com/recruteur" },
         { text: "Notre ADN", href: "#" },
         { text: "Tarifs", href: "/Tarifs" },
       ],
