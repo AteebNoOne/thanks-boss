@@ -17,7 +17,7 @@
           </ol>
         </div>
         <div class="nav-recruteurconnect-connexion">
-          <div class="nav-recruteurconnect-compteentreprise1" @click="toggleDropdown">
+          <div v-if="user" class="nav-recruteurconnect-compteentreprise1" @click="toggleDropdown">
             <img src="../../assets/nav/Vector.png" alt="PersongrandI1110" class="nav-recruteurconnect-persongrand1" />
             <div class="dropdown">
               <img src="../../assets/nav/CollapseArrow.png" alt="CollapseArrowI1110" />
@@ -48,6 +48,9 @@
               </div>
             </div>
           </div>
+          <div v-else>
+            <CustomButton :ButtonName="'login'" :ButtonText="'Se connecter'" :ButtonType="'dark'">Hello</CustomButton>
+          </div>
         </div>
       </div>
     </div>
@@ -57,10 +60,15 @@
 <script>
 import { mapState } from 'vuex';
 import { mapGetters } from 'vuex';
+import CustomButton from "../../components/inputs/CustomButton.vue"
 export default {
   name: 'Profile',
+  components:{
+    CustomButton
+  },
   data() {
     return {
+    user:"",
       navItems: [
         { text: "Concept", href: "https://www.thanks-boss.com/recruteur" },
         { text: "Profils", href: "Recharche" },
