@@ -4,12 +4,20 @@
       <div class="nav-recruteurconnect-nav">
         <div class="nav-recruteurconnect-itemsnav">
           <a href="/">
-            <img src="../../assets/logo.png" alt="logoTBretenu1I1110" class="nav-recruteurconnect-logo-t-bretenu1" />
+            <img
+              src="../../assets/logo.png"
+              alt="logoTBretenu1I1110"
+              class="nav-recruteurconnect-logo-t-bretenu1"
+            />
           </a>
           <!-- Loop through nav items -->
           <ol class="nav-recruteurconnect-itemsnav nav">
-            <li v-for="(item, index) in navItems" :key="index" class="nav-recruteurconnect-item"
-              :class="{ 'special-style': item.text === activeBreadcrumb }">
+            <li
+              v-for="(item, index) in navItems"
+              :key="index"
+              class="nav-recruteurconnect-item"
+              :class="{ 'special-style': item.text === activeBreadcrumb }"
+            >
               <a :href="item.href" class="u-colour-black">
                 {{ item.text }}
               </a>
@@ -17,15 +25,34 @@
           </ol>
         </div>
         <div class="nav-recruteurconnect-connexion">
-          <div v-if="user" class="nav-recruteurconnect-compteentreprise1" @click="toggleDropdown">
-            <img src="../../assets/nav/Vector.png" alt="PersongrandI1110" class="nav-recruteurconnect-persongrand1" />
+          <div
+            v-if="user"
+            class="nav-recruteurconnect-compteentreprise1"
+            @click="toggleDropdown"
+          >
+            <img
+              src="../../assets/nav/Vector.png"
+              alt="PersongrandI1110"
+              class="nav-recruteurconnect-persongrand1"
+            />
             <div class="dropdown">
-              <img src="../../assets/nav/CollapseArrow.png" alt="CollapseArrowI1110" />
-              <div class="dropdown-content" v-show="showDropdown" @mouseleave="toggleDropdown">
+              <img
+                src="../../assets/nav/CollapseArrow.png"
+                alt="CollapseArrowI1110"
+              />
+              <div
+                class="dropdown-content"
+                v-show="showDropdown"
+                @mouseleave="toggleDropdown"
+              >
                 <!--  -->
                 <ol class="no-bullets bottom-border">
-                  <li v-for="(item, index) in dropDownItemsTop" :key="index" class=""
-                    :class="{ 'special-style': item.text === activeBreadcrumb }">
+                  <li
+                    v-for="(item, index) in dropDownItemsTop"
+                    :key="index"
+                    class=""
+                    :class="{ 'special-style': item.text === activeBreadcrumb }"
+                  >
                     <a :href="item.href" class="">
                       {{ item.text }}
                     </a>
@@ -38,9 +65,17 @@
                   <li><a href="">Déconnexion</a></li>
                 </ul> -->
                 <ol class="no-bullets" style="margin-top: 8px">
-                  <li v-for="(item, index) in dropDownItemsBottom" :key="index" class=""
-                    :class="{ 'special-style': item.text === activeBreadcrumb }">
-                    <a :href="item.href" class="">
+                  <li
+                    v-for="(item, index) in dropDownItemsBottom"
+                    :key="index"
+                    class=""
+                    :class="{ 'special-style': item.text === activeBreadcrumb }"
+                  >
+                    <a
+                      :href="item.href"
+                      class=""
+                      @click.prevent="handleItemClick(item)"
+                    >
                       {{ item.text }}
                     </a>
                   </li>
@@ -49,26 +84,31 @@
             </div>
           </div>
           <div v-else>
-            <CustomButton :ButtonName="'login'" :ButtonText="'Se connecter'" :ButtonType="'dark'">Hello</CustomButton>
+            <CustomButton
+              :ButtonName="'login'"
+              :ButtonText="'Se connecter'"
+              :ButtonType="'dark'"
+              @click="gotoLogin"
+            ></CustomButton>
           </div>
         </div>
       </div>
     </div>
   </div>
 </template>
-  
+
 <script>
-import { mapState } from 'vuex';
-import { mapGetters } from 'vuex';
-import CustomButton from "../../components/inputs/CustomButton.vue"
+import { mapState } from "vuex";
+import { mapGetters } from "vuex";
+import CustomButton from "../../components/inputs/CustomButton.vue";
 export default {
-  name: 'Profile',
-  components:{
-    CustomButton
+  name: "Profile",
+  components: {
+    CustomButton,
   },
   data() {
     return {
-    user:"",
+      user: localStorage.getItem("accessToken"),
       navItems: [
         { text: "Concept", href: "https://www.thanks-boss.com/recruteur" },
         { text: "Profils", href: "Recharche" },
@@ -85,8 +125,8 @@ export default {
         { text: "Compte entreprise", href: "/BusinessAccountSettings" },
         { text: "Formule souscrite", href: "" },
         { text: "Données d’identification", href: "" },
-        
-        { text: "Déconnexion", href: "" },
+
+        { text: "Déconnexion", href: "#" },
       ],
       showDropdown: false, // new data property to control dropdown visibility
     };
@@ -98,16 +138,29 @@ export default {
     onAction() {
       this.$router.push(this.subscriptionLink);
     },
-    // ... other methods
+    gotoLogin() {
+      this.$router.push("/login");
+    },
+    handleItemClick(item) {
+      if (item.text === "Déconnexion") {
+        this.logout();
+      } else {
+        this.$router.push(item.href);
+      }
+    },
+
+    logout() {
+      localStorage.removeItem("accessToken");
+      window.location.reload();
+    },
   },
   computed: {
-    ...mapState(['activeBreadcrumb']),
-    ...mapGetters(['subscriptionLink'])
+    ...mapState(["activeBreadcrumb"]),
+    ...mapGetters(["subscriptionLink"]),
   },
-}
+};
 </script>
 
-  
 <style scoped>
 li a {
   color: black;
@@ -127,7 +180,6 @@ li a {
   list-style-type: none;
   padding: 0;
   margin: 0;
-
 }
 
 .bottom-border li:last-child {
@@ -151,13 +203,13 @@ li a {
   top: 54px;
   right: 0;
   border-radius: 0px 0px 5px 5px;
-  background: #FFF;
+  background: #fff;
   box-shadow: 0px 0px 14px 4px rgba(119, 93, 93, 0.12);
 }
 
 .special-style a {
   text-decoration: none;
-  border-bottom: 3px solid #FBDE2F;
+  border-bottom: 3px solid #fbde2f;
 }
 
 .nav {
@@ -275,4 +327,3 @@ li a {
   position: absolute;
 }
 </style>
-  

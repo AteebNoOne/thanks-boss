@@ -104,7 +104,8 @@ export default {
       axios.post('user/api-token/', this.formData)
         .then(response => {
           console.log('Login successful:', response.data);
-
+          localStorage.setItem("accessToken",response.data.access);
+          this.$router.push("/")
         })
         .catch(error => {
           console.error('Login failed:', error.response.data);
