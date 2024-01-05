@@ -61,6 +61,7 @@ import DropDown from "../inputs/DropDown"
 import ShowJob from "@/components/popups/ShowJob.vue";
 import CustomDialogue from "@/components/popups/CustomDialogue.vue";
 import { mapGetters } from "vuex";
+
 export default {
   name: "JobsPublishedCard",
   components: {
@@ -165,14 +166,18 @@ export default {
     checkCreditsAndShowPopup() {
       if (this.getUserCredits < 5) {
         this.showErrorPopup(); // Assuming you have this method defined
-        console.log("I am error");
+
       } else {
         this.showPrevPopup();
       }
     },
-    handlePopupAction(action) {
-      console.log("Popup action:", action);
-      this.showPopup = false;
+    handlePopupAction() {
+      if (this.singleButtonText === "Formule souscrite") {
+        this.$router.push(this.subscriptionLink); // Ensure this.subscriptionLink is a valid route
+      } else {
+        // Handle other actions
+      }
+      this.showPopup = false; // Close the popup after handling the action
     },
     handlePopupClose() {
       // Handle popup close
@@ -202,7 +207,8 @@ export default {
 
   },
   computed: {
-    ...mapGetters(['getUserCredits'])
+    ...mapGetters(['getUserCredits']),
+    ...mapGetters(['subscriptionLink'])
   }
 };
 </script>
