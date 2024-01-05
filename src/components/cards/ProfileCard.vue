@@ -13,7 +13,7 @@
             class="carteprofil-photo"
           />
         </div>
-        <div class="carteprofil-bookmark-outline-grand">
+        <div @click="onAction('save')" class="carteprofil-bookmark-outline-grand">
           <img
             v-if="!isNominativeMode"
             src="@/assets/bookmark_inactive.png"
@@ -35,8 +35,7 @@
         >
           <span>{{ profileName }}</span>
         </span>
-        <div v-else class="carteprofil-cache1">
-          <!-- Button or link to toggle the mode -->
+        <div v-else class="carteprofil-cache1" @click="onAction('activeNominative')">
           <span class="carteprofil-text02 CommonBodyStrong">
             <span>Activer le mode “nominatif”</span>
           </span>
@@ -138,7 +137,7 @@
           </div>
         </div>
       </div>
-      <div class="carteprofil-ct-adtail" @click="onAction('clicked')">
+      <div class="carteprofil-ct-adtail" @click="onAction('seeDetails')">
         <div class="carteprofil-bouton">
           <span class="carteprofil-text27"><span>Détail</span></span>
         </div>
@@ -148,6 +147,7 @@
 </template>
 
 <script>
+import { refreshToken } from "../../authenticate.js";
 export default {
   name: "Carteprofil",
   computed: {
@@ -180,18 +180,40 @@ export default {
     },
   },
   methods: {
-    onAction(action) {
-      const payload = {
+    async onAction(action) {
+      const validateToken = await this.checkToken();
+      if(validateToken ){
+        const payload = {
         profileId: this.profileId,
         action,
       };
       this.$emit("onAction", payload);
+      }
     },
-        addSkill(skill) {
+    addSkill(skill) {
       if (skill && !this.skillsPrimary.includes(skill)) {
         this.skillsPrimary.push(skill);
       }
-    }
+    },
+    async saveAction() {
+      const canSave = await this.checkToken();
+      if(canSave){
+        //Implement save api
+      }
+    },
+    async checkToken() {
+      try {
+        const result = await refreshToken();
+        if (result) {
+          return result;
+        } else {
+          this.$router.push('/login')
+          return false;
+        }
+      } catch (error) {
+        return false;
+      }
+    },
   },
 };
 </script>

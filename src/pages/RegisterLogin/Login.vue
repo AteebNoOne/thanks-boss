@@ -105,6 +105,7 @@ export default {
         .then(response => {
           console.log('Login successful:', response.data);
           localStorage.setItem("accessToken",response.data.access);
+          localStorage.setItem("refreshToken",response.data.refresh);
           this.$router.push("/")
         })
         .catch(error => {

@@ -207,12 +207,12 @@ export default {
     },
     handleDetailsAction(payload) {
       this.id = payload.profileId;
-      if(this.id === 1){
+      if(this.id === 1 && payload.action === 'seeDetails'){
         if (!this.confirmationPopupPopped) {
         this.confirmationPopup();
       }
       }
-      else{
+      else if(payload.action === 'seeDetails'){
         this.showProfileDetails = !this.showProfileDetails;
       }
 

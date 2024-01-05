@@ -151,6 +151,7 @@ export default {
 
     logout() {
       localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
       window.location.reload();
     },
   },
