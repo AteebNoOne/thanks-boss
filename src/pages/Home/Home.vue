@@ -5,32 +5,27 @@
         <div class="heade-rlandingpage-heade-rlandingpage">
             <img src="../../assets/Rectangle51.png" alt="Rectangle511110" class="heade-rlandingpage-rectangle51" />
             <div class="heade-rlandingpage-filtres">
-                <div class="heade-rlandingpage-qui">
-                    <div class="heade-rlandingpage-champextensible2">
-                        <input class="inner-input" placeholder="métier, compétences...">
+                <div class="flex-container">
+                    <div class="flex-item-1">
+                        <div class="block-item">
+                            <label>Qui?</label>
+                            <Chip :placeholder="keywordPlaceholder" :index="'recharche'"
+                                @chip-added="updatePlaceholder('keywords')" @no-chips="resetPlaceholder('keywords')" />
+                        </div>
                     </div>
-                    <div class="heade-rlandingpage-libell">
-                        <span class="heade-rlandingpage-text02 CommonBodyStrong">
-                            <span>Qui ?</span>
-                        </span>
-                    </div>
-                </div>
-                <div class="heade-rlandingpage-oresearch">
-                    <div class="heade-rlandingpage-o">
-                        <div class="heade-rlandingpage-champextensible21">
 
-                            <input class="inner-input" placeholder="Ville ou code postal">
-                        </div>
-                        <div class="heade-rlandingpage-libell1">
-                            <span class="heade-rlandingpage-text06 CommonBodyStrong">
-                                <span>Où ?</span>
-                            </span>
+                    <div class="flex-item-2">
+                        <div class="block-item">
+                            <label>Où?</label>
+                            <Chip :placeholder="placePlaceholder" :index="'recharche'"
+                                @chip-added="updatePlaceholder('location')" @no-chips="resetPlaceholder('location')" />
                         </div>
                     </div>
-                    <button class="heade-rlandingpage-button-research">
-                        <img src="../../assets/SearchMore.png" alt="SearchMoreI2867"
-                            class="heade-rlandingpage-search-more" />
-                    </button>
+
+                    <div class="flex-item-3" @click="searchSuccess">
+                        <img src="@/assets/recharche/search.svg" />
+                    </div>
+
                 </div>
             </div>
             <span class="heade-rlandingpage-text08 DesktopTitel2">
@@ -133,15 +128,20 @@
 import Profile from '@/components/nav/Profile.vue';
 import TooltipExperienceLevels from '@/components/popups/TooltipExperienceLevels.vue';
 import Carteprofil from "@/components/cards/ProfileCard.vue";
+import Chip from "@/components/inputs/Chip";
 export default {
     components: {
         Carteprofil,
         Profile,
         TooltipExperienceLevels,
-        Carteprofil
+        Carteprofil,
+        Chip
+
     },
     data() {
         return {
+            keywordPlaceholder: "métier, compétences...",
+            placePlaceholder: "Ville ou code postal",
             profiles: [1, 2, 3], // Extend this list as needed
             currentIndex: 0,
             bannerCount: 1, // Starts with one banner
@@ -168,6 +168,20 @@ export default {
         }
     },
     methods: {
+        updatePlaceholder(val) {
+            if (val === "keywords") {
+                this.keywordPlaceholder = "Ajouter";
+            } else {
+                this.placePlaceholder = "Ajouter";
+            }
+        },
+        resetPlaceholder(val) {
+            if (val === "keywords") {
+                this.keywordPlaceholder = "Mots clés";
+            } else {
+                this.placePlaceholder = "Ville ou code postal";
+            }
+        },
         addCarousel() {
             this.carouselCount++;
             this.carouselIndices.push(0); // Add starting index for the new carousel
@@ -210,10 +224,46 @@ export default {
 
 
 <style scoped>
+label {
+  font-family: Outfit;
+  font-size: 18px;
+  font-weight: 600;
+  padding-left: 20px;
+}
+.flex-container {
+    display: flex;
+    width: 100%;
+    margin: 0 5%;
+    gap: 25px;
+    margin-bottom: 5%;
+}
+
+.flex-item-1 {
+    width: 100%;
+    min-width: 423px;
+}
+
+.flex-item-2 {
+    width: 100%;
+    min-width: 312px;
+}
+
+.flex-item-3 {
+    cursor: pointer;
+    margin-top: auto;
+}
+
+.flex-item-4 {
+    margin-top: auto;
+    max-height: 49px;
+    max-width: 200px;
+}
 
 .carousel:nth-child(n+2) {
-    margin-top: 24px; /* Adjust this value as needed */
+    margin-top: 24px;
+    /* Adjust this value as needed */
 }
+
 .banner-cta {
     font-size: 24px;
     font-weight: 400;
@@ -1350,7 +1400,7 @@ input {
 .heade-rlandingpage-filtres {
     gap: 25px;
     top: 199px;
-    left: 60px;
+    left: 18px;
     width: 872px;
     display: flex;
     position: absolute;

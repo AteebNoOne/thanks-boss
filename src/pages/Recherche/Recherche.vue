@@ -400,6 +400,7 @@ label {
   font-family: Outfit;
   font-size: 18px;
   font-weight: 600;
+  padding-left: 20px;
 }
 
 input {
