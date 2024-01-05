@@ -35,16 +35,17 @@
   </div>
 </template>
 
-
 <script setup>
 import { ref } from 'vue';
 import { decodeCredential } from 'vue3-google-login';
 import { googleOneTap } from 'vue3-google-login';
 import axios from "@/services/axios.js";
+import { useRouter } from 'vue-router'; // Import useRouter
 
 const errorDetails = ref(null); // Declare errorDetails as a ref
 const googleLoggedIn = ref(false);
 const user = ref(null);
+const router = useRouter(); // Use the useRouter hook to access the router instance
 
 const signInWithGoogle = async () => {
   errorDetails.value = null;
@@ -67,6 +68,8 @@ const signInWithGoogle = async () => {
       .then(response => {
         console.log('Login successful:', response.data);
         // googleLoggedIn.value = true;
+        localStorage.setItem("accessToken",response.data.access);
+          router.push("/");
       })
       .catch(error => {
         if (error.response && error.response.data) {
