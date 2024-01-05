@@ -126,11 +126,7 @@
             <div class="block-item">
               <label>Salaire</label>
               <div class="custom-select">
-                <select class="sélectionnez">
-                  <option class="select-option">Sélectionnez</option>
-                  <option class="custom-option" value="">1</option>
-                  <option class="custom-option" value="">2</option>
-                </select>
+                <input type="range" id="teletravailSlider" min="1" max="10" v-model="teletravailValue" class="slider">
               </div>
             </div>
           </div>
@@ -254,6 +250,7 @@ export default {
   },
   data() {
     return {
+      teletravailValue: 5, // Initial value of the slider
       checkBoxChecked: false,
       internalTitle: this.title,
       keywordPlaceholder: "Mots clés",
@@ -361,6 +358,10 @@ export default {
 </script>
 
 <style scoped>
+
+.slider {
+  width: 98%;
+}
 .title {
   font-size: 24px;
   font-family: Outfit;
