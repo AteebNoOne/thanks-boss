@@ -100,14 +100,14 @@
                                 <span>Aperçu de la commande</span>
                             </span>
                         </div>
-                        <div class="formulaire-annuler-valider">
+                        <!-- <div class="formulaire-annuler-valider">
                             <div class="formulaire-annuler">
                                 <span class="formulaire-text34"><span>Annuler</span></span>
                             </div>
                             <div class="formulaire-valider">
                                 <span class="formulaire-text36"><span>Valider</span></span>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                     <div class="formulaire-cta">
                         <div class="formulaire-annuler1">

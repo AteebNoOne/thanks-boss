@@ -101,7 +101,7 @@ const routes = [
   },
   // ConfigureCustom
   {
-    path: "/recruiter/ConfigureCustom",
+    path: "/ConfigureCustom",
     name: "ConfigureCustom",
     component: ConfigureCustom,
   },
