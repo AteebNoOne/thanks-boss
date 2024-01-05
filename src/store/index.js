@@ -1,10 +1,12 @@
 import { createStore } from "vuex";
-import { subMenu } from "./modules/subMenu"; // Import submenu module
-import { userSubscribed } from "./modules/userSubscribed"; // Import submenu module
+import { subMenu } from "./modules/subMenu"; // Import subMenu module
+import { userSubscribed } from "./modules/userSubscribed"; // Import userSubscribed module
+import { userCredits } from "./modules/userCredits"; // Import userCredits module
 export default createStore({
   modules: {
     subMenu,
     userSubscribed,
+    userCredits
   },
   state: {
     chipCount: 0,

@@ -36,12 +36,15 @@
         <div class="line"></div>
         <div class="below-text">
           <!-- show job detail -->
-          <span @click="showPrevPopup"><u>Détail annonce</u></span>
+          <span @click="checkCreditsAndShowPopup"><u>Détail annonce</u></span>
           <span><u><a href="/FormuleDoubleManage" class="u-colour-black u-no-underline">Paramétrer la
                 formule</a></u></span>
         </div>
       </div>
     </div>
+    <CustomDialogue v-if="showPopup" :scope="popupScope" :title="popupTitle" :description="popupDescription"
+      :option="popupOption" :singleButtonText="singleButtonText" :pairBtn1="pairBtn1" :pairBtn2="pairBtn2"
+      :checkBoxDescription="popupCheckBoxDescription" :onClose="handlePopupClose" @onAction="handlePopupAction" />
   </div>
 
 
@@ -56,6 +59,8 @@ import ToArchiveDialogue from "../popups/ToArchiveDialogue"
 import CustomButton from "../inputs/CustomButton"
 import DropDown from "../inputs/DropDown"
 import ShowJob from "@/components/popups/ShowJob.vue";
+import CustomDialogue from "@/components/popups/CustomDialogue.vue";
+import { mapGetters } from "vuex";
 export default {
   name: "JobsPublishedCard",
   components: {
@@ -63,9 +68,20 @@ export default {
     ToArchiveDialogue,
     CustomButton,
     DropDown,
-    ShowJob
+    ShowJob,
+    CustomDialogue
   },
   props: {
+    showPopup: false,
+    popupScope: "",
+    popupTitle: "",
+    popupDescription: "",
+    popupOption: "",
+    popupCheckBoxDescription: "",
+    singleButtonText: "",
+    pairBtn1: "",
+    pairBtn2: "",
+    jobsPublishedCardCount: 3, // Initial count of displayed cards
     picture: {
       type: String,
       default:
@@ -97,6 +113,16 @@ export default {
   },
   data() {
     return {
+      showPopup: false,
+      popupScope: "",
+      popupTitle: "",
+      popupDescription: "",
+      popupOption: "",
+      popupCheckBoxDescription: "",
+      singleButtonText: "",
+      pairBtn1: "",
+      pairBtn2: "",
+      jobsPublishedCardCount: 3, // Initial count of displayed cards
       fullName: "Nom Prenom",
       nominative: false,
       options: false,
@@ -135,8 +161,49 @@ export default {
       if (payload === "Archivé") {
         this.toggleArchivePopup();
       }
-    }
+    },
+    checkCreditsAndShowPopup() {
+      if (this.getUserCredits < 5) {
+        this.showErrorPopup(); // Assuming you have this method defined
+        console.log("I am error");
+      } else {
+        this.showPrevPopup();
+      }
+    },
+    handlePopupAction(action) {
+      console.log("Popup action:", action);
+      this.showPopup = false;
+    },
+    handlePopupClose() {
+      // Handle popup close
+      console.log("Popup closed");
+      this.showPopup = false;
+    },
+    showWarningPopup() {
+      this.showPopup = true;
+      this.popupScope = "warning";
+      this.popupTitle = "Confirmation dépense de crédits";
+      this.popupDescription =
+        "En ouvrant le présent profil en mode “nominatif”, <strong>vous dépensez 5 crédits.</strong> Etes vous sûre de poursuivre cette action ?";
+      this.popupOption = "pair";
+      this.popupCheckBoxDescription = "Ne plus afficher ce message.";
+      (this.pairBtn1 = "Oui"), (this.pairBtn2 = "Non");
+    },
+    showErrorPopup() {
+      this.showPopup = true;
+      this.popupScope = "error";
+      this.popupTitle = "Nombre de crédits insuffisant";
+      this.popupDescription =
+        "<strong>Vous ne pouvez plus consulter les profils en mode nominatif.</br>Pour rappel :  </br></strong>Une consultation “nominative” d’un profil identifié lors d’une recherche = 5 crédits ; Celle d’un profil ayant postulé à votre annonce = 2 crédits. </br><strong>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule.</strong>";
+      this.popupOption = "single";
+      this.popupCheckBoxDescription = "";
+      this.singleButtonText = "Formule souscrite";
+    },
+
   },
+  computed: {
+    ...mapGetters(['getUserCredits'])
+  }
 };
 </script>
 
