@@ -19,7 +19,7 @@ import BusinessAccountSettings from "@/pages/BusinessAccount/BusinessAccountSett
 import PostJob from "@/pages/PostJob/PostJob.vue";
 import PopupTest from "@/pages/Tests/PopupTest.vue";
 import NotFoundPage from "@/pages/Tests/NotFoundPage.vue";
-import Recharche from "@/pages/Recharche/Recharche.vue";
+import Recherche from "@/pages/Recherche/Recherche.vue";
 
 import Favorites from "@/pages/Preferences/Favorites.vue";
 import JobsPublished from "@/pages/Preferences/JobsPublished.vue";
@@ -158,9 +158,9 @@ const routes = [
     component: PopupTest,
   },
   {
-    path: "/recharche",
-    name: "Recharche",
-    component: Recharche,
+    path: "/recherche",
+    name: "Recherche",
+    component: Recherche,
   },
   {
     path: "/candidate",

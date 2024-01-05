@@ -128,7 +128,7 @@ export default {
       user: localStorage.getItem("accessToken"),
       navItems: [
         { text: "Concept", href: "https://www.thanks-boss.com/recruteur" },
-        { text: "Profils", href: "Recharche" },
+        { text: "Profils", href: "Recherche" },
         { text: "Poster un job", href: "/PostJob" },
         { text: "Notre ADN", href: "#" },
         { text: "Tarifs", href: "/Tarifs" },

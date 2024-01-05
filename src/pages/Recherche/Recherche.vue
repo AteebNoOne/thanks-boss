@@ -99,7 +99,7 @@ import Header from "@/layout/Header.vue";
 import Profile from '@/components/nav/Profile.vue';
 import { mapMutations } from 'vuex';
 export default {
-  name: "Recharche",
+  name: "Recherche",
   components: {
     Header,
     Carteprofil,
