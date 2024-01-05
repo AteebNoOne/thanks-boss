@@ -1493,6 +1493,7 @@ input {
     border-radius: 50px;
     justify-content: center;
     background-color: rgba(0, 0, 0, 1);
+    border: none;
 }
 
 .heade-rlandingpage-search-more {
