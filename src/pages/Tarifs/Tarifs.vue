@@ -61,16 +61,14 @@
                 </span>
               </div>
               <div class="formules-cta">
-                <span class="formules-text18"><span>C’est parti !</span></span>
+                <span class="formules-text18"><span><a href="/" class="u-no-underline u-colour-white">C’est parti !</a></span></span>
               </div>
               <span class="formules-text20">
                 <span class="formules-text21">
                   Pour en savoir plus
-                  <span v-html="rawscen"></span>
                 </span>
                 <span>
-                  &gt; Nous contacter
-                  <span v-html="raw0lih"></span>
+                  &gt;  <a href="/contact" class="u-no-underline u-colour-black">Nous contacter</a>
                 </span>
               </span>
             </div>
@@ -89,7 +87,6 @@
               <span class="formules-text27 CommonBody">
                 <span>
                   Optimisez votre expérience Thanks-Boss à moindre coût.
-                  <span v-html="rawc0b7"></span>
                 </span>
               </span>
               <div class="formules-avantages1">
@@ -146,16 +143,15 @@
               <!--  -->
 
               <div class="formules-cta1">
-                <span class="formules-text50"><span>C’est parti !</span></span>
+                <span class="formules-text50"><span><a href="/" class="u-no-underline u-colour-white">C’est parti !</a></span></span>
               </div>
               <span class="formules-text52">
                 <span class="formules-text53">
                   Pour en savoir plus
-                  <span v-html="rawda37"></span>
                 </span>
                 <span>
-                  &gt; Nous contacter
-                  <span v-html="raw50wg"></span>
+                  &gt; <a href="/contact" class="u-no-underline u-colour-black">Nous contacter</a>
+
                 </span>
               </span>
             </div>
@@ -228,16 +224,15 @@
                 </span>
               </div>
               <div class="formules-cta2">
-                <span class="formules-text78"><span>C’est parti !</span></span>
+                <span class="formules-text78"><span><a href="/" class="u-no-underline u-colour-black">C’est parti !</a></span></span>
+                
               </div>
               <span class="formules-text80">
                 <span class="formules-text81">
                   Pour en savoir plus
-                  <span v-html="raw9wd5"></span>
                 </span>
                 <span>
-                  &gt; Nous contacter
-                  <span v-html="rawj0xf"></span>
+                  &gt; <a href="/contact" class="u-no-underline u-colour-white">Nous contacter</a>
                 </span>
               </span>
             </div>
