@@ -8,13 +8,13 @@
           </a>
           <!-- Loop through nav items -->
           <ol class="nav-recruteurconnect-itemsnav nav">
-            <li v-for="(item, index) in navItems" :key="index" class="nav-recruteurconnect-item"
-              :class="{ 'special-style': item.text === activeBreadcrumb }">
-              <a :href="item.href" class="u-colour-black">
-                {{ item.text }}
-              </a>
-            </li>
-          </ol>
+    <li v-for="(item, index) in navItems" :key="index" class="nav-recruteurconnect-item"
+        :class="{ 'special-style': item.text === activeBreadcrumb, 'underline-tarifs': item.underline }">
+      <a :href="item.href" class="u-colour-black">
+        {{ item.text }}
+      </a>
+    </li>
+  </ol>
         </div>
         <div class="nav-recruteurconnect-connexion">
           <div class="nav-recruteurconnect-compteentreprise1">
@@ -44,7 +44,7 @@ export default {
       navItems: [
         { text: "Concept", href: "https://www.thanks-boss.com/recruteur" },
         { text: "Notre ADN", href: "#" },
-        { text: "Tarifs", href: "/Tarifs" },
+        { text: "Tarifs", href: "/Tarifs", underline: true },
       ],
     };
   },
@@ -59,6 +59,10 @@ export default {
 
   
 <style scoped>
+.underline-tarifs a {
+  text-decoration: underline;
+  border-bottom: 3px solid #FBDE2F;
+}
 
 .special-style a {
   text-decoration: none;
