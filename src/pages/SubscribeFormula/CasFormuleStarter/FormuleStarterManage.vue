@@ -125,17 +125,15 @@
                       </div>
                       <div class="gererlaformule-cta1">
                         <span class="gererlaformule-text42">
-                          <a href="/FormuleDouble" class="u-colour-white u-no-underline">C’est parti !</a>
+                          <a href="/SubscriptionStage2" class="u-colour-white u-no-underline">C’est parti !</a>
                         </span>
                       </div>
                       <span class="gererlaformule-text44">
                         <span class="gererlaformule-text45">
                           Pour en savoir plus
-                          <span v-html="raw8nh6"></span>
                         </span>
                         <span>
-                          &gt; Nous contacter
-                          <span v-html="raw1ti6"></span>
+                          &gt; <a href="/contact" class="u-no-underline u-colour-black">Nous contacter</a>
                         </span>
                       </span>
                     </div>
@@ -222,8 +220,7 @@
                           <span v-html="rawzizr"></span>
                         </span>
                         <span>
-                          &gt; Nous contacter
-                          <span v-html="rawmtqd"></span>
+                          &gt; <a href="/contact" class="u-no-underline u-colour-white">Nous contacter</a>
                         </span>
                       </span>
                     </div>
