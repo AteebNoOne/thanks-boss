@@ -331,6 +331,10 @@ export default {
   flex-shrink: 0;
 }
 
+.carteprofil-cache1:hover,.carteprofil-bookmark-outline-grand:hover,.carteprofil-ct-adtail:hover {
+  cursor: pointer;
+}
+
 .carteprofil-bookmark-outline {
   top: 0px;
   left: 0px;
