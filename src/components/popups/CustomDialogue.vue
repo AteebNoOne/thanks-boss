@@ -427,7 +427,7 @@ export default {
   padding: 5px 20px;
   text-align: center;
   display: inline-block;
-  vertical-align: middle;
+
   background-color: black;
   color: white;
   width: fit-content;

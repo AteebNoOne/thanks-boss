@@ -2,7 +2,7 @@
 export const subMenu = {
     namespaced: true,
     state: {
-        activeItem: 'Favoris' // Default active item
+        activeItem: ''
     },
     mutations: {
         setActiveItemSubMenu(state, item) {
