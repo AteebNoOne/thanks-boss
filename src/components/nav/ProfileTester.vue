@@ -8,28 +8,24 @@
           </a>
           <!-- Loop through nav items -->
           <ol class="nav-recruteurconnect-itemsnav nav">
-    <li v-for="(item, index) in navItems" :key="index" class="nav-recruteurconnect-item"
-        :class="{ 'special-style': item.text === activeBreadcrumb, 'underline-tarifs': item.underline }">
-      <a :href="item.href" class="u-colour-black">
-        {{ item.text }}
-      </a>
-    </li>
-  </ol>
+            <li v-for="(item, index) in navItems" :key="index" class="nav-recruteurconnect-item"
+              :class="{ 'special-style': item.text === activeBreadcrumb }">
+              <a :href="item.href" class="u-colour-black">
+                {{ item.text }}
+              </a>
+            </li>
+          </ol>
         </div>
         <div class="nav-recruteurconnect-connexion">
           <div class="nav-recruteurconnect-compteentreprise1">
-            <CustomButton
-              :ButtonName="'Tester'"
-              :ButtonText="'Tester'"
-              :ButtonType="'dark'"
-              @click=""
-            ></CustomButton>
+            <CustomButton :ButtonName="'Tester'" :ButtonText="'Tester'" :ButtonType="'dark'" @click=""></CustomButton>
           </div>
         </div>
       </div>
     </div>
   </div>
 </template>
+
   
 <script>
 import { mapState } from 'vuex';
@@ -44,7 +40,7 @@ export default {
       navItems: [
         { text: "Concept", href: "https://www.thanks-boss.com/recruteur" },
         { text: "Notre ADN", href: "#" },
-        { text: "Tarifs", href: "/Tarifs", underline: true },
+        { text: "Tarifs", href: "/Tarifs" },
       ],
     };
   },
@@ -69,6 +65,7 @@ export default {
   border-bottom: 3px solid #FBDE2F;
 
 }
+
 button {
   width: 100px;
   height: 41px;

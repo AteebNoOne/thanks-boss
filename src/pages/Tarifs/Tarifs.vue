@@ -333,12 +333,19 @@
 <script>
 import Header from "@/layout/Header.vue";
 import ProfileTester from "@/components/nav/ProfileTester.vue";
+import { mapMutations } from 'vuex';
 export default {
   name: 'Tarifs',
   components: {
     Header,
     ProfileTester
   },
+  methods: {
+    ...mapMutations(['setActiveBreadcrumb']),
+  },
+  created() {
+    this.setActiveBreadcrumb('Tarifs');
+  }
 }
 
 </script>
