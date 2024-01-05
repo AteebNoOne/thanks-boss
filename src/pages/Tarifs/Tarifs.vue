@@ -1,4 +1,5 @@
 <template>
+  <ProfileTester/>
   <Header title="Tarifs" image="tarifs" />
   <div class="titles-container">
     <h2 class="title">3 formules</h2>
@@ -336,10 +337,12 @@
   
 <script>
 import Header from "@/layout/Header.vue";
+import ProfileTester from "@/components/nav/ProfileTester.vue";
 export default {
   name: 'Tarifs',
   components: {
     Header,
+    ProfileTester
   },
 }
 

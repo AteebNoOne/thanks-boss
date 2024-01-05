@@ -18,7 +18,12 @@
         </div>
         <div class="nav-recruteurconnect-connexion">
           <div class="nav-recruteurconnect-compteentreprise1">
-            <button>Tester</button>
+            <CustomButton
+              :ButtonName="'Tester'"
+              :ButtonText="'Tester'"
+              :ButtonType="'dark'"
+              @click=""
+            ></CustomButton>
           </div>
         </div>
       </div>
@@ -28,9 +33,12 @@
   
 <script>
 import { mapState } from 'vuex';
-
+import CustomButton from "../../components/inputs/CustomButton.vue";
 export default {
   name: 'ProfileTester',
+  components: {
+    CustomButton,
+  },
   data() {
     return {
       navItems: [
@@ -66,6 +74,7 @@ button {
   background-color: black;
   color: white;
   font-size: 18px;
+  border: none;
 }
 
 .special-style a {
