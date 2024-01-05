@@ -12,17 +12,22 @@
 
     <h4 class="sub-menu-title">
       Paramètres
+      
     </h4>
     <ol class="">
       <li class="list-group-item list" :class="{ 'special-style': breadcrumb.text === activeBreadcrumb }"
         v-for="(breadcrumb, index) in settingsItems" :key="index">
-        <a :href="breadcrumb.href">{{ breadcrumb.text }}</a>
+        <a :href="breadcrumb.href"
+           @click="breadcrumb.text === 'Formule souscrite' ? onAction() : null">
+          {{ breadcrumb.text }}
+        </a>
       </li>
     </ol>
   </div>
 </template>
   
 <script>
+import { mapGetters } from 'vuex';
 import { mapState } from 'vuex';
 export default {
   name: "SubMenu",
@@ -36,7 +41,7 @@ export default {
       ],
       settingsItems: [
         { text: "Compte entreprise", href: "/BusinessAccountSettings" },
-        { text: "Formule souscrite", href: "/FormuleStarter" },
+        { text: "Formule souscrite", href: "#" },
         { text: "Données d’identification", href: "#" },
         { text: "Se déconnecter", href: "#" }
       ]
@@ -44,7 +49,13 @@ export default {
   },
   computed: {
     ...mapState(['activeBreadcrumb']),
+    ...mapGetters(['subscriptionLink'])
   },
+  methods: {
+    onAction() {
+      this.$router.push(this.subscriptionLink);
+    },
+  }
 
 };
 </script>

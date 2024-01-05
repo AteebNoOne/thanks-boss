@@ -3,6 +3,7 @@
     <div class="nav-recruteurconnect-nav-recruteurconnect">
       <div class="nav-recruteurconnect-nav">
         <div class="nav-recruteurconnect-itemsnav">
+          
           <a href="/">
             <img
               src="../../assets/logo.png"
@@ -64,8 +65,9 @@
                     v-for="(item, index) in dropDownItemsTop"
                     :key="index"
                     class=""
-                    :class="{ 'special-style': item.text === activeBreadcrumb }"
+                    
                   >
+                  <!-- :class="{ 'special-style': item.text === activeBreadcrumb }" -->
                     <a :href="item.href" class="">
                       {{ item.text }}
                     </a>
@@ -82,12 +84,14 @@
                     v-for="(item, index) in dropDownItemsBottom"
                     :key="index"
                     class=""
-                    :class="{ 'special-style': item.text === activeBreadcrumb }"
+                    
                   >
+                  <!--:class="{ 'special-style': item.text === activeBreadcrumb }"  -->
                     <a
                       :href="item.href"
                       class=""
                       @click.prevent="handleItemClick(item)"
+                      
                     >
                       {{ item.text }}
                     </a>
@@ -121,7 +125,6 @@ export default {
   },
   data() {
     return {
-      
       user: localStorage.getItem("accessToken"),
       navItems: [
         { text: "Concept", href: "https://www.thanks-boss.com/recruteur" },
@@ -161,7 +164,9 @@ export default {
       this.$router.push("/login");
     },
     handleItemClick(item) {
-      if (item.text === "Déconnexion") {
+      if (item.text === "Formule souscrite") {
+        this.onAction();
+       } else if(item.text === "Déconnexion") {
         this.logout();
       } else {
         this.$router.push(item.href);
@@ -171,7 +176,7 @@ export default {
     logout() {
       localStorage.removeItem("accessToken");
       localStorage.removeItem("refreshToken");
-      window.location.reload();
+window.location.reload();
     },
   },
   computed: {
@@ -231,6 +236,12 @@ li a {
   text-decoration: none;
   border-bottom: 3px solid #fbde2f;
 }
+.no-bullets li a:hover {
+  text-decoration: none;
+  border-bottom: 3px solid #FBDE2F; /* Change the color as needed */
+}
+
+
 
 .nav {
   margin-left: 7px;
