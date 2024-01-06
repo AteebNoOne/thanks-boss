@@ -98,14 +98,17 @@
             <div class="block-item">
               <label>Secteur d’activité</label>
               <div class="custom-select">
-                <select class="sélectionnez">
-                  <option class="select-option">Sélectionnez</option>
-                  <option class="custom-option" value="">1</option>
-                  <option class="custom-option" value="">2</option>
+                <!-- Show select dropdown only if there are no chips -->
+                <select v-if="!chips.length" class="sélectionnez" v-model="selectedValue" @change="addChipFromSelect">
+                  <option class="select-option" value="">Sélectionnez</option>
+                  <option class="custom-option" value="1">1</option>
+                  <option class="custom-option" value="2">2</option>
                 </select>
+
+                <!-- Show Chip component only if there are chips -->
+                <Chip v-else :placeholder="activityAreaPlaceholder" @chip-added="updatePlaceholder('activityArea')"
+                  @no-chips="resetPlaceholder('activityArea')" class="chip-alert-activityArea" :chips="chips" />
               </div>
-              <Chip :placeholder="activityAreaPlaceholder" @chip-added="updatePlaceholder('activityArea')"
-                @no-chips="resetPlaceholder('activityArea')" class="chip-alert-activityArea" />
 
 
 
@@ -256,6 +259,9 @@ export default {
   },
   data() {
     return {
+      selectedValue: '',
+      chips: [],
+      activityAreaPlaceholder: 'Add a value',
       teletravailValue: 5, // Initial value of the slider
       checkBoxChecked: false,
       internalTitle: this.title,
@@ -280,7 +286,21 @@ export default {
   },
 
   methods: {
-
+    addChipFromSelect() {
+      if (this.selectedValue) {
+        this.chips.push(this.selectedValue);
+        this.selectedValue = ''; // Clear the selected value
+      }
+    },
+    updatePlaceholder(area) {
+      // Additional logic when a chip is added
+    },
+    resetPlaceholder(area) {
+      if (area === 'activityArea') {
+        this.activityAreaPlaceholder = 'Add a value';
+      }
+      // ... other methods
+    },
     getColor() {
       switch (this.scope) {
         case "create_alert":
