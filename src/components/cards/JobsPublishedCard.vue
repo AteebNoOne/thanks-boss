@@ -49,7 +49,7 @@
 
 
   <CandidateDialogue v-if="seeCandidate" @close="seeCandidate = false"></CandidateDialogue>
-  <ToArchiveDialogue v-if="archive" @onAction="handlePopupAction"></ToArchiveDialogue>
+  <!-- <ToArchiveDialogue v-if="archive" @onAction="handlePopupAction"></ToArchiveDialogue> -->
   <ShowJob v-if="showPrev" :title="prevTitle" :description="prevDescription" :onClose="handlePrevClose" />
 </template>
 
@@ -60,10 +60,10 @@ import CustomButton from "../inputs/CustomButton"
 import DropDown from "../inputs/DropDown"
 import ShowJob from "@/components/popups/ShowJob.vue";
 import CustomDialogue from "@/components/popups/CustomDialogue.vue";
-import { mapGetters } from "vuex";
-
+import popupPayloadMixin from '../../components/mixins/popupPayloadMixin.js';
 export default {
   name: "JobsPublishedCard",
+  mixins: [popupPayloadMixin],
   components: {
     CandidateDialogue,
     ToArchiveDialogue,
@@ -73,15 +73,7 @@ export default {
     CustomDialogue
   },
   props: {
-    showPopup: false,
-    popupScope: "",
-    popupTitle: "",
-    popupDescription: "",
-    popupOption: "",
-    popupCheckBoxDescription: "",
-    singleButtonText: "",
-    pairBtn1: "",
-    pairBtn2: "",
+
     jobsPublishedCardCount: 3, // Initial count of displayed cards
     picture: {
       type: String,
@@ -114,15 +106,7 @@ export default {
   },
   data() {
     return {
-      showPopup: false,
-      popupScope: "",
-      popupTitle: "",
-      popupDescription: "",
-      popupOption: "",
-      popupCheckBoxDescription: "",
-      singleButtonText: "",
-      pairBtn1: "",
-      pairBtn2: "",
+
       jobsPublishedCardCount: 3, // Initial count of displayed cards
       fullName: "Nom Prenom",
       nominative: false,
@@ -152,64 +136,27 @@ export default {
     showCandidate() {
       this.seeCandidate = !this.seeCandidate;
     },
-    toggleArchivePopup() {
-      this.archive = !this.archive;
-    },
     handlePopupAction(payload) {
-      this.toggleArchivePopup();
-    },
-    handleSelectedOption(payload) {
-      if (payload === "Archivé") {
-        this.toggleArchivePopup();
-      }
-    },
-    checkCreditsAndShowPopup() {
-      if (this.getUserCredits < 5) {
-        this.showErrorPopup(); // Assuming you have this method defined
-
-      } else {
+      if (payload.action === "opt1") {
         this.showPrevPopup();
-      }
-    },
-    handlePopupAction() {
-      if (this.singleButtonText === "Formule souscrite") {
-        this.$router.push(this.subscriptionLink); // Ensure this.subscriptionLink is a valid route
-      } else {
-        // Handle other actions
+      } else if (payload.action === "opt2") {
+        this.handlePopupClose();
       }
       this.showPopup = false; // Close the popup after handling the action
     },
-    handlePopupClose() {
-      // Handle popup close
-      console.log("Popup closed");
-      this.showPopup = false;
-    },
-    showWarningPopup() {
-      this.showPopup = true;
-      this.popupScope = "warning";
-      this.popupTitle = "Confirmation dépense de crédits";
-      this.popupDescription =
-        "En ouvrant le présent profil en mode “nominatif”, <strong>vous dépensez 5 crédits.</strong> Etes vous sûre de poursuivre cette action ?";
-      this.popupOption = "pair";
-      this.popupCheckBoxDescription = "Ne plus afficher ce message.";
-      (this.pairBtn1 = "Oui"), (this.pairBtn2 = "Non");
-    },
-    showErrorPopup() {
-      this.showPopup = true;
-      this.popupScope = "error";
-      this.popupTitle = "Nombre de crédits insuffisant";
-      this.popupDescription =
-        "<strong>Vous ne pouvez plus consulter les profils en mode nominatif.</br>Pour rappel :  </br></strong>Une consultation “nominative” d’un profil identifié lors d’une recherche = 5 crédits ; Celle d’un profil ayant postulé à votre annonce = 2 crédits. </br><strong>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule.</strong>";
-      this.popupOption = "single";
-      this.popupCheckBoxDescription = "";
-      this.singleButtonText = "Formule souscrite";
-    },
+    // toggleArchivePopup() {
+    //   this.archive = !this.archive;
+    // },
+    // handlePopupAction(payload) {
+    //   this.toggleArchivePopup();
+    // },
+    // handleSelectedOption(payload) {
+    //   if (payload === "Archivé") {
+    //     this.toggleArchivePopup();
+    //   }
+    // },
 
   },
-  computed: {
-    ...mapGetters(['getUserCredits']),
-    ...mapGetters(['subscriptionLink'])
-  }
 };
 </script>
 

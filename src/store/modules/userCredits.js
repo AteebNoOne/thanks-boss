@@ -1,7 +1,7 @@
 // userCredits module
 export const userCredits = {
   state: {
-    userCredits: 2, // Assuming this is the default state
+    userCredits: 222, // Assuming this is the default state
     
   },
   getters: {

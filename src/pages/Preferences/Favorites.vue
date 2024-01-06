@@ -90,15 +90,6 @@ export default {
         "1 crédit disponible (crédit insuffisant pour consulter les profils en mode nominatif) ",
       descriptionWarning:
         "<strong>Pour rappel :</strong><br> Une consultation “nominative” d’un profil identifié lors d’une recherche = 5 crédits ; Celle d’un profil ayant postulé à votre annonce = 2 crédits. <strong>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule :</strong>",
-      showPopup: false,
-      popupScope: "",
-      popupTitle: "",
-      popupDescription: "",
-      popupOption: "",
-      popupCheckBoxDescription: "",
-      singleButtonText: "",
-      pairBtn1: "",
-      pairBtn2: "",
       profileDisplayCount: 3,
     };
   },

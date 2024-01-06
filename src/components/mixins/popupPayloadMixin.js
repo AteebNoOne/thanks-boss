@@ -46,6 +46,7 @@ export default {
       if (this.singleButtonText === "Formule souscrite") {
         this.$router.push(this.subscriptionLink); // Ensure this.subscriptionLink is a valid route
       } else if (payload.action === "opt1") {
+        console.log("this.getUserCredits", this.getUserCredits);
         this.$store.commit("decrementUserCredits", 5);
       } else if (payload.action === "opt2") {
         this.handlePopupClose();
