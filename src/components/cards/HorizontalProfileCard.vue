@@ -1,18 +1,19 @@
 <template>
   <div class="favorites-card-container">
     <div class="favorites-flex-container">
-      <div  class="d-flex align-items-center justify-content-center">
+      <div class="d-flex align-items-center justify-content-center">
         <img v-if="!nominative" src="@/assets/preferences/favorites/profile.png" />
         <img v-else src="@/assets/preferences/favorites/photo_grey.png" alt="Profils" style="width: 168px; height: 168px">
       </div>
       <div class="info-container">
         <div class="name-container">
           <div>
-            <label class="non-nominative" v-if="!nominative">Activer le mode “nominatif”</label>
+            <button class="non-nominative" v-if="!nominative" @click="checkCreditsAndShowPopup">Activer le mode
+              “nominatif”</button>
             <label class="nominative" v-else>{{ fullName }}</label>
           </div>
           <div v-if="target === 'Favorites'" class="save-icon">
-            <img src="../../assets/preferences/favorites/save.svg" alt="Save Logo"/>
+            <img src="../../assets/preferences/favorites/save.svg" alt="Save Logo" />
           </div>
           <div v-if="target === 'Candidates'" class="candidate-visibility-select">
             <DropDown :options="dropdownOptions"></DropDown>
@@ -22,6 +23,7 @@
           <div class="profession">
             <label>{{ profession }}</label>
           </div>
+
           <div class="location">
             <img src="@/assets/preferences/favorites/locationPin.svg" /><span>{{ location }}</span>
           </div>
@@ -36,28 +38,36 @@
             </div>
           </div>
           <div class="profile-date-and-buttons">
-          <div class="date">
-            <p>Publié : {{ date }}</p>
+            <div class="date">
+              <p>Publié : {{ date }}</p>
+            </div>
+            <div v-if="target === 'Candidates'" class="profile-buttons">
+              <CustomButton :ButtonText="'Détail profil'"></CustomButton>
+              <CustomButton :ButtonText="'Candidature'"></CustomButton>
+            </div>
           </div>
-          <div v-if="target === 'Candidates'" class="profile-buttons">
-            <CustomButton :ButtonText="'Détail profil'"></CustomButton>
-            <CustomButton :ButtonText="'Candidature'"></CustomButton>
-          </div>
-        </div>
         </div>
       </div>
     </div>
+    <CustomDialogue v-if="showPopup" :scope="popupScope" :title="popupTitle" :description="popupDescription"
+      :option="popupOption" :singleButtonText="singleButtonText" :pairBtn1="pairBtn1" :pairBtn2="pairBtn2"
+      :checkBoxDescription="popupCheckBoxDescription" :onClose="handlePopupClose" @onAction="handlePopupAction" />
   </div>
 </template>
 
 <script>
 import DropDown from "../inputs/DropDown"
 import CustomButton from "../inputs/CustomButton"
+import CustomDialogue from "@/components/popups/CustomDialogue.vue";
+import popupPayloadMixin from '../../components/mixins/popupPayloadMixin.js';
+
 export default {
   name: "HorizontalProfileCard",
-  components:{
+  mixins: [popupPayloadMixin],
+  components: {
     DropDown,
-    CustomButton
+    CustomButton,
+    CustomDialogue
   },
   props: {
     profilePic: {
@@ -87,32 +97,39 @@ export default {
     data: {
       type: Object,
     },
-    target:{
-      type:String
-    }
+    target: {
+      type: String
+    },
+
   },
   data() {
     return {
       fullName: "Nom Prenom",
       nominative: false,
       dropdownOptions: {
-        name: ["Reçu","En cours", "Accepté", "Refusé"],
-        color: ["","blue", "green", "red"],
+        name: ["Reçu", "En cours", "Accepté", "Refusé"],
+        color: ["", "blue", "green", "red"],
       },
     }
   },
+  methods: {
+  },
+  computed: {
+  }
 };
 </script>
 
 <style scoped>
-.profile-buttons{
-  display:flex;
-  gap:20px;
+.profile-buttons {
+  display: flex;
+  gap: 20px;
 }
-.profile-date-and-buttons{
-  display:flex;
-  justify-content:space-between;
+
+.profile-date-and-buttons {
+  display: flex;
+  justify-content: space-between;
 }
+
 .favorites-card-container {
   background-color: white;
   display: block;
@@ -121,7 +138,7 @@ export default {
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
   margin-top: 24px;
   margin-bottom: 24px;
-  
+
 }
 
 .favorites-flex-container {
@@ -129,7 +146,7 @@ export default {
   padding: 20px;
   justify-content: left;
   height: 270px;
-  margin-left:-5%;
+  margin-left: -5%;
 }
 
 .profile-image {
@@ -157,12 +174,15 @@ export default {
   font-size: 18px;
   font-weight: 600;
   padding-left: 30px;
+  text-align: left;
   box-shadow: 0 5px 10px 10px rgba(0, 0, 0, 0.1);
   margin-right: 300px;
   width: 100%;
   font-family: Outfit;
   border-top-right-radius: 25px;
   border-bottom-right-radius: 25px;
+  border: none;
+  height: 38px;
 }
 
 .nominative {
@@ -230,5 +250,5 @@ p {
 .save-icon img:hover {
   cursor: pointer;
 }
-
 </style>
+../mixins/popupPayloadMixin.js
