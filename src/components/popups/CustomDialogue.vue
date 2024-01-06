@@ -98,14 +98,10 @@
             <div class="block-item">
               <label>Secteur d’activité</label>
               <div class="custom-select">
-                <select class="sélectionnez">
-                  <option class="select-option">Sélectionnez</option>
-                  <option class="custom-option" value="">1</option>
-                  <option class="custom-option" value="">2</option>
-                </select>
-
+       
                 <Chip :placeholder="activityAreaPlaceholder" @chip-added="updatePlaceholder('activityArea')"
-                @no-chips="activityAreaPlaceholder('activityArea')" class="chip-alert-activityArea" />
+                @no-chips="resetPlaceholder('activityArea')"  class="chip-alert-activityArea" />
+
               </div>
 
 
@@ -262,7 +258,7 @@ export default {
       placePlaceholder: "Ville ou code postal",
       reviewPlaceholder: "Ce qui vous tient à cœur",
       skillsPlaceholder: "Qualifications, outils...",
-      activityAreaPlaceholder: "",
+      activityAreaPlaceholder: "sdfsdf",
       hasAlertInput: this.scope === "create_alert",
       hasFilterInput: this.scope === "apply_filter",
 
@@ -333,6 +329,8 @@ export default {
         this.reviewPlaceholder = "Ce qui vous tient à cœur";
       } else if (val === "skills") {
         this.skillsPlaceholder = "Qualifications, outils...";
+      } else if (val === "activityArea") {
+        this.activityAreaPlaceholder = "Ajouter";
       }
     },
     getCustomStyles() {
