@@ -98,11 +98,16 @@
             <div class="block-item">
               <label>Secteur d’activité</label>
               <div class="custom-select">
-       
-                <Chip :placeholder="activityAreaPlaceholder" @chip-added="updatePlaceholder('activityArea')"
-                @no-chips="resetPlaceholder('activityArea')"  class="chip-alert-activityArea" />
-
+                <select class="sélectionnez">
+                  <option class="select-option">Sélectionnez</option>
+                  <option class="custom-option" value="">1</option>
+                  <option class="custom-option" value="">2</option>
+                </select>
               </div>
+              <Chip :placeholder="activityAreaPlaceholder" @chip-added="updatePlaceholder('activityArea')"
+                @no-chips="resetPlaceholder('activityArea')" class="chip-alert-activityArea" />
+
+
 
 
             </div>
@@ -258,7 +263,7 @@ export default {
       placePlaceholder: "Ville ou code postal",
       reviewPlaceholder: "Ce qui vous tient à cœur",
       skillsPlaceholder: "Qualifications, outils...",
-      activityAreaPlaceholder: "sdfsdf",
+      activityAreaPlaceholder: "",
       hasAlertInput: this.scope === "create_alert",
       hasFilterInput: this.scope === "apply_filter",
 
@@ -371,10 +376,11 @@ export default {
 </script>
 
 <style scoped>
-.chip-alert-skills  {
+.chip-alert-skills {
   padding: 9.5px 15px;
   /* Add more styles as needed */
 }
+
 .chip-alert-activityArea {
   padding: 11px 15px;
 }
