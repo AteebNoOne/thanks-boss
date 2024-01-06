@@ -40,7 +40,7 @@
           <div class="flex-item">
             <div class="block-item">
               <label>Où?</label>
-              <Chip :placeholder="placePlaceholder" @chip-added="updatePlaceholder('location')"
+              <Chip :placeholder="skillsPlaceholder" @chip-added="updatePlaceholder('location')"
                 @no-chips="resetPlaceholder('location')" />
             </div>
           </div>
@@ -59,7 +59,8 @@
           <div class="flex-item">
             <div class="block-item">
               <label>Compétences</label>
-              <input placeholder="Qualifications, outils..." />
+              <Chip :placeholder="skillsPlaceholder" @chip-added="updatePlaceholder('skills')"
+                @no-chips="resetPlaceholder('skills')" class="chip-alert-skills" />
             </div>
           </div>
         </div>
@@ -102,8 +103,12 @@
                   <option class="custom-option" value="">1</option>
                   <option class="custom-option" value="">2</option>
                 </select>
-                
+
+                <Chip :placeholder="activityAreaPlaceholder" @chip-added="updatePlaceholder('activityArea')"
+                @no-chips="activityAreaPlaceholder('activityArea')" class="chip-alert-activityArea" />
               </div>
+
+
             </div>
           </div>
 
@@ -256,8 +261,11 @@ export default {
       keywordPlaceholder: "Mots clés",
       placePlaceholder: "Ville ou code postal",
       reviewPlaceholder: "Ce qui vous tient à cœur",
+      skillsPlaceholder: "Qualifications, outils...",
+      activityAreaPlaceholder: "",
       hasAlertInput: this.scope === "create_alert",
       hasFilterInput: this.scope === "apply_filter",
+
     };
   },
   created() {
@@ -271,6 +279,7 @@ export default {
   },
 
   methods: {
+
     getColor() {
       switch (this.scope) {
         case "create_alert":
@@ -309,6 +318,10 @@ export default {
         this.placePlaceholder = "Ajouter";
       } else if (val === "review") {
         this.reviewPlaceholder = "Ajouter";
+      } else if (val === "skills") {
+        this.skillsPlaceholder = "Ajouter";
+      } else if (val === "activityArea") {
+        this.activityAreaPlaceholder = "Ajouter";
       }
     },
     resetPlaceholder(val) {
@@ -318,6 +331,8 @@ export default {
         this.placePlaceholder = "Ville ou code postal";
       } else if (val === "review") {
         this.reviewPlaceholder = "Ce qui vous tient à cœur";
+      } else if (val === "skills") {
+        this.skillsPlaceholder = "Qualifications, outils...";
       }
     },
     getCustomStyles() {
@@ -358,10 +373,18 @@ export default {
 </script>
 
 <style scoped>
+.chip-alert-skills  {
+  padding: 9.5px 15px;
+  /* Add more styles as needed */
+}
+.chip-alert-activityArea {
+  padding: 11px 15px;
+}
 
 .slider {
   width: 98%;
 }
+
 .title {
   font-size: 24px;
   font-family: Outfit;
@@ -403,7 +426,8 @@ export default {
 }
 
 .info-sign,
-.warning-sign, .error-sign {
+.warning-sign,
+.error-sign {
   display: inline-flex;
   align-items: center;
   justify-content: center;
