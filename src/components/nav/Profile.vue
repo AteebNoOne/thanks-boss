@@ -59,7 +59,6 @@
                 v-show="showDropdown"
                 @mouseleave="toggleDropdown"
               >
-                <!--  -->
                 <ol class="no-bullets bottom-border">
                   <li
                     v-for="(item, index) in dropDownItemsTop"
@@ -73,12 +72,6 @@
                     </a>
                   </li>
                 </ol>
-                <!-- <ul class="no-bullets" style="margin-top: 8px">
-                  <li><a href="/BusinessAccountSettings">Compte entreprise</a></li>
-                  <li><a href="" @click="onAction">Formule souscrite</a></li>
-                  <li><a href="">Données d’identification</a></li>
-                  <li><a href="">Déconnexion</a></li>
-                </ul> -->
                 <ol class="no-bullets" style="margin-top: 8px">
                   <li
                     v-for="(item, index) in dropDownItemsBottom"
@@ -150,7 +143,7 @@ export default {
 
         { text: "Déconnexion", href: "#" },
       ],
-      showDropdown: false, // new data property to control dropdown visibility
+      showDropdown: false, // data property to control dropdown visibility
     };
   },
   methods: {
@@ -176,7 +169,7 @@ export default {
     logout() {
       localStorage.removeItem("accessToken");
       localStorage.removeItem("refreshToken");
-window.location.reload();
+      window.location.reload();
     },
   },
   computed: {
@@ -187,9 +180,17 @@ window.location.reload();
 </script>
 
 <style scoped>
+
+.nav-recruteurconnect-item a:hover {
+  text-decoration: none;
+  border-bottom: 3px solid #FBDE2F;
+  line-height: 28px;
+}
+
 li a {
   color: black;
   text-decoration: none;
+
 }
 
 .bottom-border {
@@ -231,17 +232,10 @@ li a {
   background: #fff;
   box-shadow: 0px 0px 14px 4px rgba(119, 93, 93, 0.12);
 }
-
-.special-style a {
-  text-decoration: none;
-  border-bottom: 3px solid #fbde2f;
-}
 .no-bullets li a:hover {
   text-decoration: none;
   border-bottom: 3px solid #FBDE2F; /* Change the color as needed */
 }
-
-
 
 .nav {
   margin-left: 7px;
@@ -273,7 +267,10 @@ li a {
   flex-direction: column;
   position: relative;
 }
-
+/* .special-style a {
+  text-decoration: none;
+  border-bottom: 3px solid #FBDE2F;
+} */
 .nav-recruteurconnect-nav-recruteurconnect {
   gap: 10px;
   width: 100%;

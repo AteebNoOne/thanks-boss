@@ -55,15 +55,15 @@ export default {
 
   
 <style scoped>
-.underline-tarifs a {
-  text-decoration: underline;
-  border-bottom: 3px solid #FBDE2F;
-}
-
-.special-style a {
+/* .special-style a {
   text-decoration: none;
   border-bottom: 3px solid #FBDE2F;
 
+} */
+.nav-recruteurconnect-item a:hover {
+  text-decoration: none;
+  border-bottom: 3px solid #FBDE2F;
+  line-height: 24px;
 }
 
 button {
@@ -78,11 +78,7 @@ button {
   border: none;
 }
 
-.special-style a {
-  text-decoration: none;
-  border-bottom: 3px solid #FBDE2F;
-}
-
+.sp
 .nav {
   margin-left: 7px;
 }
@@ -99,7 +95,11 @@ button {
   font-weight: 500;
   font-stretch: normal;
 }
-
+.nav-recruteurconnect-item a {
+  text-decoration: none;
+  margin-bottom: 0; /* Reduces space below the text */
+  padding-bottom: 2px; /* Adjust this value as needed to bring the border closer */
+}
 .nav-recruteurconnect-item a {
   text-decoration: none;
 }
