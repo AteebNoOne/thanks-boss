@@ -170,6 +170,7 @@ const routes = [
     path: "/recherche",
     name: "Recherche",
     component: Recherche,
+    meta: { requiresAuth: true },
   },
   {
     path: "/candidate",
