@@ -160,6 +160,7 @@ export default {
   width: 52px;
   height: 25px;
   border-radius: 20px;
+  user-select: none;
 }
 
 .circle {
