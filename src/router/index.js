@@ -49,6 +49,7 @@ const routes = [
     path: "/Alerts",
     name: "Alerts",
     component: Alerts,
+    meta: { requiresAuth: true },
   },
 
   // JobsPublished
@@ -56,36 +57,42 @@ const routes = [
     path: "/JobsPublished",
     name: "JobsPublished",
     component: JobsPublished,
+    meta: { requiresAuth: true },
   },
   // Favorite
   {
     path: "/Favorites",
     name: "Favorites",
     component: Favorites,
+    meta: { requiresAuth: true },
   },
   // PostJob
   {
     path: "/PostJob",
     name: "PostJob",
     component: PostJob,
+    meta: { requiresAuth: true },
   },
   // BusinessAccountSettings
   {
     path: "/BusinessAccountSettings",
     name: "BusinessAccountSettings",
     component: BusinessAccountSettings,
+    meta: { requiresAuth: true },
   },
   // TerminateOneBis
   {
     path: "/TerminateOneBis",
     name: "TerminateOneBis",
     component: TerminateOneBis,
+    meta: { requiresAuth: true },
   },
   // TerminateOne
   {
     path: "/TerminateOne",
     name: "TerminateOne",
     component: TerminateOne,
+    meta: { requiresAuth: true },
   },
   // Terminate
   {
@@ -98,36 +105,42 @@ const routes = [
     path: "/ConfigureCustomSummary",
     name: "ConfigureCustomSummary",
     component: ConfigureCustomSummary,
+    meta: { requiresAuth: true },
   },
   // ConfigureCustom
   {
     path: "/ConfigureCustom",
     name: "ConfigureCustom",
     component: ConfigureCustom,
+    meta: { requiresAuth: true },
   },
   // FormuleDoubleManage
   {
     path: "/FormuleDoubleManage",
     name: "FormuleDoubleManage",
     component: FormuleDoubleManage,
+    meta: { requiresAuth: true },
   },
   // Starter/manage formula
   {
     path: "/FormuleDouble",
     name: "FormuleDouble",
     component: FormuleDouble,
+    meta: { requiresAuth: true },
   },
   // Starter/manage formula
   {
     path: "/FormuleStarterManage",
     name: "FormuleStarterManage",
     component: FormuleStarterManage,
+    meta: { requiresAuth: true },
   },
   //
   {
     path: "/FormuleStarter",
     name: "FormuleStarter",
     component: FormuleStarter,
+    meta: { requiresAuth: true },
   },
   //
   {
@@ -194,5 +207,27 @@ const router = createRouter({
     return { top: 0 };
   },
 });
+
+router.beforeEach((to, from, next) => {
+  console.log("Navigation guard triggered");
+  
+  if (to.matched.some((record) => record.meta.requiresAuth)) {
+    console.log("Checking authentication for protected route");
+    
+    const isAuthenticated = localStorage.getItem("accessToken") !== null;
+
+    if (!isAuthenticated) {
+      console.log("User not authenticated. Redirecting to login");
+      next({ name: "login" });
+    } else {
+      console.log("User authenticated. Proceeding to the protected route");
+      next();
+    }
+  } else {
+    console.log("Route does not require authentication. Proceeding");
+    next();
+  }
+});
+
 
 export default router;
