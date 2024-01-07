@@ -342,7 +342,7 @@ export default {
     },
   },
   created() {
-    this.setActiveBreadcrumb('Compte entreprise');
+    // this.setActiveBreadcrumb('Compte entreprise');
   },
 }
 

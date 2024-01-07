@@ -382,7 +382,7 @@ export default {
 
 .mycontainer--ellipsis {
   /* Last value e.g. 700 is vertical to move ellipsis */
-  background-position: 0px 800px, 1246px 2304px;
+  background-position: 0px 800px, 1246px 1788px;
 }
 
 .small-number {
@@ -689,7 +689,7 @@ export default {
   display: flex;
   padding: 30px 0;
   position: absolute;
-  box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.11999999731779099);
+  box-shadow: 6px 0px 61px 0px rgba(0, 0, 0, 0.11999999731779099);
   align-items: center;
   flex-shrink: 0;
   border-radius: 10px;

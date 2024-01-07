@@ -77,7 +77,7 @@ export default {
     },
   },
   created() {
-    this.setActiveBreadcrumb("Favoris");
+    // this.setActiveBreadcrumb("Favoris");
   },
   data() {
     return {

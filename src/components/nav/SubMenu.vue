@@ -4,7 +4,7 @@
       Préférences
     </h4>
     <ol class="">
-      <li class="list-group-item list" :class="{ 'special-style': breadcrumb.text === activeBreadcrumb }"
+      <li class="list-group-item list"
         v-for="(breadcrumb, index) in preferencesItems" :key="index">
         <a :href="breadcrumb.href">{{ breadcrumb.text }}</a>
       </li>
@@ -14,11 +14,15 @@
       Paramètres
     </h4>
     <ol class="">
-      <li class="list-group-item list" :class="{ 'special-style': breadcrumb.text === activeBreadcrumb }"
+      <li class="list-group-item list"
         v-for="(breadcrumb, index) in settingsItems" :key="index">
         <a :href="breadcrumb.href"
-           @click="breadcrumb.text === 'Formule souscrite' ? onAction() : null">
+           @click="breadcrumb.text === 'Formule souscrite' ? onAction() : null"
+           @click.prevent="handleItemClick(breadcrumb)"
+           >
+           
           {{ breadcrumb.text }}
+          
         </a>
       </li>
     </ol>
@@ -39,7 +43,7 @@ export default {
         { text: "Alertes", href: "/alerts" }
       ],
       settingsItems: [
-        { text: "Compte entreprise", href: "/BusinessAccountSettings" },
+        { text: "Compte entreprise", href: "#" },
         { text: "Formule souscrite", href: "#" },
         { text: "Données d’identification", href: "#" },
         { text: "Se déconnecter", href: "#" }
@@ -47,12 +51,26 @@ export default {
     }
   },
   computed: {
-    ...mapState(['activeBreadcrumb']),
+    // ...mapState(['activeBreadcrumb']),
     ...mapGetters(['subscriptionLink'])
   },
   methods: {
     onAction() {
       this.$router.push(this.subscriptionLink);
+    },
+    handleItemClick(item) {
+      if (item.text === "Formule souscrite") {
+        this.onAction();
+       } else if(item.text === "Compte entreprise") {
+        this.$router.push("/BusinessAccountSettings");
+      } else if(item.text === "Se déconnecter") {
+        this.logout();
+      }
+    },
+    logout() {
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
+      window.location.reload();
     },
   }
 
