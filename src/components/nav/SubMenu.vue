@@ -12,7 +12,6 @@
 
     <h4 class="sub-menu-title">
       Paramètres
-      
     </h4>
     <ol class="">
       <li class="list-group-item list" :class="{ 'special-style': breadcrumb.text === activeBreadcrumb }"
@@ -62,7 +61,12 @@ export default {
   
 <style scoped>
 /* Set active */
-.special-style a {
+/* .special-style a {
+  text-decoration: none;
+  border-bottom: 3px solid #FBDE2F;
+} */
+
+.list-group-item a:hover {
   text-decoration: none;
   border-bottom: 3px solid #FBDE2F;
 
