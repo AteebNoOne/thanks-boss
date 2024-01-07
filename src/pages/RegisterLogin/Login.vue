@@ -26,8 +26,8 @@
             <button type="submit" class="register-button">Se connecter</button>
           </div>
           <p class="underline mb-2 font-size-16">Mot de passe oublié ?</p>
-          <p class="font-size-16">Vous débutez sur Thanks-Boss ? <spann class="underline">S’inscrire
-            </spann>
+          <p class="font-size-16">Vous débutez sur Thanks-Boss ? <a class="underline u-colour-black" href="/register">S’inscrire
+            </a>
           </p>
         </form>
       </div>
