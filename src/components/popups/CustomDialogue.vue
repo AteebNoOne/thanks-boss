@@ -98,16 +98,8 @@
             <div class="block-item">
               <label>Secteur d’activité</label>
               <div class="custom-select">
-                <!-- Show select dropdown only if there are no chips -->
-                <select v-if="!chips.length" class="sélectionnez" v-model="selectedValue" @change="addChipFromSelect">
-                  <option class="select-option" value="">Sélectionnez</option>
-                  <option class="custom-option" value="1">1</option>
-                  <option class="custom-option" value="2">2</option>
-                </select>
-
-                <!-- Show Chip component only if there are chips -->
-                <Chip v-else :placeholder="activityAreaPlaceholder" @chip-added="updatePlaceholder('activityArea')"
-                  @no-chips="resetPlaceholder('activityArea')" class="chip-alert-activityArea" :chips="chips" />
+                <Chip :placeholder="'Sélectionnez'" :selectOptions="chipSelectOptions" @chip-added="updatePlaceholder('selectionChip')"
+                @no-chips="resetPlaceholder('selectionChip')"></Chip>
               </div>
 
 
@@ -272,6 +264,7 @@ export default {
       activityAreaPlaceholder: "",
       hasAlertInput: this.scope === "create_alert",
       hasFilterInput: this.scope === "apply_filter",
+      chipSelectOptions: ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen"],
 
     };
   },
