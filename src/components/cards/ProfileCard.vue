@@ -150,8 +150,16 @@
 import { refreshToken } from "../../authenticate.js";
 export default {
   name: "Carteprofil",
+  data(){
+    return{
+      isAuthenticated: localStorage.getItem("accessToken") !== null,
+    }
+  },
   computed: {
     profileImageUrl() {
+      if(!this.isAuthenticated){
+        return require("@/assets/profile_photo_hide.png");
+      }
       const profile = this.$store.getters.getProfileById(this.profileId);
       const defaultImageUrl = "@/assets/profile_photo_hide.png"; // Default image
       return profile && profile.imageUrl
