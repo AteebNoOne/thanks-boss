@@ -30,7 +30,7 @@ import VerifyingStripe from "@/pages/PurchaseCorridor/VerifyingStripe.vue";
 import store from "@/store";
 
 const routes = [
-    // Tarifs
+  // Tarifs
   {
     path: "/Tarifs",
     name: "Tarifs",
@@ -128,33 +128,28 @@ const routes = [
     component: FormuleDouble,
     meta: { requiresAuth: true },
   },
-  // Starter/manage formula
   {
     path: "/FormuleStarterManage",
     name: "FormuleStarterManage",
     component: FormuleStarterManage,
     meta: { requiresAuth: true },
   },
-  //
   {
     path: "/FormuleStarter",
     name: "FormuleStarter",
     component: FormuleStarter,
     meta: { requiresAuth: true },
   },
-  //
   {
     path: "/Contact",
     name: "contact",
     component: Contact,
   },
-  // home
   {
     path: "/",
     name: "home",
     component: Home,
   },
-  // auth
   {
     path: "/register",
     name: "register",
@@ -164,6 +159,7 @@ const routes = [
     path: "/login",
     name: "login",
     component: Login,
+
   },
   {
     path: "/popup",
@@ -195,7 +191,7 @@ const routes = [
     name: "verifying_stripe",
     component: VerifyingStripe,
   },
-  
+
   // use purchaseCorridorRoute,
   ...purchaseCorridorRoute,
 ];
@@ -209,25 +205,23 @@ const router = createRouter({
 });
 
 router.beforeEach((to, from, next) => {
-  console.log("Navigation guard triggered");
-  
-  if (to.matched.some((record) => record.meta.requiresAuth)) {
-    console.log("Checking authentication for protected route");
-    
-    const isAuthenticated = localStorage.getItem("accessToken") !== null;
+  const isAuthenticated = localStorage.getItem("accessToken") !== null;
 
-    if (!isAuthenticated) {
-      console.log("User not authenticated. Redirecting to login");
-      next({ name: "login" });
-    } else {
-      console.log("User authenticated. Proceeding to the protected route");
-      next();
-    }
-  } else {
-    console.log("Route does not require authentication. Proceeding");
+  if (to.name === "login" && isAuthenticated) {
+    next({ name: "home" });
+  }
+  else if (to.name === "register" && isAuthenticated) {
+    next({ name: "home" });
+  }
+  else if (to.matched.some((record) => record.meta.requiresAuth) && !isAuthenticated) {
+    next({ name: "login" });
+  }
+  else {
     next();
   }
 });
+
+
 
 
 export default router;
