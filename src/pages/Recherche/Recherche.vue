@@ -80,7 +80,6 @@
 
     <DetailedProfileDialogue v-if="showProfileDetails" :id="id" :onClose="handlePopupClose"></DetailedProfileDialogue>  
   </div>
-  <button @click="showErrorPopup">Show Error Popup</button>
 </template>
 
 <script setup>
