@@ -39,7 +39,7 @@
             </p>
         </div>
         <!-- cards/carousel -->
-        <div class="carousel-container">
+        <div class="carousel-container" v-if="isAuthenticated">
             <div v-for="(carouselProfiles, carouselIndex) in allCarouselsProfiles" :key="carouselIndex" class="carousel">
                 <div class="d-flex">
                     <div class="profiles-wrapper">
@@ -148,10 +148,10 @@ export default {
             carouselCount: 1, // Starts with one carousel
             allCarouselsProfiles: [[1, 2, 3]], // Initial profiles for the first carousel
             carouselIndices: [0], // Starting index for each carous
+            isAuthenticated: localStorage.getItem("accessToken") !== null,
         };
     },
     computed: {
-        // ... existing computed properties ...
 
         getDisplayedProfiles() {
             return (carouselIndex) => {
