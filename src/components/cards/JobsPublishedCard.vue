@@ -56,7 +56,6 @@
 
 <script>
 import CandidateDialogue from "../popups/CandidateDialogue"
-import ToArchiveDialogue from "../popups/ToArchiveDialogue"
 import CustomButton from "../inputs/CustomButton"
 import DropDown from "../inputs/DropDown"
 import ShowJob from "@/components/popups/ShowJob.vue";
