@@ -215,7 +215,7 @@ router.beforeEach((to, from, next) => {
     next({ name: "home" });
   }
   else if (to.matched.some((record) => record.meta.requiresAuth) && !isAuthenticated) {
-    next({ name: "login" });
+    next({ name: "home" });
   }
   else {
     next();
