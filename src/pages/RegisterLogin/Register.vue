@@ -92,6 +92,7 @@ export default {
            console.log('Registration successful:', response.data);
            console.log(this.formData.type);
            console.log("Type on classic", this.formData.type_user);
+           this.$router.push("/")
         })
         .catch(error => {
           console.error('Registration failed:', error.response.data);

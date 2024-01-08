@@ -22,6 +22,9 @@
             <ToggleButton :name="'Archivé'"></ToggleButton>
           </div>
           <div>
+            <JobsPublishedCard v-for="(job, index) in jobData" :key="index" :picture="job.picture"
+              :jobTitle="job.jobTitle" :jobReference="job.jobReference" :location="job.location" :contract="job.contract"
+              :experience="job.experience" :date="job.date" />
             <JobsPublishedCard v-for="n in jobsPublishedCardCount" :key="n" />
             <SeeMoreButton :transparent="true" @click="addJobsPublishedCard"></SeeMoreButton>
           </div>
@@ -41,7 +44,7 @@ import JobsPublishedCard from "../../components/cards/JobsPublishedCard.vue";
 import Header from "@/layout/Header.vue";
 import ExpandableDialogue from '../../components/popups/ExpandableDialogue.vue'
 import SeeMoreButton from "@/components/inputs/SeeMoreButton.vue";
-
+import jobData from '@/components/popups/jobs.json';
 
 export default {
   name: "JobsPublished",
@@ -65,6 +68,7 @@ export default {
   },
   data() {
     return {
+      jobData,
       scopeInformation: "information",
       titleInformation: "7 crédits disponibles.",
       descriptionInformation: "<strong>Pour rappel :</strong> les crédits vous permettent de visualiser les profils en mode nominatif (vous avez alors l’accès aux données personnelles des candidats : nom, données de contact). </br>Une consultation “nominative” d’un profil identifié lors d’une recherche = 5 crédits ; </br>Celle d’un profil ayant postulé à votre annonce = 2 crédits. </br><strong>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule :</strong>",

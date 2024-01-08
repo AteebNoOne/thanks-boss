@@ -2,8 +2,6 @@
   <Profile />
   <Header title="Profils" image="research" />
   <div class="mycontainer--bg mycontainer--ellipsis">
-
-    
     <div class="flex-container">
       <div class="flex-item-1">
         <div class="block-item">
@@ -41,15 +39,6 @@
       </div>
       <div class="line"></div>
     </div>
-    <!-- Expandable popups -->
-    <!-- <div style="margin-bottom: 54px;">
-      <ExpandableDialogue :scope="scopeInformation" :title="titleInformation" :description="descriptionInformation"
-        :onSide="true">
-      </ExpandableDialogue>
-      <ExpandableDialogue :scope="scopeWarning" :title="titleWarning" :description="descriptionWarning" :onSide="true">
-      </ExpandableDialogue>
-    </div> -->
-
     <div>
 
     </div>

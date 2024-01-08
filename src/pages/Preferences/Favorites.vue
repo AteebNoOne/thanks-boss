@@ -113,5 +113,9 @@ export default {
 .d-flex {
   margin-right: 5%;
   margin-left: auto;
+  margin-bottom: 40px;
 }
+
+
+
 </style>

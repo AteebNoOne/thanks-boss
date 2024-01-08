@@ -268,6 +268,12 @@ export default {
 
     };
   },
+  watch: {
+    checkBoxChecked(newVal) {
+      // Emit both the state and the description
+      this.$emit('checkboxStateChange', { checked: newVal, description: this.checkBoxDescription });
+    },
+  },
   created() {
     if (this.scope === "apply_filter") {
       this.hasFilterInput = true;

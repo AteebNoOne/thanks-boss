@@ -7,27 +7,27 @@
     </div>
     <div class="jobs_published-card">
       <div class="jobs_published-title">
-        <label>Intitulé du poste</label>
+        <label>{{ jobTitle }}</label>
         <div class="jobs_published-button-container">
           <DropDown :options="dropdownOptions" @setSelected="handleSelectedOption"></DropDown>
         </div>
       </div>
       <div class="all_blocks">
-        <label>Référence de l'Offre</label>
+        <label>{{ jobReference }}</label>
         <div class="jobs_published_location">
           <img src="@/assets/preferences/favorites/locationPin.svg" />
-          <span>Ville (00) / mode</span>
+          <span>{{location}}</span>
         </div>
         <div class="jobs_published_location">
           <img src="@/assets/preferences/favorites/contact.svg" />
-          <span>{{ contact }}</span>
+          <span>{{ contract }}</span>
           <img src="@/assets/preferences/favorites/experience.svg" style="margin-left: 21px" />
           <span>{{ experience }}</span>
         </div>
         <div class="jobs_published_date_and_button">
           <div class="jobs_published_date">
-            <p>Publié : {{ date }}</p>
-            <p>Expire : {{ date }}</p>
+            <p>Publié : {{ publishedDate }}</p>
+            <p>Expire : {{ expiresDate }}</p>
           </div>
           <div>
             <CustomButton :ButtonName="'candidature'" :ButtonText="'Candidature'" @click="showCandidate"></CustomButton>
@@ -36,7 +36,7 @@
         <div class="line"></div>
         <div class="below-text">
           <!-- show job detail -->
-          <span @click="checkCreditsAndShowPopup"><u>Détail annonce</u></span>
+          <span @click="checkPopupsBasedOnSettings()"><u>Détail annonce</u></span>
           <span><u><a href="/FormuleDoubleManage" class="u-colour-black u-no-underline">Paramétrer la
                 formule</a></u></span>
         </div>
@@ -44,18 +44,18 @@
     </div>
     <CustomDialogue v-if="showPopup" :scope="popupScope" :title="popupTitle" :description="popupDescription"
       :option="popupOption" :singleButtonText="singleButtonText" :pairBtn1="pairBtn1" :pairBtn2="pairBtn2"
-      :checkBoxDescription="popupCheckBoxDescription" :onClose="handlePopupClose" @onAction="handlePopupAction" />
+      :checkBoxDescription="popupCheckBoxDescription" :onClose="handlePopupClose" @onAction="handlePopupAction"
+      @checkboxStateChange="handleCheckboxStateChange" />
   </div>
 
 
   <CandidateDialogue v-if="seeCandidate" @close="seeCandidate = false"></CandidateDialogue>
-  <!-- <ToArchiveDialogue v-if="archive" @onAction="handlePopupAction"></ToArchiveDialogue> -->
+
   <ShowJob v-if="showPrev" :title="prevTitle" :description="prevDescription" :onClose="handlePrevClose" />
 </template>
 
 <script>
 import CandidateDialogue from "../popups/CandidateDialogue"
-import ToArchiveDialogue from "../popups/ToArchiveDialogue"
 import CustomButton from "../inputs/CustomButton"
 import DropDown from "../inputs/DropDown"
 import ShowJob from "@/components/popups/ShowJob.vue";
@@ -66,29 +66,30 @@ export default {
   mixins: [popupPayloadMixin],
   components: {
     CandidateDialogue,
-    ToArchiveDialogue,
     CustomButton,
     DropDown,
     ShowJob,
     CustomDialogue
   },
   props: {
-
-    jobsPublishedCardCount: 3, // Initial count of displayed cards
     picture: {
       type: String,
       default:
-        "https://buffer.com/library/content/images/size/w1200/2023/10/free-images.jpg",
+        "",
     },
-    profession: {
+    jobTitle: {
       type: String,
-      default: "Profession",
+      default: "Intitulé du poste",
+    },
+    jobReference: {
+      type: String,
+      default: "Référence de l'Offre"
     },
     location: {
       type: String,
       default: "Ville (00) / mode",
     },
-    contact: {
+    contract: {
       type: String,
       default: "Contrat / 00-00K €",
     },
@@ -96,7 +97,11 @@ export default {
       type: String,
       default: "Expérience",
     },
-    date: {
+    publishedDate: {
+      type: String,
+      default: "JJ/MM/AAAA",
+    },
+    expiresDate: {
       type: String,
       default: "JJ/MM/AAAA",
     },
@@ -106,8 +111,6 @@ export default {
   },
   data() {
     return {
-
-      jobsPublishedCardCount: 3, // Initial count of displayed cards
       fullName: "Nom Prenom",
       nominative: false,
       options: false,
@@ -136,25 +139,17 @@ export default {
     showCandidate() {
       this.seeCandidate = !this.seeCandidate;
     },
-    handlePopupAction(payload) {
-      if (payload.action === "opt1") {
+    checkPopupsBasedOnSettings() {
+      const disablePopups = localStorage.getItem("disablePopups") === "true"; // Convert to Boolean
+      if (disablePopups) {
         this.showPrevPopup();
-      } else if (payload.action === "opt2") {
-        this.handlePopupClose();
+        this.$store.commit("decrementUserCredits", 5); // Assuming this is the desired behavior
+        console.log("this.getUserCredits", this.getUserCredits);
+      } else {
+        // This will handle both "false" and null/undefined cases
+        this.checkCreditsAndShowPopup();
       }
-      this.showPopup = false; // Close the popup after handling the action
-    },
-    // toggleArchivePopup() {
-    //   this.archive = !this.archive;
-    // },
-    // handlePopupAction(payload) {
-    //   this.toggleArchivePopup();
-    // },
-    // handleSelectedOption(payload) {
-    //   if (payload === "Archivé") {
-    //     this.toggleArchivePopup();
-    //   }
-    // },
+    }
 
   },
 };
