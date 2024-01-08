@@ -144,6 +144,7 @@
       </div>
     </div>
     <ErrorPopup :show="showError" :handleErrorClose="handleErrorClose"></ErrorPopup>
+    <ConfirmationPopup :show="showWarning" :handleConfirmationClose="handleConfirmationClose" :handleConfirmationAction="handleConfirmationAction"></ConfirmationPopup>
   </div>
   <DetailedProfileDialogue v-if="showProfileDetails" :id="profileId" :onClose="handlePopupClose"></DetailedProfileDialogue>  
 </template>
@@ -153,17 +154,20 @@ import { getUserCredits } from '../../getUsersCredits';
 import { refreshToken } from "../../authenticate.js";
 import DetailedProfileDialogue from '../popups/DetailedProfileDialogue.vue'
 import ErrorPopup from "../popups/ErrorPopup.vue"
+import ConfirmationPopup from "../popups/ConfirmationPopup.vue"
 export default {
   name: "Carteprofil",
   components:{
     DetailedProfileDialogue,
-    ErrorPopup
+    ErrorPopup,
+    ConfirmationPopup
   },
   data(){
     return{
       isAuthenticated: localStorage.getItem("accessToken") !== null,
       showProfileDetails:false,
-      showError:false
+      showError:false,
+      showWarning:false,
     }
   },
   computed: {
@@ -205,6 +209,21 @@ export default {
     handleErrorClose(){
       this.showError = !this.showError;
     },
+    handleConfirmationClose(){
+      this.showWarning = !this.showWarning;
+    },
+    handleConfirmationAction(payload){
+      if(payload.checkBoxChecked ){
+        localStorage.setItem("showConfirmationPopup",false);
+      }
+      if(payload.action === 'opt1'){
+        this.handleConfirmationClose();
+      }
+      if(payload.action === 'opt2'){
+        this.handleConfirmationClose();
+        this.showProfileDetails = !this.showProfileDetails;
+      }
+    },
     addSkill(skill) {
       if (skill && !this.skillsPrimary.includes(skill)) {
         this.skillsPrimary.push(skill);
@@ -219,7 +238,11 @@ export default {
     async showDetails(){
       const validToken = await this.checkToken();
       const credits = await getUserCredits();
-      if(validToken && credits > 0){
+      const userWantsWarning = localStorage.getItem("showConfirmationPopup");
+      if(validToken && credits > 0 && userWantsWarning !== 'false'){
+          this.showWarning = !this.showWarning;
+      }
+      else if(validToken && credits > 0 && userWantsWarning === 'false'){
           this.showProfileDetails = !this.showProfileDetails;
       }
       else if(validToken && credits <= 0){

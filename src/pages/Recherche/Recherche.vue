@@ -181,20 +181,6 @@ export default {
         this.placePlaceholder = "Ville ou code postal";
       }
     },
-    confirmationPopup() {
-      this.showPopup = true;
-      this.popupScope = "warning";
-      this.popupTitle = "Confirmation dépense de crédits";
-      this.popupDescription =
-        "En ouvrant le présent profil en mode “nominatif”, <strong>vous dépensez 5 crédits.</strong> Etes vous sûre de poursuivre cette action ?";
-      this.popupOption = "pair";
-      this.popupBtn1 = "Non";
-      this.popupBtn2 = "Oui";
-      this.popupCheckboxDescription = "Ne plus afficher ce message.";
-      this.customDesignObject = {};
-      this.confirmationPopupPopped = true;
-      this.favoritesPopupPopped = false;
-    },
     favoritesPopup() {
       this.showPopup = true;
       this.popupTitle = "Avant de quitter cette page";
