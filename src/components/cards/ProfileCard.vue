@@ -35,7 +35,7 @@
         >
           <span>{{ profileName }}</span>
         </span>
-        <div v-else class="carteprofil-cache1" >
+        <div v-else class="carteprofil-cache1" @click="handleActiveNominative">
           <span class="carteprofil-text02 CommonBodyStrong">
             <span>Activer le mode “nominatif”</span>
           </span>
@@ -233,6 +233,12 @@ export default {
       const canSave = await this.checkToken();
       if(canSave){
         //Implement save api
+      }
+    },
+    async handleActiveNominative(){
+      const isLoggedIn = await this.checkToken();
+      if(isLoggedIn){
+        //Implement Active Nominative Option
       }
     },
     async showDetails(){
