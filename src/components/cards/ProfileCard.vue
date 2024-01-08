@@ -13,7 +13,7 @@
             class="carteprofil-photo"
           />
         </div>
-        <div @click="onAction('save')" class="carteprofil-bookmark-outline-grand">
+        <div  class="carteprofil-bookmark-outline-grand">
           <img
             v-if="!isNominativeMode"
             src="@/assets/bookmark_inactive.png"
@@ -35,7 +35,7 @@
         >
           <span>{{ profileName }}</span>
         </span>
-        <div v-else class="carteprofil-cache1" @click="onAction('activeNominative')">
+        <div v-else class="carteprofil-cache1" >
           <span class="carteprofil-text02 CommonBodyStrong">
             <span>Activer le mode “nominatif”</span>
           </span>
