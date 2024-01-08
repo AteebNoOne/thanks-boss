@@ -1,12 +1,10 @@
 <template>
   <div v-if="!selectOptions" class="input-box input-box-no-border">
-    <!-- Render existing chips -->
     <div v-for="(chip, index) in chips" :key="index" class="chip">
       <span class="chip-text">{{ chip }}</span>
       <span @click.stop="removeChip(index)" class="close-icon"> x </span>
     </div>
 
-    <!-- Input field for new chips -->
     <input
       v-model="currentText"
       @keyup.enter="addChip"
@@ -64,8 +62,8 @@ export default {
   },
   data() {
     return {
-      chips: [], // Array to hold the chips
-      currentText: "", // The current text in the input field
+      chips: [], 
+      currentText: "", 
     };
   },
   computed: {
@@ -94,7 +92,6 @@ export default {
       ) {
         this.chips.push(selectedOption);
       }
-      // Reset the selected option to the default value
       event.target.value = "";
     },
     handlePaste(event) {
@@ -125,7 +122,7 @@ export default {
   border-radius: 5px;
   max-width: 600px;
   flex-wrap: wrap;
-  background-color: white; /* Added background color */
+  background-color: white; 
   border: 1px solid #c4c4c4;
   padding: 12px 15px 12px 15px;
 }
@@ -133,9 +130,9 @@ export default {
 .chip {
   margin-right: 5px;
   border: 1px solid #e5e5e5;
-  background-color: white; /* Added background color for chip */
-  color: white; /* Text color for chip */
-  border-radius: 50px; /* Adjusted border-radius */
+  background-color: white; 
+  color: white; 
+  border-radius: 50px; 
   display: flex;
   align-items: center;
   padding-left: 5px;
@@ -187,7 +184,7 @@ export default {
   max-height: auto;
   border-radius: 5px;
   padding-left: 12px;
-  padding-right: 12px;
+  padding-right: 22px;
   padding-top: 15px;
 }
 
@@ -198,7 +195,8 @@ export default {
   display: flex;
   z-index: 999;
   width: 300px;
-  height: 52px;
+  min-height: 52px;
+  max-height: auto;
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -238,7 +236,7 @@ export default {
 }
 
 .adjour {
-
+  margin-right: 10px;
   font-size: 16px;
   font-weight: 300;
   color: #979797;

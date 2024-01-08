@@ -54,10 +54,10 @@
 
     </div>
     <div class="results">
-      <Carteprofil :profileId="1" @onAction="handleDetailsAction"/>
-      <Carteprofil :profileId="2" isNominativeMode="true" @onAction="handleDetailsAction"/>
-      <Carteprofil :profileId="3" isNominativeMode="true" @onAction="handleDetailsAction"/>
-      <Carteprofil v-for="index in displayedCards" :profileId="1" :key="index" @onAction="handleDetailsAction" />
+      <Carteprofil :profileId="1" />
+      <Carteprofil :profileId="2" :isNominativeMode="true" />
+      <Carteprofil :profileId="3" :isNominativeMode="true" />
+      <Carteprofil v-for="index in displayedCards" :profileId="1" :key="index"  />
     </div>
     <div class="see-more" @click="loadMore">
       <SeeMoreButton></SeeMoreButton>
@@ -78,7 +78,6 @@
       :description="popupInfoDescription" :option="popupInfoOption" :onClose="handlePopupClose"
       @onAction="handlePopupAction" />
 
-    <DetailedProfileDialogue v-if="showProfileDetails" :id="id" :onClose="handlePopupClose"></DetailedProfileDialogue>  
   </div>
 </template>
 
@@ -152,8 +151,6 @@ export default {
       scopeWarning: "warning",
       titleWarning: "1 crédit disponible (crédit insuffisant pour consulter les profils en mode nominatif) ",
       descriptionWarning: "<strong>Pour rappel :</strong><br> Une consultation “nominative” d’un profil identifié lors d’une recherche = 5 crédits ; Celle d’un profil ayant postulé à votre annonce = 2 crédits. <strong>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule :</strong>",
-      id:null,
-      showProfileDetails:false,
     };
   },
   created() {
@@ -203,18 +200,6 @@ export default {
       } else {
         this.placePlaceholder = "Ville ou code postal";
       }
-    },
-    handleDetailsAction(payload) {
-      this.id = payload.profileId;
-      if(this.id === 1 && payload.action === 'seeDetails'){
-        if (!this.confirmationPopupPopped) {
-        this.confirmationPopup();
-      }
-      }
-      else if(payload.action === 'seeDetails'){
-        this.showProfileDetails = !this.showProfileDetails;
-      }
-
     },
     confirmationPopup() {
       this.showPopup = true;
@@ -317,10 +302,6 @@ export default {
       }
     },
     handlePopupClose() {
-      if(this.showProfileDetails){
-        this.showProfileDetails = !this.showProfileDetails;
-        return;
-      }
       if (!this.informationPopupPopped) {
         this.showPopup = false;
       }

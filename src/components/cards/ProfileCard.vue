@@ -137,22 +137,28 @@
           </div>
         </div>
       </div>
-      <div class="carteprofil-ct-adtail" @click="onAction('seeDetails')">
+      <div class="carteprofil-ct-adtail" @click="showDetails()">
         <div class="carteprofil-bouton">
           <span class="carteprofil-text27"><span>Détail</span></span>
         </div>
       </div>
     </div>
   </div>
+  <DetailedProfileDialogue v-if="showProfileDetails" :id="profileId" :onClose="handlePopupClose"></DetailedProfileDialogue>  
 </template>
 
 <script>
 import { refreshToken } from "../../authenticate.js";
+import DetailedProfileDialogue from '../popups/DetailedProfileDialogue.vue'
 export default {
   name: "Carteprofil",
+  components:{
+    DetailedProfileDialogue
+  },
   data(){
     return{
       isAuthenticated: localStorage.getItem("accessToken") !== null,
+      showProfileDetails:false,
     }
   },
   computed: {
@@ -188,16 +194,10 @@ export default {
     },
   },
   methods: {
-    async onAction(action) {
-      const validateToken = await this.checkToken();
-      if(validateToken ){
-        const payload = {
-        profileId: this.profileId,
-        action,
-      };
-      this.$emit("onAction", payload);
-      }
+    handlePopupClose() {
+      this.showProfileDetails = !this.showProfileDetails;
     },
+
     addSkill(skill) {
       if (skill && !this.skillsPrimary.includes(skill)) {
         this.skillsPrimary.push(skill);
@@ -207,6 +207,12 @@ export default {
       const canSave = await this.checkToken();
       if(canSave){
         //Implement save api
+      }
+    },
+    async showDetails(){
+      const canSeeDetails = await this.checkToken();
+      if(canSeeDetails){
+        this.showProfileDetails = !this.showProfileDetails;
       }
     },
     async checkToken() {
