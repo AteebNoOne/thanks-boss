@@ -124,7 +124,6 @@
 
 
 <script>
-
 import Profile from '@/components/nav/Profile.vue';
 import TooltipExperienceLevels from '@/components/popups/TooltipExperienceLevels.vue';
 import Carteprofil from "@/components/cards/ProfileCard.vue";

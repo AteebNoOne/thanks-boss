@@ -143,22 +143,27 @@
         </div>
       </div>
     </div>
+    <ErrorPopup :show="showError" :handleErrorClose="handleErrorClose"></ErrorPopup>
   </div>
   <DetailedProfileDialogue v-if="showProfileDetails" :id="profileId" :onClose="handlePopupClose"></DetailedProfileDialogue>  
 </template>
 
 <script>
+import { getUserCredits } from '../../getUsersCredits';
 import { refreshToken } from "../../authenticate.js";
 import DetailedProfileDialogue from '../popups/DetailedProfileDialogue.vue'
+import ErrorPopup from "../popups/ErrorPopup.vue"
 export default {
   name: "Carteprofil",
   components:{
-    DetailedProfileDialogue
+    DetailedProfileDialogue,
+    ErrorPopup
   },
   data(){
     return{
       isAuthenticated: localStorage.getItem("accessToken") !== null,
       showProfileDetails:false,
+      showError:false
     }
   },
   computed: {
@@ -197,7 +202,9 @@ export default {
     handlePopupClose() {
       this.showProfileDetails = !this.showProfileDetails;
     },
-
+    handleErrorClose(){
+      this.showError = !this.showError;
+    },
     addSkill(skill) {
       if (skill && !this.skillsPrimary.includes(skill)) {
         this.skillsPrimary.push(skill);
@@ -210,9 +217,13 @@ export default {
       }
     },
     async showDetails(){
-      const canSeeDetails = await this.checkToken();
-      if(canSeeDetails){
-        this.showProfileDetails = !this.showProfileDetails;
+      const validToken = await this.checkToken();
+      const credits = await getUserCredits();
+      if(validToken && credits > 0){
+          this.showProfileDetails = !this.showProfileDetails;
+      }
+      else if(validToken && credits <= 0){
+          this.showError = !this.showError;
       }
     },
     async checkToken() {
@@ -229,6 +240,7 @@ export default {
       }
     },
   },
+
 };
 </script>
 
