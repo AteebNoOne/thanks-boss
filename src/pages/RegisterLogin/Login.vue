@@ -69,6 +69,7 @@ const signInWithGoogle = async () => {
         console.log('Login successful:', response.data);
         // googleLoggedIn.value = true;
         localStorage.setItem("accessToken",response.data.access);
+        localStorage.setItem("refreshToken",response.data.refresh);
           router.push("/");
       })
       .catch(error => {

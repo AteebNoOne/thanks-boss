@@ -89,7 +89,7 @@ export default {
       console.log("Type on classic", this.formData.type_user);
       axios.post('user/register/', this.formData)
         .then(response => {
-           console.log('Registration successful:', response.data);
+           console.log('Registration successful:', response);
            console.log(this.formData.type);
            console.log("Type on classic", this.formData.type_user);
            this.$router.push("/")
