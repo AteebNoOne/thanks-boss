@@ -36,7 +36,7 @@
         <div class="line"></div>
         <div class="below-text">
           <!-- show job detail -->
-          <span @click="checkCreditsAndShowPopup"><u>Détail annonce</u></span>
+          <span @click="checkPopupsBasedOnSettings()"><u>Détail annonce</u></span>
           <span><u><a href="/FormuleDoubleManage" class="u-colour-black u-no-underline">Paramétrer la
                 formule</a></u></span>
         </div>
@@ -44,7 +44,8 @@
     </div>
     <CustomDialogue v-if="showPopup" :scope="popupScope" :title="popupTitle" :description="popupDescription"
       :option="popupOption" :singleButtonText="singleButtonText" :pairBtn1="pairBtn1" :pairBtn2="pairBtn2"
-      :checkBoxDescription="popupCheckBoxDescription" :onClose="handlePopupClose" @onAction="handlePopupAction" />
+      :checkBoxDescription="popupCheckBoxDescription" :onClose="handlePopupClose" @onAction="handlePopupAction"
+      @checkboxStateChange="handleCheckboxStateChange" />
   </div>
 
 
@@ -136,25 +137,17 @@ export default {
     showCandidate() {
       this.seeCandidate = !this.seeCandidate;
     },
-    handlePopupAction(payload) {
-      if (payload.action === "opt1") {
+    checkPopupsBasedOnSettings() {
+      const disablePopups = localStorage.getItem("disablePopups") === "true"; // Convert to Boolean
+      if (disablePopups) {
         this.showPrevPopup();
-      } else if (payload.action === "opt2") {
-        this.handlePopupClose();
+        this.$store.commit("decrementUserCredits", 5); // Assuming this is the desired behavior
+        console.log("this.getUserCredits", this.getUserCredits);
+      } else {
+        // This will handle both "false" and null/undefined cases
+        this.checkCreditsAndShowPopup();
       }
-      this.showPopup = false; // Close the popup after handling the action
-    },
-    // toggleArchivePopup() {
-    //   this.archive = !this.archive;
-    // },
-    // handlePopupAction(payload) {
-    //   this.toggleArchivePopup();
-    // },
-    // handleSelectedOption(payload) {
-    //   if (payload === "Archivé") {
-    //     this.toggleArchivePopup();
-    //   }
-    // },
+    }
 
   },
 };
