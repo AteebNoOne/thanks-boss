@@ -100,9 +100,10 @@ export default {
     },
     async generateReceipt() {
   try {
+    
     const factureData = new FormData();
 
-    factureData.append("type_produit", "3");
+    factureData.append("type_produit", localStorage.getItem("productType"));
     factureData.append("entreprise", localStorage.getItem("companyID"));
     factureData.append("utilisateur", this.userId);
 

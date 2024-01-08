@@ -60,6 +60,7 @@
             v-model="isAnnualSubscription"
           />
         </label>
+      
         <span>Annuel</span>
       </div>
 
@@ -193,6 +194,8 @@ export default {
           this.selectedSubscriptionType
         );
         this.$store.dispatch("setPackageData", this.packageData);
+        localStorage.setItem('productType', this.productType);
+
         console.log(
           "Taking package data to next page:",
           this.$store.state.packageData
@@ -205,6 +208,7 @@ export default {
   created() {
     this.setActiveBreadcrumb("> Votre offre");
     this.getOffers(3);
+
   },
   data() {
     return {
@@ -222,6 +226,9 @@ export default {
     selectedSubscriptionType() {
       return this.isAnnualSubscription ? "Annuel" : "Mensuel";
     },
+    productType() {
+    return this.isAnnualSubscription ? 4 : 3;
+  }
   },
 };
 </script>
