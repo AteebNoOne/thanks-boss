@@ -7,27 +7,27 @@
     </div>
     <div class="jobs_published-card">
       <div class="jobs_published-title">
-        <label>Intitulé du poste</label>
+        <label>{{ jobTitle }}</label>
         <div class="jobs_published-button-container">
           <DropDown :options="dropdownOptions" @setSelected="handleSelectedOption"></DropDown>
         </div>
       </div>
       <div class="all_blocks">
-        <label>Référence de l'Offre</label>
+        <label>{{ jobReference }}</label>
         <div class="jobs_published_location">
           <img src="@/assets/preferences/favorites/locationPin.svg" />
-          <span>Ville (00) / mode</span>
+          <span>{{location}}</span>
         </div>
         <div class="jobs_published_location">
           <img src="@/assets/preferences/favorites/contact.svg" />
-          <span>{{ contact }}</span>
+          <span>{{ contract }}</span>
           <img src="@/assets/preferences/favorites/experience.svg" style="margin-left: 21px" />
           <span>{{ experience }}</span>
         </div>
         <div class="jobs_published_date_and_button">
           <div class="jobs_published_date">
-            <p>Publié : {{ date }}</p>
-            <p>Expire : {{ date }}</p>
+            <p>Publié : {{ publishedDate }}</p>
+            <p>Expire : {{ expiresDate }}</p>
           </div>
           <div>
             <CustomButton :ButtonName="'candidature'" :ButtonText="'Candidature'" @click="showCandidate"></CustomButton>
@@ -50,7 +50,7 @@
 
 
   <CandidateDialogue v-if="seeCandidate" @close="seeCandidate = false"></CandidateDialogue>
-  <!-- <ToArchiveDialogue v-if="archive" @onAction="handlePopupAction"></ToArchiveDialogue> -->
+
   <ShowJob v-if="showPrev" :title="prevTitle" :description="prevDescription" :onClose="handlePrevClose" />
 </template>
 
@@ -74,22 +74,24 @@ export default {
     CustomDialogue
   },
   props: {
-
-    jobsPublishedCardCount: 3, // Initial count of displayed cards
     picture: {
       type: String,
       default:
-        "https://buffer.com/library/content/images/size/w1200/2023/10/free-images.jpg",
+        "",
     },
-    profession: {
+    jobTitle: {
       type: String,
-      default: "Profession",
+      default: "Intitulé du poste",
+    },
+    jobReference: {
+      type: String,
+      default: "Référence de l'Offre"
     },
     location: {
       type: String,
       default: "Ville (00) / mode",
     },
-    contact: {
+    contract: {
       type: String,
       default: "Contrat / 00-00K €",
     },
@@ -97,7 +99,11 @@ export default {
       type: String,
       default: "Expérience",
     },
-    date: {
+    publishedDate: {
+      type: String,
+      default: "JJ/MM/AAAA",
+    },
+    expiresDate: {
       type: String,
       default: "JJ/MM/AAAA",
     },
@@ -107,8 +113,6 @@ export default {
   },
   data() {
     return {
-
-      jobsPublishedCardCount: 3, // Initial count of displayed cards
       fullName: "Nom Prenom",
       nominative: false,
       options: false,
