@@ -66,7 +66,6 @@ export default {
   mixins: [popupPayloadMixin],
   components: {
     CandidateDialogue,
-    ToArchiveDialogue,
     CustomButton,
     DropDown,
     ShowJob,
