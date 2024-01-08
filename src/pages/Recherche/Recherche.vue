@@ -163,16 +163,7 @@ export default {
       }
       this.searchAlert = true;
     },
-    showErrorPopup() {
-      this.showPopup = true;
-      this.popupScope = "error";
-      this.popupTitle = "Nombre de crédits insuffisant";
-      this.popupDescription =
-        "<strong>Vous ne pouvez plus consulter les profils en mode nominatif.</br>Pour rappel :  </br></strong>Une consultation “nominative” d’un profil identifié lors d’une recherche = 5 crédits ; Celle d’un profil ayant postulé à votre annonce = 2 crédits. </br><strong>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule.</strong>";
-      this.popupOption = "single";
-      this.popupCheckBoxDescription = "";
-      this.popupSingleButtonText = "Formule souscrite";
-    },
+
     clearLocation() {
       this.location = "";
     },
@@ -189,20 +180,6 @@ export default {
       } else {
         this.placePlaceholder = "Ville ou code postal";
       }
-    },
-    confirmationPopup() {
-      this.showPopup = true;
-      this.popupScope = "warning";
-      this.popupTitle = "Confirmation dépense de crédits";
-      this.popupDescription =
-        "En ouvrant le présent profil en mode “nominatif”, <strong>vous dépensez 5 crédits.</strong> Etes vous sûre de poursuivre cette action ?";
-      this.popupOption = "pair";
-      this.popupBtn1 = "Non";
-      this.popupBtn2 = "Oui";
-      this.popupCheckboxDescription = "Ne plus afficher ce message.";
-      this.customDesignObject = {};
-      this.confirmationPopupPopped = true;
-      this.favoritesPopupPopped = false;
     },
     favoritesPopup() {
       this.showPopup = true;
