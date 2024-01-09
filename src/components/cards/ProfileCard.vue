@@ -30,7 +30,7 @@
       </div>
       <div class="carteprofil-prnom-nom">
         <span
-          v-if="isNominativeMode"
+          v-if="isNominativeMode && isAuthenticated"
           class="carteprofil-text DesktopSubtitlegras"
         >
           <span>{{ profileName }}</span>
