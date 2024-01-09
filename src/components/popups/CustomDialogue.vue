@@ -60,7 +60,7 @@
             <div class="block-item">
               <label>Compétences</label>
               <Chip :placeholder="skillsPlaceholder" @chip-added="updatePlaceholder('skills')"
-                @no-chips="resetPlaceholder('skills')" class="chip-alert-skills" />
+                @no-chips="resetPlaceholder('skills')"  />
             </div>
           </div>
         </div>
