@@ -46,7 +46,7 @@
                         <img src="../../assets/Back.png" alt="Back" class="arrow arrow-left"
                             @click="prevProfile(carouselIndex)" />
                         <Carteprofil v-for="profile in getDisplayedProfiles(carouselIndex)" :key="profile"
-                            :profileId="profile" :isNominativeMode="profile!=1 " :isAuthenticated="isAuthenticated" />
+                            :profileId="profile" :isNominativeMode="profile!=1 "  />
                         <img src="../../assets/Forward.png" alt="Forward" class="arrow arrow-right"
                             @click="nextProfile(carouselIndex)"  />
                     </div>
