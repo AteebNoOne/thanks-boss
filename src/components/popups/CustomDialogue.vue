@@ -14,7 +14,7 @@
       <div v-if="hasAlertInput" class="alertInputContainer">
         <div class="flex-container">
           <div class="flex-item">
-            <div class="block-item">
+            <div class="block-item" >
               <label>Nom de l’alerte</label>
               <input :value="internalTitle" @input="updateTitle" :placeholder="internalTitle" />
             </div>
@@ -52,7 +52,7 @@
           <div class="flex-item">
             <div class="block-item">
               <label>Profession</label>
-              <input placeholder="Métier, fonction recherchée" />
+              <input placeholder="Métier, fonction recherchée" style="padding: 13px 15px 13px 15px" />
             </div>
           </div>
 
@@ -493,6 +493,11 @@ export default {
   margin-right: 5%;
 }
 
+input::placeholder {
+  font-size: 18px;
+  color: #979797;
+}
+
 .button-container .opt2-btn {
   background-color: black;
   color: white;
@@ -591,6 +596,7 @@ input {
   border: 1px solid #c4c4c4;
   border-radius: 5px;
   padding: 12px 15px 12px 15px;
+  font-size: 18px;
 }
 
 .custom-select {
@@ -610,7 +616,6 @@ input {
   border: 1px solid #c4c4c4;
   border-radius: 5px;
   padding: 12px 165px 12px 15px;
-  color: #c4c4c4;
 }
 
 .custom-select select option {
