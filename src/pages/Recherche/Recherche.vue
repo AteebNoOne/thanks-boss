@@ -168,6 +168,7 @@ export default {
       this.location = "";
     },
     updatePlaceholder(val) {
+      console.log("CALUE : ",val)
       if (val === "keywords") {
         this.keywordPlaceholder = "Ajouter";
       } else {

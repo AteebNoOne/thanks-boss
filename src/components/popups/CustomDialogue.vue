@@ -40,7 +40,7 @@
           <div class="flex-item">
             <div class="block-item">
               <label>Où?</label>
-              <Chip :placeholder="skillsPlaceholder" @chip-added="updatePlaceholder('location')"
+              <Chip :placeholder="placePlaceholder" @chip-added="updatePlaceholder('location')"
                 @no-chips="resetPlaceholder('location')" />
             </div>
           </div>
@@ -101,10 +101,6 @@
                 <Chip :placeholder="'Sélectionnez'" :selectOptions="chipSelectOptions" @chip-added="updatePlaceholder('selectionChip')"
                 @no-chips="resetPlaceholder('selectionChip')"></Chip>
               </div>
-
-
-
-
             </div>
           </div>
 
@@ -291,15 +287,6 @@ export default {
         this.selectedValue = ''; // Clear the selected value
       }
     },
-    updatePlaceholder(area) {
-      // Additional logic when a chip is added
-    },
-    resetPlaceholder(area) {
-      if (area === 'activityArea') {
-        this.activityAreaPlaceholder = 'Add a value';
-      }
-      // ... other methods
-    },
     getColor() {
       switch (this.scope) {
         case "create_alert":
@@ -332,6 +319,7 @@ export default {
       this.$emit("update:title", this.internalTitle);
     },
     updatePlaceholder(val) {
+      console.log("PLACE HOLDER VAL",val)
       if (val === "keywords") {
         this.keywordPlaceholder = "Ajouter";
       } else if (val === "location") {

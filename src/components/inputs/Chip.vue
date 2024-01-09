@@ -73,12 +73,16 @@ export default {
   },
   methods: {
     addChip() {
+      this.$emit("chip-added");
       const newChip = this.currentText.trim().toLowerCase();
       if (
         newChip &&
         !this.chips.some((chip) => chip.toLowerCase() === newChip)
       ) {
         this.chips.push(newChip);
+        if (this.$props.index === "recharche") {
+        this.$store.dispatch("addChip");
+      }
         this.currentText = "";
       }
     },
@@ -104,11 +108,21 @@ export default {
           !this.chips.some((chip) => chip.toLowerCase() === newItem)
         ) {
           this.chips.push(item);
+          if (this.$props.index === "recharche") {
+            this.$store.dispatch("addChip");
+          }
         }
       });
+      this.$emit("chip-added");
     },
     removeChip(index) {
       this.chips.splice(index, 1);
+      if (this.$props.index === "recharche") {
+        this.$store.dispatch("removeChip");
+      }
+      if (this.chips.length === 0) {
+        this.$emit("no-chips"); 
+      }
     },
   },
 };
