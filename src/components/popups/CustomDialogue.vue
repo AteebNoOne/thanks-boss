@@ -319,7 +319,6 @@ export default {
       this.$emit("update:title", this.internalTitle);
     },
     updatePlaceholder(val) {
-      console.log("PLACE HOLDER VAL",val)
       if (val === "keywords") {
         this.keywordPlaceholder = "Ajouter";
       } else if (val === "location") {

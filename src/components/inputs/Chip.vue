@@ -60,6 +60,7 @@ export default {
       type: Array,
     },
   },
+  emits: ['chip-added', 'no-chips'],
   data() {
     return {
       chips: [], 
