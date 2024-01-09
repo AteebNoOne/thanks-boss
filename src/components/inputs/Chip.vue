@@ -10,7 +10,7 @@
       @keyup.enter="addChip"
       @paste.stop.prevent="handlePaste"
       class="inner-input"
-      :placeholder="placeholder"
+      :placeholder="placeholder" 
     />
   </div>
   <div class="ifSelect" v-if="selectOptions">
@@ -186,6 +186,7 @@ export default {
   padding-left: 12px;
   padding-right: 22px;
   padding-top: 15px;
+  user-select: none;
 }
 
 .chip-custom-select select {
@@ -200,7 +201,6 @@ export default {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
-  color: #c4c4c4;
 }
 
 .chip-custom-select select:focus {
