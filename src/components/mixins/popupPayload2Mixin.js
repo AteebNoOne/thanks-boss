@@ -1,4 +1,4 @@
-// popupPayloadMixin.js
+// popupPayload5Mixin.js
 import { mapGetters } from "vuex";
 export default {
   data() {
@@ -21,7 +21,7 @@ export default {
         this.popupScope = "warning";
         this.popupTitle = "Confirmation dépense de crédits";
         this.popupDescription =
-          "En ouvrant le présent profil en mode “nominatif”, <strong>vous dépensez 5 crédits.</strong> Etes vous sûre de poursuivre cette action ?";
+          "En ouvrant le présent profil en mode “nominatif”, <strong>vous dépensez 2 crédits.</strong> Etes vous sûre de poursuivre cette action ?";
         this.popupOption = "pair";
         this.popupCheckBoxDescription = "Ne plus afficher ce message.";
         (this.pairBtn1 = "Oui"), (this.pairBtn2 = "Non");
@@ -44,7 +44,7 @@ export default {
         this.showErrorPopup(); // Assuming you have this method defined
       } else if (this.getUserCredits > 5) {
         this.showWarningPopup();
-        this.$store.commit("decrementUserCredits", 5);
+        this.$store.commit("decrementUserCredits", 2);
         console.log("this.getUserCredits", this.getUserCredits);
       }
     },

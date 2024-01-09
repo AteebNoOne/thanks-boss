@@ -60,10 +60,10 @@ import CustomButton from "../inputs/CustomButton"
 import DropDown from "../inputs/DropDown"
 import ShowJob from "@/components/popups/ShowJob.vue";
 import CustomDialogue from "@/components/popups/CustomDialogue.vue";
-import popupPayloadMixin from '../../components/mixins/popupPayloadMixin.js';
+import popupPayload2Mixin from '../../components/mixins/popupPayload2Mixin.js';
 export default {
   name: "JobsPublishedCard",
-  mixins: [popupPayloadMixin],
+  mixins: [popupPayload2Mixin],
   components: {
     CandidateDialogue,
     CustomButton,
@@ -322,3 +322,4 @@ export default {
   margin-left: 10px;
 }
 </style>
+../mixins/popupPayload5Mixin.js

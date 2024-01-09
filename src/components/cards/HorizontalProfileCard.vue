@@ -59,11 +59,11 @@
 import DropDown from "../inputs/DropDown"
 import CustomButton from "../inputs/CustomButton"
 import CustomDialogue from "@/components/popups/CustomDialogue.vue";
-import popupPayloadMixin from '../../components/mixins/popupPayloadMixin.js';
+import popupPayload5Mixin from '../../components/mixins/popupPayload5Mixin.js';
 
 export default {
   name: "HorizontalProfileCard",
-  mixins: [popupPayloadMixin],
+  mixins: [popupPayload5Mixin],
   components: {
     DropDown,
     CustomButton,
@@ -251,4 +251,3 @@ p {
   cursor: pointer;
 }
 </style>
-../mixins/popupPayloadMixin.js
