@@ -15,7 +15,7 @@
         </div>
         <div  class="carteprofil-bookmark-outline-grand">
           <img
-            v-if="!isNominativeMode"
+            v-if="!isNominativeMode || !isAuthenticated"
             src="@/assets/bookmark_inactive.png"
             alt="BookmarkOutlineI1110"
             class="carteprofil-bookmark-outline"
