@@ -3,7 +3,7 @@
     <div class="detailed-profile-card-body">
       <div class="detailed-profile-card-content">
         <div v-if="data.personalDetails?.nominative" class="detailed-profile-card-image">
-          <img :src="data.personalDetails?.image" alt="Profile Image" />
+          <img class="detailed-profile-profile-photo" :src="data.personalDetails?.image" alt="Profile Image" />
         </div>
         <div v-else class="detailed-profile-card-image">
           <img src="@/assets/recharche/Avatar.svg" alt="Profile Image" />
@@ -105,6 +105,9 @@ export default {
       type: Object,
     },
   },
+  created(){
+    console.log(this.data.personalDetails?.image)
+  }
 };
 </script>
 
@@ -227,5 +230,11 @@ export default {
   font-weight: 600;
   font-family: Outfit;
   color: #ff6600;
+}
+
+.detailed-profile-profile-photo{
+  width: 168px;
+  height: 170px;
+  border-radius: 50%;
 }
 </style>

@@ -23,7 +23,7 @@
     {
         "id": 2,
         "personalDetails": {
-            "image":"/assets/profile_photo_2.png",
+            "image":"assets/profile_photo_2.png",
             "title": "Développer full-stack",
             "name": "Julie DUONG",
             "isConfirmed": true,
@@ -43,7 +43,7 @@
     {
         "id": 3,
         "personalDetails": {
-            "image":"/assets/avatar.svg",
+            "image":"assets/profile_photo_3.png",
             "title": "Product designer",
             "name": "Camille LEGENDRE",
             "isConfirmed": true,
