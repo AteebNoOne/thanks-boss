@@ -1,0 +1,12 @@
+[
+    {
+      "picture": "",
+      "jobTitle": "Intitulé du poste",
+      "jobReference": "Référence de l'Offre",
+      "location": "Ville (00) / mode",
+      "contract": "Contrat / 00-00K €",
+      "experience": "Expérience",
+      "publishedDate": "J/MM/AAAA",
+      "expiresDate": "J/MM/AAAA"
+    }
+  ]

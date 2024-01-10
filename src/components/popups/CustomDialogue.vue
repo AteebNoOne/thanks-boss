@@ -14,7 +14,7 @@
       <div v-if="hasAlertInput" class="alertInputContainer">
         <div class="flex-container">
           <div class="flex-item">
-            <div class="block-item">
+            <div class="block-item" >
               <label>Nom de l’alerte</label>
               <input :value="internalTitle" @input="updateTitle" :placeholder="internalTitle" />
             </div>
@@ -52,14 +52,15 @@
           <div class="flex-item">
             <div class="block-item">
               <label>Profession</label>
-              <input placeholder="Métier, fonction recherchée" />
+              <input placeholder="Métier, fonction recherchée" style="padding: 13px 15px 13px 15px" />
             </div>
           </div>
 
           <div class="flex-item">
             <div class="block-item">
               <label>Compétences</label>
-              <input placeholder="Qualifications, outils..." />
+              <Chip :placeholder="skillsPlaceholder" @chip-added="updatePlaceholder('skills')"
+                @no-chips="resetPlaceholder('skills')"  />
             </div>
           </div>
         </div>
@@ -97,12 +98,8 @@
             <div class="block-item">
               <label>Secteur d’activité</label>
               <div class="custom-select">
-                <select class="sélectionnez">
-                  <option class="select-option">Sélectionnez</option>
-                  <option class="custom-option" value="">1</option>
-                  <option class="custom-option" value="">2</option>
-                </select>
-                
+                <Chip :placeholder="'Sélectionnez'" :selectOptions="chipSelectOptions" @chip-added="updatePlaceholder('selectionChip')"
+                @no-chips="resetPlaceholder('selectionChip')"></Chip>
               </div>
             </div>
           </div>
@@ -126,11 +123,7 @@
             <div class="block-item">
               <label>Salaire</label>
               <div class="custom-select">
-                <select class="sélectionnez">
-                  <option class="select-option">Sélectionnez</option>
-                  <option class="custom-option" value="">1</option>
-                  <option class="custom-option" value="">2</option>
-                </select>
+                <input type="range" id="teletravailSlider" min="1" max="10" v-model="teletravailValue" class="slider">
               </div>
             </div>
           </div>
@@ -254,14 +247,28 @@ export default {
   },
   data() {
     return {
+      selectedValue: '',
+      chips: [],
+      activityAreaPlaceholder: 'Add a value',
+      teletravailValue: 5, // Initial value of the slider
       checkBoxChecked: false,
       internalTitle: this.title,
       keywordPlaceholder: "Mots clés",
       placePlaceholder: "Ville ou code postal",
       reviewPlaceholder: "Ce qui vous tient à cœur",
+      skillsPlaceholder: "Qualifications, outils...",
+      activityAreaPlaceholder: "",
       hasAlertInput: this.scope === "create_alert",
       hasFilterInput: this.scope === "apply_filter",
+      chipSelectOptions: ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen"],
+
     };
+  },
+  watch: {
+    checkBoxChecked(newVal) {
+      // Emit both the state and the description
+      this.$emit('checkboxStateChange', { checked: newVal, description: this.checkBoxDescription });
+    },
   },
   created() {
     if (this.scope === "apply_filter") {
@@ -274,6 +281,12 @@ export default {
   },
 
   methods: {
+    addChipFromSelect() {
+      if (this.selectedValue) {
+        this.chips.push(this.selectedValue);
+        this.selectedValue = ''; // Clear the selected value
+      }
+    },
     getColor() {
       switch (this.scope) {
         case "create_alert":
@@ -312,6 +325,10 @@ export default {
         this.placePlaceholder = "Ajouter";
       } else if (val === "review") {
         this.reviewPlaceholder = "Ajouter";
+      } else if (val === "skills") {
+        this.skillsPlaceholder = "Ajouter";
+      } else if (val === "activityArea") {
+        this.activityAreaPlaceholder = "Ajouter";
       }
     },
     resetPlaceholder(val) {
@@ -321,6 +338,10 @@ export default {
         this.placePlaceholder = "Ville ou code postal";
       } else if (val === "review") {
         this.reviewPlaceholder = "Ce qui vous tient à cœur";
+      } else if (val === "skills") {
+        this.skillsPlaceholder = "Qualifications, outils...";
+      } else if (val === "activityArea") {
+        this.activityAreaPlaceholder = "Ajouter";
       }
     },
     getCustomStyles() {
@@ -361,6 +382,19 @@ export default {
 </script>
 
 <style scoped>
+.chip-alert-skills {
+  padding: 9.5px 15px;
+  /* Add more styles as needed */
+}
+
+.chip-alert-activityArea {
+  padding: 11px 15px;
+}
+
+.slider {
+  width: 98%;
+}
+
 .title {
   font-size: 24px;
   font-family: Outfit;
@@ -402,7 +436,8 @@ export default {
 }
 
 .info-sign,
-.warning-sign, .error-sign {
+.warning-sign,
+.error-sign {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -426,7 +461,7 @@ export default {
   padding: 5px 20px;
   text-align: center;
   display: inline-block;
-  vertical-align: middle;
+
   background-color: black;
   color: white;
   width: fit-content;
@@ -443,6 +478,11 @@ export default {
   background-color: white;
   color: black;
   margin-right: 5%;
+}
+
+input::placeholder {
+  font-size: 18px;
+  color: #979797;
 }
 
 .button-container .opt2-btn {
@@ -543,6 +583,7 @@ input {
   border: 1px solid #c4c4c4;
   border-radius: 5px;
   padding: 12px 15px 12px 15px;
+  font-size: 18px;
 }
 
 .custom-select {
@@ -562,7 +603,6 @@ input {
   border: 1px solid #c4c4c4;
   border-radius: 5px;
   padding: 12px 165px 12px 15px;
-  color: #c4c4c4;
 }
 
 .custom-select select option {

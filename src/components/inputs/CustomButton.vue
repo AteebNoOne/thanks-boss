@@ -63,5 +63,6 @@ button {
   padding-right: 25px;
   width: fit-content;
   height: 44px;
+  font-size: 18px;
 }
 </style>

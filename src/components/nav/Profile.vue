@@ -3,44 +3,89 @@
     <div class="nav-recruteurconnect-nav-recruteurconnect">
       <div class="nav-recruteurconnect-nav">
         <div class="nav-recruteurconnect-itemsnav">
+          
           <a href="/">
-            <img src="../../assets/logo.png" alt="logoTBretenu1I1110" class="nav-recruteurconnect-logo-t-bretenu1" />
+            <img
+              src="../../assets/logo.png"
+              alt="logoTBretenu1I1110"
+              class="nav-recruteurconnect-logo-t-bretenu1"
+            />
           </a>
           <!-- Loop through nav items -->
-          <ol class="nav-recruteurconnect-itemsnav nav">
-            <li v-for="(item, index) in navItems" :key="index" class="nav-recruteurconnect-item"
-              :class="{ 'special-style': item.text === activeBreadcrumb }">
+          <ol class="nav-recruteurconnect-itemsnav nav" v-if="user">
+            <li
+              v-for="(item, index) in navItems"
+              :key="index"
+              class="nav-recruteurconnect-item"
+              :class="{ 'special-style': item.text === activeBreadcrumb }"
+            >
               <a :href="item.href" class="u-colour-black">
                 {{ item.text }}
               </a>
             </li>
           </ol>
+          <ol class="nav-recruteurconnect-itemsnav nav" v-else>
+            <li
+              v-for="(item, index) in navItemsNotConnected"
+              :key="index"
+              class="nav-recruteurconnect-item"
+              :class="{ 'special-style': item.text === activeBreadcrumb }"
+            >
+              <a :href="item.href" class="u-colour-black">
+                {{ item.text }}
+              </a>
+            </li>
+          </ol>
+
         </div>
         <div class="nav-recruteurconnect-connexion">
-          <div class="nav-recruteurconnect-compteentreprise1" @click="toggleDropdown">
-            <img src="../../assets/nav/Vector.png" alt="PersongrandI1110" class="nav-recruteurconnect-persongrand1" />
+          <div
+            v-if="user"
+            class="nav-recruteurconnect-compteentreprise1"
+            @click="toggleDropdown"
+          >
+            <img
+              src="../../assets/nav/Vector.png"
+              alt="PersongrandI1110"
+              class="nav-recruteurconnect-persongrand1"
+            />
             <div class="dropdown">
-              <img src="../../assets/nav/CollapseArrow.png" alt="CollapseArrowI1110" />
-              <div class="dropdown-content" v-show="showDropdown" @mouseleave="toggleDropdown">
-                <!--  -->
+              <img
+                src="../../assets/nav/CollapseArrow.png"
+                alt="CollapseArrowI1110"
+              />
+              <div
+                class="dropdown-content"
+                v-show="showDropdown"
+                @mouseleave="toggleDropdown"
+              >
                 <ol class="no-bullets bottom-border">
-                  <li v-for="(item, index) in dropDownItemsTop" :key="index" class=""
-                    :class="{ 'special-style': item.text === activeBreadcrumb }">
+                  <li
+                    v-for="(item, index) in dropDownItemsTop"
+                    :key="index"
+                    class=""
+                    
+                  >
+                  <!-- :class="{ 'special-style': item.text === activeBreadcrumb }" -->
                     <a :href="item.href" class="">
                       {{ item.text }}
                     </a>
                   </li>
                 </ol>
-                <!-- <ul class="no-bullets" style="margin-top: 8px">
-                  <li><a href="/BusinessAccountSettings">Compte entreprise</a></li>
-                  <li><a href="" @click="onAction">Formule souscrite</a></li>
-                  <li><a href="">Données d’identification</a></li>
-                  <li><a href="">Déconnexion</a></li>
-                </ul> -->
                 <ol class="no-bullets" style="margin-top: 8px">
-                  <li v-for="(item, index) in dropDownItemsBottom" :key="index" class=""
-                    :class="{ 'special-style': item.text === activeBreadcrumb }">
-                    <a :href="item.href" class="">
+                  <li
+                    v-for="(item, index) in dropDownItemsBottom"
+                    :key="index"
+                    class=""
+                    
+                  >
+                  <!--:class="{ 'special-style': item.text === activeBreadcrumb }"  -->
+                    <a
+                      :href="item.href"
+                      class=""
+                      @click.prevent="handleItemClick(item)"
+                      
+                    >
                       {{ item.text }}
                     </a>
                   </li>
@@ -48,23 +93,41 @@
               </div>
             </div>
           </div>
+          <div v-else>
+            <CustomButton
+              :ButtonName="'login'"
+              :ButtonText="'Se connecter'"
+              :ButtonType="'dark'"
+              @click="gotoLogin"
+            ></CustomButton>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </template>
-  
+
 <script>
-import { mapState } from 'vuex';
-import { mapGetters } from 'vuex';
+import { mapState } from "vuex";
+import { mapGetters } from "vuex";
+import CustomButton from "../../components/inputs/CustomButton.vue";
 export default {
-  name: 'Profile',
+  name: "Profile",
+  components: {
+    CustomButton,
+  },
   data() {
     return {
+      user: localStorage.getItem("accessToken"),
       navItems: [
         { text: "Concept", href: "https://www.thanks-boss.com/recruteur" },
-        { text: "Profils", href: "Recharche" },
+        { text: "Profils", href: "Recherche" },
         { text: "Poster un job", href: "/PostJob" },
+        { text: "Notre ADN", href: "#" },
+        { text: "Tarifs", href: "/Tarifs" },
+      ],
+      navItemsNotConnected: [
+        { text: "Concept", href: "https://www.thanks-boss.com/recruteur" },
         { text: "Notre ADN", href: "#" },
         { text: "Tarifs", href: "/Tarifs" },
       ],
@@ -77,10 +140,10 @@ export default {
         { text: "Compte entreprise", href: "/BusinessAccountSettings" },
         { text: "Formule souscrite", href: "" },
         { text: "Données d’identification", href: "" },
-        
-        { text: "Déconnexion", href: "" },
+
+        { text: "Déconnexion", href: "#" },
       ],
-      showDropdown: false, // new data property to control dropdown visibility
+      showDropdown: false, // data property to control dropdown visibility
     };
   },
   methods: {
@@ -90,20 +153,44 @@ export default {
     onAction() {
       this.$router.push(this.subscriptionLink);
     },
-    // ... other methods
+    gotoLogin() {
+      this.$router.push("/login");
+    },
+    handleItemClick(item) {
+      if (item.text === "Formule souscrite") {
+        this.onAction();
+       } else if(item.text === "Déconnexion") {
+        this.logout();
+      } else {
+        this.$router.push(item.href);
+      }
+    },
+
+    logout() {
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
+      window.location.reload();
+    },
   },
   computed: {
-    ...mapState(['activeBreadcrumb']),
-    ...mapGetters(['subscriptionLink'])
+    ...mapState(["activeBreadcrumb"]),
+    ...mapGetters(["subscriptionLink"]),
   },
-}
+};
 </script>
 
-  
 <style scoped>
+
+.nav-recruteurconnect-item a:hover {
+  text-decoration: none;
+  border-bottom: 3px solid #FBDE2F;
+  line-height: 28px;
+}
+
 li a {
   color: black;
   text-decoration: none;
+
 }
 
 .bottom-border {
@@ -119,7 +206,6 @@ li a {
   list-style-type: none;
   padding: 0;
   margin: 0;
-
 }
 
 .bottom-border li:last-child {
@@ -143,13 +229,12 @@ li a {
   top: 54px;
   right: 0;
   border-radius: 0px 0px 5px 5px;
-  background: #FFF;
+  background: #fff;
   box-shadow: 0px 0px 14px 4px rgba(119, 93, 93, 0.12);
 }
-
-.special-style a {
+.no-bullets li a:hover {
   text-decoration: none;
-  border-bottom: 3px solid #FBDE2F;
+  border-bottom: 3px solid #FBDE2F; /* Change the color as needed */
 }
 
 .nav {
@@ -182,7 +267,10 @@ li a {
   flex-direction: column;
   position: relative;
 }
-
+/* .special-style a {
+  text-decoration: none;
+  border-bottom: 3px solid #FBDE2F;
+} */
 .nav-recruteurconnect-nav-recruteurconnect {
   gap: 10px;
   width: 100%;
@@ -267,4 +355,3 @@ li a {
   position: absolute;
 }
 </style>
-  

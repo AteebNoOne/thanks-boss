@@ -2,8 +2,6 @@
   <Profile />
   <Header title="Profils" image="research" />
   <div class="mycontainer--bg mycontainer--ellipsis">
-
-    
     <div class="flex-container">
       <div class="flex-item-1">
         <div class="block-item">
@@ -41,23 +39,14 @@
       </div>
       <div class="line"></div>
     </div>
-    <!-- Expandable popups -->
-    <!-- <div style="margin-bottom: 54px;">
-      <ExpandableDialogue :scope="scopeInformation" :title="titleInformation" :description="descriptionInformation"
-        :onSide="true">
-      </ExpandableDialogue>
-      <ExpandableDialogue :scope="scopeWarning" :title="titleWarning" :description="descriptionWarning" :onSide="true">
-      </ExpandableDialogue>
-    </div> -->
-
     <div>
 
     </div>
     <div class="results">
-      <Carteprofil :profileId="1" @onAction="handleDetailsAction"/>
-      <Carteprofil :profileId="2" isNominativeMode="true" @onAction="handleDetailsAction"/>
-      <Carteprofil :profileId="3" isNominativeMode="true" @onAction="handleDetailsAction"/>
-      <Carteprofil v-for="index in displayedCards" :profileId="1" :key="index" @onAction="handleDetailsAction" />
+      <Carteprofil :profileId="1" />
+      <Carteprofil :profileId="2" :isNominativeMode="true" />
+      <Carteprofil :profileId="3" :isNominativeMode="true" />
+      <Carteprofil v-for="index in displayedCards" :profileId="1" :key="index"  />
     </div>
     <div class="see-more" @click="loadMore">
       <SeeMoreButton></SeeMoreButton>
@@ -78,9 +67,7 @@
       :description="popupInfoDescription" :option="popupInfoOption" :onClose="handlePopupClose"
       @onAction="handlePopupAction" />
 
-    <DetailedProfileDialogue v-if="showProfileDetails" :id="id" :onClose="handlePopupClose"></DetailedProfileDialogue>  
   </div>
-  <button @click="showErrorPopup">Show Error Popup</button>
 </template>
 
 <script setup>
@@ -99,7 +86,7 @@ import Header from "@/layout/Header.vue";
 import Profile from '@/components/nav/Profile.vue';
 import { mapMutations } from 'vuex';
 export default {
-  name: "Recharche",
+  name: "Recherche",
   components: {
     Header,
     Carteprofil,
@@ -153,8 +140,6 @@ export default {
       scopeWarning: "warning",
       titleWarning: "1 crédit disponible (crédit insuffisant pour consulter les profils en mode nominatif) ",
       descriptionWarning: "<strong>Pour rappel :</strong><br> Une consultation “nominative” d’un profil identifié lors d’une recherche = 5 crédits ; Celle d’un profil ayant postulé à votre annonce = 2 crédits. <strong>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule :</strong>",
-      id:null,
-      showProfileDetails:false,
     };
   },
   created() {
@@ -178,16 +163,7 @@ export default {
       }
       this.searchAlert = true;
     },
-    showErrorPopup() {
-      this.showPopup = true;
-      this.popupScope = "error";
-      this.popupTitle = "Nombre de crédits insuffisant";
-      this.popupDescription =
-        "<strong>Vous ne pouvez plus consulter les profils en mode nominatif.</br>Pour rappel :  </br></strong>Une consultation “nominative” d’un profil identifié lors d’une recherche = 5 crédits ; Celle d’un profil ayant postulé à votre annonce = 2 crédits. </br><strong>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule.</strong>";
-      this.popupOption = "single";
-      this.popupCheckBoxDescription = "";
-      this.popupSingleButtonText = "Formule souscrite";
-    },
+
     clearLocation() {
       this.location = "";
     },
@@ -204,32 +180,6 @@ export default {
       } else {
         this.placePlaceholder = "Ville ou code postal";
       }
-    },
-    handleDetailsAction(payload) {
-      this.id = payload.profileId;
-      if(this.id === 1){
-        if (!this.confirmationPopupPopped) {
-        this.confirmationPopup();
-      }
-      }
-      else{
-        this.showProfileDetails = !this.showProfileDetails;
-      }
-
-    },
-    confirmationPopup() {
-      this.showPopup = true;
-      this.popupScope = "warning";
-      this.popupTitle = "Confirmation dépense de crédits";
-      this.popupDescription =
-        "En ouvrant le présent profil en mode “nominatif”, <strong>vous dépensez 5 crédits.</strong> Etes vous sûre de poursuivre cette action ?";
-      this.popupOption = "pair";
-      this.popupBtn1 = "Non";
-      this.popupBtn2 = "Oui";
-      this.popupCheckboxDescription = "Ne plus afficher ce message.";
-      this.customDesignObject = {};
-      this.confirmationPopupPopped = true;
-      this.favoritesPopupPopped = false;
     },
     favoritesPopup() {
       this.showPopup = true;
@@ -318,10 +268,6 @@ export default {
       }
     },
     handlePopupClose() {
-      if(this.showProfileDetails){
-        this.showProfileDetails = !this.showProfileDetails;
-        return;
-      }
       if (!this.informationPopupPopped) {
         this.showPopup = false;
       }
@@ -400,6 +346,7 @@ label {
   font-family: Outfit;
   font-size: 18px;
   font-weight: 600;
+  padding-left: 20px;
 }
 
 input {

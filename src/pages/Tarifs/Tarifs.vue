@@ -1,4 +1,5 @@
 <template>
+  <ProfileTester/>
   <Header title="Tarifs" image="tarifs" />
   <div class="titles-container">
     <h2 class="title">3 formules</h2>
@@ -60,16 +61,14 @@
                 </span>
               </div>
               <div class="formules-cta">
-                <span class="formules-text18"><span>C’est parti !</span></span>
+                <span class="formules-text18"><span><a href="/" class="u-no-underline u-colour-white">C’est parti !</a></span></span>
               </div>
               <span class="formules-text20">
                 <span class="formules-text21">
                   Pour en savoir plus
-                  <span v-html="rawscen"></span>
                 </span>
                 <span>
-                  &gt; Nous contacter
-                  <span v-html="raw0lih"></span>
+                  &gt;  <a href="/contact" class="u-no-underline u-colour-black">Nous contacter</a>
                 </span>
               </span>
             </div>
@@ -88,7 +87,6 @@
               <span class="formules-text27 CommonBody">
                 <span>
                   Optimisez votre expérience Thanks-Boss à moindre coût.
-                  <span v-html="rawc0b7"></span>
                 </span>
               </span>
               <div class="formules-avantages1">
@@ -145,16 +143,15 @@
               <!--  -->
 
               <div class="formules-cta1">
-                <span class="formules-text50"><span>C’est parti !</span></span>
+                <span class="formules-text50"><span><a href="/" class="u-no-underline u-colour-white">C’est parti !</a></span></span>
               </div>
               <span class="formules-text52">
                 <span class="formules-text53">
                   Pour en savoir plus
-                  <span v-html="rawda37"></span>
                 </span>
                 <span>
-                  &gt; Nous contacter
-                  <span v-html="raw50wg"></span>
+                  &gt; <a href="/contact" class="u-no-underline u-colour-black">Nous contacter</a>
+
                 </span>
               </span>
             </div>
@@ -227,16 +224,15 @@
                 </span>
               </div>
               <div class="formules-cta2">
-                <span class="formules-text78"><span>C’est parti !</span></span>
+                <span class="formules-text78"><span><a href="/" class="u-no-underline u-colour-black">C’est parti !</a></span></span>
+                
               </div>
               <span class="formules-text80">
                 <span class="formules-text81">
                   Pour en savoir plus
-                  <span v-html="raw9wd5"></span>
                 </span>
                 <span>
-                  &gt; Nous contacter
-                  <span v-html="rawj0xf"></span>
+                  &gt; <a href="/contact" class="u-no-underline u-colour-white">Nous contacter</a>
                 </span>
               </span>
             </div>
@@ -336,11 +332,20 @@
   
 <script>
 import Header from "@/layout/Header.vue";
+import ProfileTester from "@/components/nav/ProfileTester.vue";
+import { mapMutations } from 'vuex';
 export default {
   name: 'Tarifs',
   components: {
     Header,
+    ProfileTester
   },
+  methods: {
+    ...mapMutations(['setActiveBreadcrumb']),
+  },
+  created() {
+    this.setActiveBreadcrumb('Tarifs');
+  }
 }
 
 </script>
@@ -377,7 +382,7 @@ export default {
 
 .mycontainer--ellipsis {
   /* Last value e.g. 700 is vertical to move ellipsis */
-  background-position: 0px 800px, 1246px 2304px;
+  background-position: 0px 800px, 1246px 1788px;
 }
 
 .small-number {
@@ -411,6 +416,7 @@ export default {
   align-items: flex-start;
   flex-shrink: 0;
   border-radius: 10px;
+  box-shadow: 0px 0px 14px 4px #0000001F;
 }
 
 .formules-formule {
@@ -669,7 +675,7 @@ export default {
   display: flex;
   overflow: hidden;
   position: relative;
-  box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.11999999731779099);
+  box-shadow: 0px 0px 14px 4px #0000001F;
   align-items: flex-start;
   flex-shrink: 0;
   border-radius: 10px;
@@ -684,7 +690,7 @@ export default {
   display: flex;
   padding: 30px 0;
   position: absolute;
-  box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.11999999731779099);
+  box-shadow: 6px 0px 61px 0px rgba(0, 0, 0, 0.11999999731779099);
   align-items: center;
   flex-shrink: 0;
   border-radius: 10px;
@@ -972,7 +978,7 @@ export default {
   display: flex;
   overflow: hidden;
   position: relative;
-  box-shadow: 0px 0px 16px 0px rgba(0, 0, 0, 0.11999999731779099);
+  box-shadow: 0px 0px 14px 4px #0000001F;
   align-items: flex-start;
   flex-shrink: 0;
   border-radius: 10px;

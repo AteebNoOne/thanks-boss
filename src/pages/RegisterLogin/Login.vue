@@ -26,8 +26,8 @@
             <button type="submit" class="register-button">Se connecter</button>
           </div>
           <p class="underline mb-2 font-size-16">Mot de passe oublié ?</p>
-          <p class="font-size-16">Vous débutez sur Thanks-Boss ? <spann class="underline">S’inscrire
-            </spann>
+          <p class="font-size-16">Vous débutez sur Thanks-Boss ? <a class="underline u-colour-black" href="/register">S’inscrire
+            </a>
           </p>
         </form>
       </div>
@@ -35,16 +35,17 @@
   </div>
 </template>
 
-
 <script setup>
 import { ref } from 'vue';
 import { decodeCredential } from 'vue3-google-login';
 import { googleOneTap } from 'vue3-google-login';
 import axios from "@/services/axios.js";
+import { useRouter } from 'vue-router'; // Import useRouter
 
 const errorDetails = ref(null); // Declare errorDetails as a ref
 const googleLoggedIn = ref(false);
 const user = ref(null);
+const router = useRouter(); // Use the useRouter hook to access the router instance
 
 const signInWithGoogle = async () => {
   errorDetails.value = null;
@@ -67,6 +68,9 @@ const signInWithGoogle = async () => {
       .then(response => {
         console.log('Login successful:', response.data);
         // googleLoggedIn.value = true;
+        localStorage.setItem("accessToken",response.data.access);
+        localStorage.setItem("refreshToken",response.data.refresh);
+          router.push("/");
       })
       .catch(error => {
         if (error.response && error.response.data) {
@@ -104,7 +108,9 @@ export default {
       axios.post('user/api-token/', this.formData)
         .then(response => {
           console.log('Login successful:', response.data);
-
+          localStorage.setItem("accessToken",response.data.access);
+          localStorage.setItem("refreshToken",response.data.refresh);
+          this.$router.push("/")
         })
         .catch(error => {
           console.error('Login failed:', error.response.data);

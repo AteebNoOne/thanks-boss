@@ -13,9 +13,9 @@
             class="carteprofil-photo"
           />
         </div>
-        <div class="carteprofil-bookmark-outline-grand">
+        <div  class="carteprofil-bookmark-outline-grand">
           <img
-            v-if="!isNominativeMode"
+            v-if="!isNominativeMode || !isAuthenticated"
             src="@/assets/bookmark_inactive.png"
             alt="BookmarkOutlineI1110"
             class="carteprofil-bookmark-outline"
@@ -30,13 +30,12 @@
       </div>
       <div class="carteprofil-prnom-nom">
         <span
-          v-if="isNominativeMode"
+          v-if="isNominativeMode && isAuthenticated"
           class="carteprofil-text DesktopSubtitlegras"
         >
           <span>{{ profileName }}</span>
         </span>
-        <div v-else class="carteprofil-cache1">
-          <!-- Button or link to toggle the mode -->
+        <div v-else class="carteprofil-cache1" @click="handleActiveNominative">
           <span class="carteprofil-text02 CommonBodyStrong">
             <span>Activer le mode “nominatif”</span>
           </span>
@@ -138,20 +137,44 @@
           </div>
         </div>
       </div>
-      <div class="carteprofil-ct-adtail" @click="onAction('clicked')">
+      <div class="carteprofil-ct-adtail" @click="showDetails()">
         <div class="carteprofil-bouton">
           <span class="carteprofil-text27"><span>Détail</span></span>
         </div>
       </div>
     </div>
+    <ErrorPopup :show="showError" :handleErrorClose="handleErrorClose"></ErrorPopup>
+    <ConfirmationPopup :show="showWarning" :handleConfirmationClose="handleConfirmationClose" :handleConfirmationAction="handleConfirmationAction"></ConfirmationPopup>
   </div>
+  <DetailedProfileDialogue v-if="showProfileDetails" :id="profileId" :onClose="handlePopupClose"></DetailedProfileDialogue>  
 </template>
 
 <script>
+import { getUserCredits } from '../../getUsersCredits';
+import { refreshToken } from "../../authenticate.js";
+import DetailedProfileDialogue from '../popups/DetailedProfileDialogue.vue'
+import ErrorPopup from "../popups/ErrorPopup.vue"
+import ConfirmationPopup from "../popups/ConfirmationPopup.vue"
 export default {
   name: "Carteprofil",
+  components:{
+    DetailedProfileDialogue,
+    ErrorPopup,
+    ConfirmationPopup
+  },
+  data(){
+    return{
+      isAuthenticated: localStorage.getItem("accessToken") !== null,
+      showProfileDetails:false,
+      showError:false,
+      showWarning:false,
+    }
+  },
   computed: {
     profileImageUrl() {
+      if(!this.isAuthenticated){
+        return require("@/assets/profile_photo_hide.png");
+      }
       const profile = this.$store.getters.getProfileById(this.profileId);
       const defaultImageUrl = "@/assets/profile_photo_hide.png"; // Default image
       return profile && profile.imageUrl
@@ -180,19 +203,73 @@ export default {
     },
   },
   methods: {
-    onAction(action) {
-      const payload = {
-        profileId: this.profileId,
-        action,
-      };
-      this.$emit("onAction", payload);
+    handlePopupClose() {
+      this.showProfileDetails = !this.showProfileDetails;
     },
-        addSkill(skill) {
+    handleErrorClose(){
+      this.showError = !this.showError;
+    },
+    handleConfirmationClose(){
+      this.showWarning = !this.showWarning;
+    },
+    handleConfirmationAction(payload){
+      if(payload.checkBoxChecked ){
+        localStorage.setItem("showConfirmationPopup",false);
+      }
+      if(payload.action === 'opt1'){
+        this.handleConfirmationClose();
+      }
+      if(payload.action === 'opt2'){
+        this.handleConfirmationClose();
+        this.showProfileDetails = !this.showProfileDetails;
+      }
+    },
+    addSkill(skill) {
       if (skill && !this.skillsPrimary.includes(skill)) {
         this.skillsPrimary.push(skill);
       }
-    }
+    },
+    async saveAction() {
+      const canSave = await this.checkToken();
+      if(canSave){
+        //Implement save api
+      }
+    },
+    async handleActiveNominative(){
+      const isLoggedIn = await this.checkToken();
+      if(isLoggedIn){
+        //Implement Active Nominative Option
+      }
+    },
+    async showDetails(){
+      const validToken = await this.checkToken();
+      const credits = await getUserCredits();
+      const userWantsWarning = localStorage.getItem("showConfirmationPopup");
+      if(validToken && credits > 0 && userWantsWarning !== 'false'){
+          this.showWarning = !this.showWarning;
+      }
+      else if(validToken && credits > 0 && userWantsWarning === 'false'){
+          this.showProfileDetails = !this.showProfileDetails;
+      }
+      else if(validToken && credits <= 0){
+          this.showError = !this.showError;
+      }
+    },
+    async checkToken() {
+      try {
+        const result = await refreshToken();
+        if (result) {
+          return result;
+        } else {
+          this.$router.push('/login')
+          return false;
+        }
+      } catch (error) {
+        return false;
+      }
+    },
   },
+
 };
 </script>
 
@@ -307,6 +384,10 @@ export default {
   position: relative;
   align-items: flex-start;
   flex-shrink: 0;
+}
+
+.carteprofil-cache1:hover,.carteprofil-bookmark-outline-grand:hover,.carteprofil-ct-adtail:hover {
+  cursor: pointer;
 }
 
 .carteprofil-bookmark-outline {

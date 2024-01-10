@@ -19,7 +19,7 @@ import BusinessAccountSettings from "@/pages/BusinessAccount/BusinessAccountSett
 import PostJob from "@/pages/PostJob/PostJob.vue";
 import PopupTest from "@/pages/Tests/PopupTest.vue";
 import NotFoundPage from "@/pages/Tests/NotFoundPage.vue";
-import Recharche from "@/pages/Recharche/Recharche.vue";
+import Recherche from "@/pages/Recherche/Recherche.vue";
 
 import Favorites from "@/pages/Preferences/Favorites.vue";
 import JobsPublished from "@/pages/Preferences/JobsPublished.vue";
@@ -30,7 +30,7 @@ import VerifyingStripe from "@/pages/PurchaseCorridor/VerifyingStripe.vue";
 import store from "@/store";
 
 const routes = [
-    // Tarifs
+  // Tarifs
   {
     path: "/Tarifs",
     name: "Tarifs",
@@ -49,6 +49,7 @@ const routes = [
     path: "/Alerts",
     name: "Alerts",
     component: Alerts,
+    meta: { requiresAuth: true },
   },
 
   // JobsPublished
@@ -56,36 +57,42 @@ const routes = [
     path: "/JobsPublished",
     name: "JobsPublished",
     component: JobsPublished,
+    meta: { requiresAuth: true },
   },
   // Favorite
   {
     path: "/Favorites",
     name: "Favorites",
     component: Favorites,
+    meta: { requiresAuth: true },
   },
   // PostJob
   {
     path: "/PostJob",
     name: "PostJob",
     component: PostJob,
+    meta: { requiresAuth: true },
   },
   // BusinessAccountSettings
   {
     path: "/BusinessAccountSettings",
     name: "BusinessAccountSettings",
     component: BusinessAccountSettings,
+    meta: { requiresAuth: true },
   },
   // TerminateOneBis
   {
     path: "/TerminateOneBis",
     name: "TerminateOneBis",
     component: TerminateOneBis,
+    meta: { requiresAuth: true },
   },
   // TerminateOne
   {
     path: "/TerminateOne",
     name: "TerminateOne",
     component: TerminateOne,
+    meta: { requiresAuth: true },
   },
   // Terminate
   {
@@ -98,50 +105,51 @@ const routes = [
     path: "/ConfigureCustomSummary",
     name: "ConfigureCustomSummary",
     component: ConfigureCustomSummary,
+    meta: { requiresAuth: true },
   },
   // ConfigureCustom
   {
-    path: "/recruiter/ConfigureCustom",
+    path: "/ConfigureCustom",
     name: "ConfigureCustom",
     component: ConfigureCustom,
+    meta: { requiresAuth: true },
   },
   // FormuleDoubleManage
   {
     path: "/FormuleDoubleManage",
     name: "FormuleDoubleManage",
     component: FormuleDoubleManage,
+    meta: { requiresAuth: true },
   },
   // Starter/manage formula
   {
     path: "/FormuleDouble",
     name: "FormuleDouble",
     component: FormuleDouble,
+    meta: { requiresAuth: true },
   },
-  // Starter/manage formula
   {
     path: "/FormuleStarterManage",
     name: "FormuleStarterManage",
     component: FormuleStarterManage,
+    meta: { requiresAuth: true },
   },
-  //
   {
     path: "/FormuleStarter",
     name: "FormuleStarter",
     component: FormuleStarter,
+    meta: { requiresAuth: true },
   },
-  //
   {
     path: "/Contact",
     name: "contact",
     component: Contact,
   },
-  // home
   {
     path: "/",
     name: "home",
     component: Home,
   },
-  // auth
   {
     path: "/register",
     name: "register",
@@ -151,6 +159,7 @@ const routes = [
     path: "/login",
     name: "login",
     component: Login,
+
   },
   {
     path: "/popup",
@@ -158,9 +167,10 @@ const routes = [
     component: PopupTest,
   },
   {
-    path: "/recharche",
-    name: "Recharche",
-    component: Recharche,
+    path: "/recherche",
+    name: "Recherche",
+    component: Recherche,
+    meta: { requiresAuth: true },
   },
   {
     path: "/candidate",
@@ -182,7 +192,7 @@ const routes = [
     name: "verifying_stripe",
     component: VerifyingStripe,
   },
-  
+
   // use purchaseCorridorRoute,
   ...purchaseCorridorRoute,
 ];
@@ -190,6 +200,29 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(process.env.BASE_URL),
   routes,
+  scrollBehavior(to, from, savedPosition) {
+    return { top: 0 };
+  },
 });
+
+router.beforeEach((to, from, next) => {
+  const isAuthenticated = localStorage.getItem("accessToken") !== null;
+
+  if (to.name === "login" && isAuthenticated) {
+    next({ name: "home" });
+  }
+  else if (to.name === "register" && isAuthenticated) {
+    next({ name: "home" });
+  }
+  else if (to.matched.some((record) => record.meta.requiresAuth) && !isAuthenticated) {
+    next({ name: "home" });
+  }
+  else {
+    next();
+  }
+});
+
+
+
 
 export default router;

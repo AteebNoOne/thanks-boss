@@ -18,19 +18,23 @@
         </div>
         <div class="nav-recruteurconnect-connexion">
           <div class="nav-recruteurconnect-compteentreprise1">
-            <button>Tester</button>
+            <CustomButton :ButtonName="'Tester'" :ButtonText="'Tester'" :ButtonType="'dark'" @click=""></CustomButton>
           </div>
         </div>
       </div>
     </div>
   </div>
 </template>
+
   
 <script>
 import { mapState } from 'vuex';
-
+import CustomButton from "../../components/inputs/CustomButton.vue";
 export default {
   name: 'ProfileTester',
+  components: {
+    CustomButton,
+  },
   data() {
     return {
       navItems: [
@@ -51,12 +55,17 @@ export default {
 
   
 <style scoped>
-
-.special-style a {
+/* .special-style a {
   text-decoration: none;
   border-bottom: 3px solid #FBDE2F;
 
+} */
+.nav-recruteurconnect-item a:hover {
+  text-decoration: none;
+  border-bottom: 3px solid #FBDE2F;
+  line-height: 24px;
 }
+
 button {
   width: 100px;
   height: 41px;
@@ -66,13 +75,10 @@ button {
   background-color: black;
   color: white;
   font-size: 18px;
+  border: none;
 }
 
-.special-style a {
-  text-decoration: none;
-  border-bottom: 3px solid #FBDE2F;
-}
-
+.sp
 .nav {
   margin-left: 7px;
 }
@@ -89,7 +95,11 @@ button {
   font-weight: 500;
   font-stretch: normal;
 }
-
+.nav-recruteurconnect-item a {
+  text-decoration: none;
+  margin-bottom: 0; /* Reduces space below the text */
+  padding-bottom: 2px; /* Adjust this value as needed to bring the border closer */
+}
 .nav-recruteurconnect-item a {
   text-decoration: none;
 }

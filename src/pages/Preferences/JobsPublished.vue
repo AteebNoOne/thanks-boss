@@ -22,6 +22,9 @@
             <ToggleButton :name="'Archivé'"></ToggleButton>
           </div>
           <div>
+            <JobsPublishedCard v-for="(job, index) in jobData" :key="index" :picture="job.picture"
+              :jobTitle="job.jobTitle" :jobReference="job.jobReference" :location="job.location" :contract="job.contract"
+              :experience="job.experience" :date="job.date" />
             <JobsPublishedCard v-for="n in jobsPublishedCardCount" :key="n" />
             <SeeMoreButton :transparent="true" @click="addJobsPublishedCard"></SeeMoreButton>
           </div>
@@ -29,11 +32,6 @@
       </div>
 
     </div>
-    <button @click="showWarningPopup">Show Warning Popup</button>
-    <button @click="showErrorPopup">Show Error Popup</button>
-    <CustomDialogue v-if="showPopup" :scope="popupScope" :title="popupTitle" :description="popupDescription"
-      :option="popupOption" :singleButtonText="singleButtonText" :pairBtn1="pairBtn1" :pairBtn2="pairBtn2"
-      :checkBoxDescription="popupCheckBoxDescription" :onClose="handlePopupClose" @onAction="handlePopupAction" />
   </div>
 </template>
 
@@ -45,9 +43,8 @@ import ToggleButton from "@/components/inputs/ToggleButton.vue";
 import JobsPublishedCard from "../../components/cards/JobsPublishedCard.vue";
 import Header from "@/layout/Header.vue";
 import ExpandableDialogue from '../../components/popups/ExpandableDialogue.vue'
-import CustomDialogue from "@/components/popups/CustomDialogue.vue";
 import SeeMoreButton from "@/components/inputs/SeeMoreButton.vue";
-
+import jobData from '@/components/popups/jobs.json';
 
 export default {
   name: "JobsPublished",
@@ -55,68 +52,29 @@ export default {
     Profile,
     SubMenu,
     ToggleButton,
-    JobsPublishedCard,
     Header,
     ExpandableDialogue,
-    CustomDialogue,
-    SeeMoreButton
+    SeeMoreButton,
+    JobsPublishedCard,
   },
   methods: {
     addJobsPublishedCard() {
       this.jobsPublishedCardCount++;
     },
     ...mapMutations(["setActiveBreadcrumb"]),
-    showWarningPopup() {
-      this.showPopup = true;
-      this.popupScope = "warning";
-      this.popupTitle = "Confirmation dépense de crédits";
-      this.popupDescription =
-        "En ouvrant le présent profil en mode “nominatif”, <strong>vous dépensez 5 crédits.</strong> Etes vous sûre de poursuivre cette action ?";
-      this.popupOption = "pair";
-      this.popupCheckBoxDescription = "Ne plus afficher ce message.";
-      (this.pairBtn1 = "Oui"), (this.pairBtn2 = "Non");
-    },
-    showErrorPopup() {
-      this.showPopup = true;
-      this.popupScope = "error";
-      this.popupTitle = "Nombre de crédits insuffisant";
-      this.popupDescription =
-        "<strong>Vous ne pouvez plus consulter les profils en mode nominatif.</br>Pour rappel :  </br></strong>Une consultation “nominative” d’un profil identifié lors d’une recherche = 5 crédits ; Celle d’un profil ayant postulé à votre annonce = 2 crédits. </br><strong>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule.</strong>";
-      this.popupOption = "single";
-      this.popupCheckBoxDescription = "";
-      this.singleButtonText = "Formule souscrite";
-    },
-    handlePopupAction(action) {
-      console.log("Popup action:", action);
-      this.showPopup = false;
-    },
-    handlePopupClose() {
-      // Handle popup close
-      console.log("Popup closed");
-      this.showPopup = false;
-    },
-
   },
   created() {
     this.setActiveBreadcrumb("Jobs publiés");
   },
   data() {
     return {
+      jobData,
       scopeInformation: "information",
       titleInformation: "7 crédits disponibles.",
       descriptionInformation: "<strong>Pour rappel :</strong> les crédits vous permettent de visualiser les profils en mode nominatif (vous avez alors l’accès aux données personnelles des candidats : nom, données de contact). </br>Une consultation “nominative” d’un profil identifié lors d’une recherche = 5 crédits ; </br>Celle d’un profil ayant postulé à votre annonce = 2 crédits. </br><strong>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule :</strong>",
       scopeWarning: "warning",
       titleWarning: "1 crédit disponible (crédit insuffisant pour consulter les profils en mode nominatif) ",
       descriptionWarning: "<strong>Pour rappel :</strong><br> Une consultation “nominative” d’un profil identifié lors d’une recherche = 5 crédits ; Celle d’un profil ayant postulé à votre annonce = 2 crédits. <strong>Pour augmenter le nombre de crédits à votre disposition, modifiez les paramètres de votre formule :</strong>",
-      showPopup: false,
-      popupScope: "",
-      popupTitle: "",
-      popupDescription: "",
-      popupOption: "",
-      popupCheckBoxDescription: "",
-      singleButtonText: "",
-      pairBtn1: "",
-      pairBtn2: "",
       jobsPublishedCardCount: 3, // Initial count of displayed cards
     }
   }

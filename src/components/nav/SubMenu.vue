@@ -4,7 +4,7 @@
       Préférences
     </h4>
     <ol class="">
-      <li class="list-group-item list" :class="{ 'special-style': breadcrumb.text === activeBreadcrumb }"
+      <li class="list-group-item list"
         v-for="(breadcrumb, index) in preferencesItems" :key="index">
         <a :href="breadcrumb.href">{{ breadcrumb.text }}</a>
       </li>
@@ -14,15 +14,23 @@
       Paramètres
     </h4>
     <ol class="">
-      <li class="list-group-item list" :class="{ 'special-style': breadcrumb.text === activeBreadcrumb }"
+      <li class="list-group-item list"
         v-for="(breadcrumb, index) in settingsItems" :key="index">
-        <a :href="breadcrumb.href">{{ breadcrumb.text }}</a>
+        <a :href="breadcrumb.href"
+           @click="breadcrumb.text === 'Formule souscrite' ? onAction() : null"
+           @click.prevent="handleItemClick(breadcrumb)"
+           >
+           
+          {{ breadcrumb.text }}
+          
+        </a>
       </li>
     </ol>
   </div>
 </template>
   
 <script>
+import { mapGetters } from 'vuex';
 import { mapState } from 'vuex';
 export default {
   name: "SubMenu",
@@ -35,23 +43,48 @@ export default {
         { text: "Alertes", href: "/alerts" }
       ],
       settingsItems: [
-        { text: "Compte entreprise", href: "/BusinessAccountSettings" },
-        { text: "Formule souscrite", href: "/FormuleStarter" },
+        { text: "Compte entreprise", href: "#" },
+        { text: "Formule souscrite", href: "#" },
         { text: "Données d’identification", href: "#" },
         { text: "Se déconnecter", href: "#" }
       ]
     }
   },
   computed: {
-    ...mapState(['activeBreadcrumb']),
+    // ...mapState(['activeBreadcrumb']),
+    ...mapGetters(['subscriptionLink'])
   },
+  methods: {
+    onAction() {
+      this.$router.push(this.subscriptionLink);
+    },
+    handleItemClick(item) {
+      if (item.text === "Formule souscrite") {
+        this.onAction();
+       } else if(item.text === "Compte entreprise") {
+        this.$router.push("/BusinessAccountSettings");
+      } else if(item.text === "Se déconnecter") {
+        this.logout();
+      }
+    },
+    logout() {
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
+      window.location.reload();
+    },
+  }
 
 };
 </script>
   
 <style scoped>
 /* Set active */
-.special-style a {
+/* .special-style a {
+  text-decoration: none;
+  border-bottom: 3px solid #FBDE2F;
+} */
+
+.list-group-item a:hover {
   text-decoration: none;
   border-bottom: 3px solid #FBDE2F;
 
