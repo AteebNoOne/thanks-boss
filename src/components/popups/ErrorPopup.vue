@@ -5,14 +5,21 @@
     :title.sync="popupTitle"
     :description="popupDescription"
     :option="popupOption"
-    :singleButtonText="popupSingleButtonText"
+    :singleButtonText="popupSingleButtonText" 
     :onClose="handleErrorClose"
+    @onAction="handlePopupAction"
   />
 </template>
 
 <script>
 import CustomDialogue from "../../components/popups/CustomDialogue.vue";
+import { mapGetters } from "vuex";
 export default {
+  data() {
+    return {
+      singleButtonText: "",
+    };
+  },
   name: "ErrorPopup",
   components: {
     CustomDialogue,
@@ -26,6 +33,19 @@ export default {
         type:Function,
         required:true
     }
+  },
+
+  methods: {
+    handlePopupAction(payload) {
+      if (this.popupSingleButtonText  === "Formule souscrite") {
+        this.$router.push(this.subscriptionLink); // Ensure this.subscriptionLink is a valid route
+      }
+      this.showPopup = false; // Close the popup after handling the action
+
+    },
+  },
+  computed: {
+    ...mapGetters(["subscriptionLink"]),
   },
   created() {
     this.popupScope = "error";

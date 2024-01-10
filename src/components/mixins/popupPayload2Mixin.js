@@ -1,4 +1,4 @@
-// popupPayload5Mixin.js
+// popupPayload2Mixin.js
 import { mapGetters } from "vuex";
 export default {
   data() {
