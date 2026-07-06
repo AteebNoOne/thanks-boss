@@ -204,7 +204,7 @@
 <script>
 import "./styles.css";
 import HeaderBreadcrumb from "@/components/subscription/HeaderBreadcrumb.vue";
-import { StripeCheckout } from "@vue-stripe/vue-stripe";
+import { VueStripeCheckout as StripeCheckout } from "@vue-stripe/vue-stripe";
 import { mapMutations, mapGetters } from "vuex";
 import axios from "@/services/axios.js";
 export default {

@@ -9,6 +9,7 @@
 </template>
 
 <script>
+const requireHeaderImage = require.context("../assets/headers", false, /\.png$/);
 export default {
   name: "Header",
   props: {
@@ -23,8 +24,10 @@ export default {
   },
   methods: {
     getImagePath(imageName) {
-      // Construct and return the path based on the image name
-      return require(`@/assets/headers/${imageName}.png`);
+      const fileName = `./${imageName}.png`;
+      return requireHeaderImage.keys().includes(fileName)
+        ? requireHeaderImage(fileName)
+        : "";
     }
   }
 };

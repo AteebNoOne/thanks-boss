@@ -14,7 +14,7 @@
   </template>
   
   <script>
-  import { StripeCheckout } from '@vue-stripe/vue-stripe';
+  import { VueStripeCheckout as StripeCheckout } from '@vue-stripe/vue-stripe';
   export default {
     name: 'myStripe',
     components: {

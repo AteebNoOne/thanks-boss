@@ -155,6 +155,7 @@ import { refreshToken } from "../../authenticate.js";
 import DetailedProfileDialogue from '../popups/DetailedProfileDialogue.vue'
 import ErrorPopup from "../popups/ErrorPopup.vue"
 import ConfirmationPopup from "../popups/ConfirmationPopup.vue"
+const requireProfileImage = require.context("../../assets", true, /\.(png|jpe?g|svg)$/);
 export default {
   name: "Carteprofil",
   components:{
@@ -172,14 +173,14 @@ export default {
   },
   computed: {
     profileImageUrl() {
-      if(!this.isAuthenticated){
-        return require("@/assets/profile_photo_hide.png");
+      if (!this.isAuthenticated) {
+        return requireProfileImage("./profile_photo_hide.png");
       }
       const profile = this.$store.getters.getProfileById(this.profileId);
-      const defaultImageUrl = "@/assets/profile_photo_hide.png"; // Default image
-      return profile && profile.imageUrl
-        ? require(`@/assets/${profile.imageUrl}`)
-        : require(defaultImageUrl);
+      const imageKey = profile && profile.imageUrl ? `./${profile.imageUrl}` : "./profile_photo_hide.png";
+      return requireProfileImage.keys().includes(imageKey)
+        ? requireProfileImage(imageKey)
+        : requireProfileImage("./profile_photo_hide.png");
     },
     profileName() {
       const profile = this.$store.getters.getProfileById(this.profileId);

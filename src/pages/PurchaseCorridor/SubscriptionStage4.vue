@@ -183,7 +183,7 @@
 import "./styles.css";
 import { mapMutations } from "vuex";
 import HeaderBreadcrumb from "@/components/subscription/HeaderBreadcrumb.vue";
-import { StripeCheckout } from "@vue-stripe/vue-stripe";
+import { VueStripeCheckout as StripeCheckout } from "@vue-stripe/vue-stripe";
 import LoadingBar from "../../components/popups/LoadingBar.vue"
 export default {
   components: {
